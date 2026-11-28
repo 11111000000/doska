@@ -1081,7 +1081,7 @@
       "requirements": [
         {
           "kind": "verifier",
-          "spec": "dune exec --root . test/assignment_notification_test.exe"
+          "spec": "dune exec --root . test/service_task_test.exe"
         }
       ],
       "falsifier": "действие, пришедшее через paseo, попадает в журнал с интерфейсом api — след не различает, откуда пришло действие",
@@ -2745,7 +2745,7 @@
       "requirements": [
         {
           "kind": "verifier",
-          "spec": "dune exec --root . test/webhook_command_test.exe"
+          "spec": "dune exec --root . test/webhooks_test.exe"
         }
       ],
       "falsifier": "вебхук обрабатывает команды с любым токеном",
@@ -3001,7 +3001,7 @@
       "requirements": [
         {
           "kind": "verifier",
-          "spec": "dune exec --root . test/webhooks_test.exe"
+          "spec": "dune exec --root . test/webhook_command_test.exe"
         }
       ],
       "falsifier": "проект и исполнитель меняются местами: задача уходит в несуществующий проект",
@@ -3174,7 +3174,7 @@
       "requirements": [
         {
           "kind": "verifier",
-          "spec": "dune exec --root . test/service_task_test.exe"
+          "spec": "dune exec --root . test/assignment_notification_test.exe"
         }
       ],
       "falsifier": "назначение не кладёт уведомление в очередь доставки",
