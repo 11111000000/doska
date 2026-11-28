@@ -299,6 +299,7 @@ let notifications_of ref_ =
   | Ok rows -> rows
   | Error e -> Alcotest.fail ("уведомления не прочитаны: " ^ e)
 
+(* Проверка уведомления о назначении: назначение — это весть исполнителю. *)
 let test_assignment_notifies_assignee () =
   let task = create () in
   match

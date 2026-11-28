@@ -25,7 +25,9 @@
   import_teamboard_test
   mcp_test
   task_question_test
-  goal_test)
+  goal_test
+  assignment_notification_test
+  webhook_command_test)
  (modules
   domain_test
   domain_types_test
@@ -40,7 +42,9 @@
   import_teamboard_test
   mcp_test
   task_question_test
-  goal_test)
+  goal_test
+  assignment_notification_test
+  webhook_command_test)
  (libraries
   support
   db
