@@ -286,6 +286,48 @@ let test_agent_cannot_assign_to_other () =
   | other ->
       Alcotest.fail ("не тот отказ: " ^ Service.Failure.to_string other)
 
+(** Назначение уведомляет исполнителя: без вести задача остаётся
+    незамеченной, и координация не работает. *)
+let notifications_of ref_ =
+  let sql =
+    Printf.sprintf
+      "SELECT row_to_json(n)::text FROM notification n \
+       WHERE n.task_id = (SELECT id FROM task WHERE ref = %s) ORDER BY n.created_at, n.id"
+      (Db.Conn.quote ref_)
+  in
+  match Support.run (Db.Conn.query_json_rows conn sql) with
+  | Ok rows -> rows
+  | Error e -> Alcotest.fail ("уведомления не прочитаны: " ^ e)
+
+let test_assignment_notifies_assignee () =
+  let task = create () in
+  match
+    Support.run
+      (Service.Task.assign conn ~actor:human ~interface_:Interface.Cli
+         ~ref_:task.Task.ref_ ~assignee:colleague.Actor.handle
+         ~version:task.Task.version ~note:None)
+  with
+  | Ok _ -> ()
+  | Error failure ->
+      ignore
+        (Alcotest.fail
+           ("назначение не удалось: " ^ Service.Failure.to_string failure));
+  let notifications = notifications_of task.Task.ref_ in
+  let notification =
+    match notifications with
+    | [ one ] -> one
+    | many ->
+        Alcotest.fail
+          ("ожидалось одно уведомление, а пришло "
+          ^ string_of_int (List.length many))
+  in
+  Alcotest.(check string) "вид" "assigned"
+    (Db.Row.string_ notification "kind" ~default:"");
+  Alcotest.(check string) "получатель — исполнитель" colleague.Actor.id
+    (Db.Row.string_ notification "actor_id" ~default:"");
+  Alcotest.(check string) "доставка не начата" "pending"
+    (Db.Row.string_ notification "delivery_state" ~default:"")
+
 (** Запрещённый переход — отказ правила с деталями перехода. *)
 let test_forbidden_transition_is_rule_refusal () =
   let task = create () in
@@ -738,6 +780,8 @@ let () =
         [
           Alcotest.test_case "агент не назначает другому" `Quick
             test_agent_cannot_assign_to_other;
+          Alcotest.test_case "назначение уведомляет исполнителя" `Quick
+            test_assignment_notifies_assignee;
           Alcotest.test_case "запрещённый переход — отказ правила" `Quick
             test_forbidden_transition_is_rule_refusal;
           Alcotest.test_case "устаревшая версия — конфликт" `Quick

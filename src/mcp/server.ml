@@ -75,7 +75,8 @@ let tool_descriptors =
        Tools.tools)
 
 (* Обработка одного JSON-RPC-запроса: [conn] — база, [actor] — агент. *)
-let process conn (actor : Actor.t) (request : Yojson.Safe.t) : Yojson.Safe.t Lwt.t =
+let process conn (actor : Actor.t) (scopes : string list)
+    (request : Yojson.Safe.t) : Yojson.Safe.t Lwt.t =
   let id = Yojson.Safe.Util.member "id" request in
   let method_ = Yojson.Safe.Util.(member "method" request |> Yojson.Safe.Util.to_string) in
   match method_ with
@@ -107,7 +108,16 @@ let process conn (actor : Actor.t) (request : Yojson.Safe.t) : Yojson.Safe.t Lwt
       if Tools.find name = None then
         Lwt.return (Rpc.error id Rpc.method_not_found ("нет инструмента: " ^ name))
       else
-        let* result = Tools.run conn actor name args in
+        (* Право токена проверяется до вызова: инструмент, меняющий трекер,
+           требует «task:write»; читающий — «task:read». Пустой список прав —
+           путь этапа 1: доверенная сеть, право задаёт роль. *)
+        let required = Tools.scope_of_tool name in
+        if scopes <> [] && not (List.mem required scopes) then
+          Lwt.return
+            (Rpc.error id Rpc.invalid_request
+               ("в токене нет права " ^ required ^ ": выдайте токен с этим scope"))
+        else
+          let* result = Tools.run conn actor name args in
         match result with
         | Ok json -> Lwt.return (Rpc.ok id json)
         | Error failure ->
@@ -131,9 +141,9 @@ let process conn (actor : Actor.t) (request : Yojson.Safe.t) : Yojson.Safe.t Lwt
 
 (** Обработка потока запросов: [actor] уже опознан. Ответ — JSON-RPC-ответ
     или null для уведомлений. *)
-let process_line conn actor line =
+let process_line conn actor scopes line =
   match Yojson.Safe.from_string line with
-  | request -> process conn actor request
+  | request -> process conn actor scopes request
   | exception Yojson.Json_error e ->
       Lwt.return (Rpc.error `Null Rpc.parse_error ("не разобрано: " ^ e))
 
@@ -158,8 +168,8 @@ let handler : Dream.handler =
               Dream.json ~status:`Unauthorized
                 (Yojson.Safe.to_string
                    (`Assoc [ ("error", `String (Service.Failure.to_string failure)) ]))
-          | Service.Credential.Verified (_, actor) ->
-              let* response = process_line conn actor body in
+          | Service.Credential.Verified (cred, actor) ->
+              let* response = process_line conn actor cred.scopes body in
               json_response response))
 
 (** stdio-мост: строки JSON-RPC на stdin, ответы на stdout (§6.2). *)
@@ -182,7 +192,7 @@ let run_stdio () =
                   match actor_outcome with
                   | Service.Credential.Invalid failure ->
                       Lwt.return (Rpc.error `Null Rpc.invalid_request (Service.Failure.to_string failure))
-                  | Service.Credential.Verified (_, actor) -> process_line conn actor line))
+                  | Service.Credential.Verified (cred, actor) -> process_line conn actor cred.scopes line))
         in
         output_string stdout (Yojson.Safe.to_string response ^ "\n");
         flush stdout;

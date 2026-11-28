@@ -16,7 +16,8 @@
   repo_evidence
   repo_activity
   repo_notification
-  repo_overview)
+  repo_overview
+  repo_goal)
  (libraries
   lwt
   yojson

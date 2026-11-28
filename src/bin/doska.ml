@@ -205,6 +205,29 @@ let cmd_serve =
     (Cmd.info "serve" ~doc:"Запустить HTTP-сервер трекера.")
     Term.(const run_serve $ db_uri $ port)
 
+(** Раздать очередь уведомлений: отдельный проход доставки.
+
+    Назначение кладёт уведомление в очередь, но отправка — отдельный шаг:
+    павший Mattermost не должен ломать назначение. Без этого прохода
+    исполнитель о новой задаче не узнает. *)
+let run_notify uri : (unit, string) result =
+  match
+    with_db uri (fun conn ->
+        let* outcome = Service.Mattermost.deliver_notifications conn in
+        match outcome with
+        | Error e -> Lwt_result.lift (Error e)
+        | Ok (sent, failed) ->
+            Printf.printf "уведомлений: доставлено %d, не доставлено %d\n" sent failed;
+            Lwt_result.lift (Ok ()))
+  with
+  | Ok () -> Ok ()
+  | Error e -> Error (Printf.sprintf "ошибка доставки: %s" e)
+
+let cmd_notify =
+  Cmd.v
+    (Cmd.info "notify" ~doc:"Раздать очередь уведомлений (DM в Mattermost).")
+    Term.(const run_notify $ db_uri)
+
 let cmd_version =
   Cmd.v
     (Cmd.info "version" ~doc:"Показать версию трекера.")
@@ -231,4 +254,4 @@ let () =
   in
   exit
     (Cmd.eval_result
-       (Cmd.group info [ cmd_migrate; cmd_health; cmd_serve; cmd_version; cmd_import; cmd_mcp ]))
+       (Cmd.group info [ cmd_migrate; cmd_health; cmd_serve; cmd_version; cmd_import; cmd_notify; cmd_mcp ]))
