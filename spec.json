@@ -3210,7 +3210,7 @@
       "id": "dead-schema-removed",
       "text": "Мёртвая схема удалена: таблицы status_rule и колонок оценок трудозатрат в базе нет, а вид задачи «цель» есть (ADR §3.9)",
       "scope": [
-        "migrations/007_goals_and_cleanup.sql", "test/check_dead_schema.sh",
+        "migrations/", "migrations/007_goals_and_cleanup.sql", "test/check_dead_schema.sh",
         "test/break/dead_schema_restored.sh"
       ],
       "source": {

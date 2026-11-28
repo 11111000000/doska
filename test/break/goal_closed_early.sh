@@ -5,8 +5,8 @@
 set -eu
 
 file=src/domain/rules.ml
-before='                  check_goal_closed ctx to_)))'
-after='                  Ok ()))'
+before='      if ctx.task_kind <> Task.Initiative then Ok ()'
+after='      if true then Ok ()'
 
 python3 - "$file" "$before" "$after" <<'PY'
 import pathlib, sys

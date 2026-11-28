@@ -6,7 +6,7 @@ set -eu
 
 file=src/api/auth.ml
 before='      if Service.Credential.has_scope cred required then'
-after='      if true then'
+after='      if Service.Credential.has_scope cred "task:read" then'
 
 python3 - "$file" "$before" "$after" <<'PY'
 import pathlib, sys
