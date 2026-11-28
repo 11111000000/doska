@@ -2982,7 +2982,9 @@
       "id": "webhook-command-fields",
       "text": "Команда /task разбирается позиционно: заголовок | проект | исполнитель | срок; проект и исполнитель не меняются местами (ADR §7.1)",
       "scope": [
-        "src/api/webhooks_mattermost.ml", "test/webhook_command_test.ml",
+        "src/api/webhooks_mattermost.ml",
+        "test/webhook_command_test.ml",
+        "test/check_webhook_command.sh",
         "test/break/webhook_fields_swapped.sh"
       ],
       "source": {
@@ -3001,7 +3003,7 @@
       "requirements": [
         {
           "kind": "verifier",
-          "spec": "dune exec --root . test/webhook_command_test.exe"
+          "spec": "sh test/check_webhook_command.sh"
         }
       ],
       "falsifier": "проект и исполнитель меняются местами: задача уходит в несуществующий проект",
@@ -3159,8 +3161,11 @@
       "id": "assignment-notifies",
       "text": "Назначение задачи уведомляет исполнителя: уведомление лежит в очереди доставки, показывая вид, адресата и то, что доставка не начата (ADR §3.8)",
       "scope": [
-        "src/service/task.ml", "src/service/notify.ml",
-        "src/db/repo_notification.ml", "test/assignment_notification_test.ml",
+        "src/service/task.ml",
+        "src/service/notify.ml",
+        "src/db/repo_notification.ml",
+        "test/assignment_notification_test.ml",
+        "test/check_assignment_notification.sh",
         "test/break/assignment_notification_removed.sh"
       ],
       "source": {
@@ -3174,7 +3179,7 @@
       "requirements": [
         {
           "kind": "verifier",
-          "spec": "dune exec --root . test/assignment_notification_test.exe"
+          "spec": "sh test/check_assignment_notification.sh"
         }
       ],
       "falsifier": "назначение не кладёт уведомление в очередь доставки",
