@@ -148,7 +148,7 @@ let tools : tool list =
               | Ok task -> text_result (Printf.sprintf "%s %s [%s] версия %d\n%s" task.Task.ref_ task.Task.title (Status.to_string task.Task.status) task.Task.version task.Task.description) |> Lwt_result.lift
               | Error f -> Lwt_result.lift (Error f))); };
     { name = "create_task";
-      description = "завести задачу: title обязателен; project, assignee, due_at, kind, priority по желанию";
+      description = "завести задачу: title обязателен; project, assignee, due_at по желанию; source_ref — ключ идемпотентности: повтор с тем же ключом вернёт ту же задачу, а не новую";
       input_schema =
         `Assoc
           [
@@ -162,6 +162,7 @@ let tools : tool list =
                   ("project", `Assoc [ ("type", `String "string") ]);
                   ("assignee", `Assoc [ ("type", `String "string") ]);
                   ("due_at", `Assoc [ ("type", `String "string") ]);
+                  ("source_ref", `Assoc [ ("type", `String "string") ]);
                 ] );
           ];
       run = (fun conn actor args ->
@@ -178,8 +179,12 @@ let tools : tool list =
                   priority = Task.P2;
                   due_at = arg_string args "due_at";
                   labels = [];
-                  source = Some "agent";
-                  source_ref = None;
+                  (* Источник — агент, а не «агент вообще»: ключ идемпотентности
+                     уникален в своём пространстве, иначе два агента с
+                     одинаковым ключом получат одну задачу (ADR §3.3: пара
+                     (source, source_ref) — уникальный ключ источника). *)
+                  source = Some ("mcp:" ^ actor.Actor.handle);
+                  source_ref = arg_string args "source_ref";
                   project = arg_string args "project";
                   assignee = arg_string args "assignee";
                   requester = None;
@@ -273,7 +278,7 @@ let tools : tool list =
               Lwt_result.lift
                 (Error (Service.Failure.Bad_request { message = "нужны ref и assignee" }))); };
     { name = "update_task";
-      description = "изменить поля: title, description, priority, due_at (версия читается автоматически)";
+      description = "изменить поля: title, description, priority, due_at; status — перевести задачу в другой статус (правила переходов и приёмку проверяет сервер); note — причина перехода";
       input_schema =
         `Assoc
           [
@@ -285,6 +290,10 @@ let tools : tool list =
                   ("ref", `Assoc [ ("type", `String "string") ]);
                   ("title", `Assoc [ ("type", `String "string") ]);
                   ("description", `Assoc [ ("type", `String "string") ]);
+                  ("priority", `Assoc [ ("type", `String "string") ]);
+                  ("due_at", `Assoc [ ("type", `String "string") ]);
+                  ("status", `Assoc [ ("type", `String "string") ]);
+                  ("note", `Assoc [ ("type", `String "string") ]);
                 ] );
           ];
       run = (fun conn actor args ->
@@ -297,26 +306,91 @@ let tools : tool list =
               match version_outcome with
               | Error f -> Lwt_result.lift (Error f)
               | Ok version -> (
-                  let fields : Db.Repo_task.patch =
-                    {
-                      title = arg_string args "title";
-                      description = arg_string args "description";
-                      priority = None;
-                      due_at =
-                        (match arg_string args "due_at" with
-                        | Some d -> Some (Some d)
-                        | None -> None);
-                      labels = None;
-                    }
+                  (* Статус — не поле, а переход: правила переходов, вопрос и
+                     приёмку проверяет сервис, поэтому update_task идёт в тот
+                     же сервисный слой, что REST (§6.0), а не правит колонку. *)
+                  let* moved =
+                    match arg_string args "status" with
+                    | None -> Lwt_result.lift (Ok None)
+                    | Some name -> (
+                        match Status.of_string name with
+                        | None ->
+                            Lwt_result.lift
+                              (Error
+                                 (Service.Failure.Bad_request
+                                    { message = "неизвестный статус: " ^ name }))
+                        | Some target ->
+                            let* outcome =
+                              Service.Task.transition conn ~actor
+                                ~interface_:Interface.Mcp ~ref_ ~target ~version
+                                ~note:(arg_string args "note")
+                            in
+                            (match outcome with
+                            | Ok task -> Lwt_result.lift (Ok (Some task))
+                            | Error f -> Lwt_result.lift (Error f)))
                   in
-                  let* outcome =
-                    Service.Task.patch conn ~actor ~interface_:Interface.Mcp ~ref_
-                      ~version fields
-                  in
-                  (match outcome with
-                  | Ok task -> Lwt_result.lift (text_result ("изменено " ^ task.Task.ref_))
-                  | Error f -> Lwt_result.lift (Error f))))) ;};
-    { name = "comment_on_task";
+                  (match moved with
+                  | Error f -> Lwt_result.lift (Error f)
+                  | Ok moved_task -> (
+                      let priority =
+                        match arg_string args "priority" with
+                        | None -> Ok None
+                        | Some p -> (
+                            match Task.priority_of_string p with
+                            | Some pr -> Ok (Some pr)
+                            | None ->
+                                Error
+                                  (Service.Failure.Bad_request
+                                     { message = "неизвестный приоритет: " ^ p }))
+                      in
+                      (match priority with
+                      | Error f -> Lwt_result.lift (Error f)
+                      | Ok priority -> (
+                          let has_fields =
+                            arg_string args "title" <> None
+                            || arg_string args "description" <> None
+                            || priority <> None
+                            || arg_string args "due_at" <> None
+                          in
+                          if not has_fields then
+                            (match moved_task with
+                            | Some task ->
+                                Lwt_result.lift
+                                  (text_result
+                                     ("статус изменён: " ^ task.Task.ref_ ^ " ["
+                                    ^ Status.to_string task.Task.status ^ "]"))
+                            | None ->
+                                Lwt_result.lift
+                                  (Error
+                                     (Service.Failure.Bad_request
+                                        { message = "нечего менять: укажите status или поля" })))
+                          else (
+                            let version =
+                              match moved_task with
+                              | Some task -> task.Task.version
+                              | None -> version
+                            in
+                            let fields : Db.Repo_task.patch =
+                              {
+                                title = arg_string args "title";
+                                description = arg_string args "description";
+                                priority;
+                                due_at =
+                                  (match arg_string args "due_at" with
+                                  | Some d -> Some (Some d)
+                                  | None -> None);
+                                labels = None;
+                              }
+                            in
+                            let* outcome =
+                              Service.Task.patch conn ~actor ~interface_:Interface.Mcp
+                                ~ref_ ~version fields
+                            in
+                            (match outcome with
+                            | Ok task ->
+                                Lwt_result.lift
+                                  (text_result ("изменено " ^ task.Task.ref_))
+                            | Error f -> Lwt_result.lift (Error f)))))))))) };    { name = "comment_on_task";
       description = "комментарий к задаче";
       input_schema =
         `Assoc

@@ -87,7 +87,24 @@ jobs:
           base="https://github.com/11111000000/math-coding/releases/download/${version}"
           dir="$RUNNER_TEMP/mathc"
           mkdir -p "$dir"
-          curl -fsSL "$base/$asset" -o "$dir/mathc"
+          # Раннер бывает «мигающим»: один сетевой сбой не должен съедать
+          # весь цикл CI. Качаем с повторами, а целостность проверяем строго:
+          # несовпадение хеша — не флак, а чужой бинарь.
+          fetched=0
+          for attempt in 1 2 3 4 5; do
+            if curl -fsSL --retry 2 --retry-delay 5 --retry-connrefused \
+                 "$base/$asset" -o "$dir/mathc"; then
+              fetched=1
+              break
+            fi
+            echo "попытка $attempt: не скачалось, повторяю" >&2
+            rm -f "$dir/mathc"
+            sleep $((attempt * 5))
+          done
+          if [ "$fetched" -ne 1 ]; then
+            echo "не удалось скачать mathc $version после пяти попыток" >&2
+            exit 1
+          fi
           actual="$(sha256sum "$dir/mathc" | cut -d' ' -f1)"
           if [ "$actual" != "$expected" ]; then
             echo "не совпала контрольная сумма mathc: ожидалось $expected, получено $actual" >&2
