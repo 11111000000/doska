@@ -8,5 +8,5 @@
     "jsx": "react-jsx",
     "types": ["node"]
   },
-  "include": ["src/**/*.ts", "client/**/*.tsx", "client/**/*.ts", "server/**/*.ts", "shared/**/*.ts", "index.server.ts", "index.client.tsx"]
+  "include": ["src/**/*.ts", "client/**/*.tsx", "client/**/*.ts", "server/**/*.ts", "shared/**/*.ts", "test/**/*.ts", "index.server.ts", "index.client.tsx"]
 }

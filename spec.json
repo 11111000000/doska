@@ -2982,8 +2982,7 @@
       "id": "webhook-command-fields",
       "text": "Команда /task разбирается позиционно: заголовок | проект | исполнитель | срок; проект и исполнитель не меняются местами (ADR §7.1)",
       "scope": [
-        "src/api/webhooks_mattermost.ml",
-        "test/webhook_command_test.ml",
+        "src/api/webhooks_mattermost.ml", "test/webhook_command_test.ml",
         "test/check_webhook_command.sh",
         "test/break/webhook_fields_swapped.sh"
       ],
@@ -3001,10 +3000,7 @@
       },
       "owner": "Peter",
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_webhook_command.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_webhook_command.sh" }
       ],
       "falsifier": "проект и исполнитель меняются местами: задача уходит в несуществующий проект",
       "register": "fact",
@@ -3161,8 +3157,7 @@
       "id": "assignment-notifies",
       "text": "Назначение задачи уведомляет исполнителя: уведомление лежит в очереди доставки, показывая вид, адресата и то, что доставка не начата (ADR §3.8)",
       "scope": [
-        "src/service/task.ml",
-        "src/service/notify.ml",
+        "src/service/task.ml", "src/service/notify.ml",
         "src/db/repo_notification.ml",
         "test/assignment_notification_test.ml",
         "test/check_assignment_notification.sh",
@@ -3215,8 +3210,8 @@
       "id": "dead-schema-removed",
       "text": "Мёртвая схема удалена: таблицы status_rule и колонок оценок трудозатрат в базе нет, а вид задачи «цель» есть (ADR §3.9)",
       "scope": [
-        "migrations/", "migrations/007_goals_and_cleanup.sql", "test/check_dead_schema.sh",
-        "test/break/dead_schema_restored.sh"
+        "migrations/", "migrations/007_goals_and_cleanup.sql",
+        "test/check_dead_schema.sh", "test/break/dead_schema_restored.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3232,6 +3227,32 @@
       "falsifier": "мёртвая таблица или колонки снова в схеме либо вида «цель» нет",
       "register": "fact",
       "control": "sh test/break/dead_schema_restored.sh",
+      "waiver": null
+    },
+    {
+      "id": "paseo-token-file-fallback",
+      "text": "Токен панели doska берётся из файла ~/.doska/token, если он не задан в настройках плагина: ручная вставка токена в панель не нужна (D4-R, §7.2)",
+      "scope": [
+        "frontend/plugins/paseo/server/token.ts",
+        "frontend/plugins/paseo/test/token.test.ts",
+        "frontend/plugins/paseo/index.server.ts",
+        "test/check_paseo_token.sh",
+        "test/break/paseo_token_file_fallback_removed.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_paseo_token.sh" }
+      ],
+      "falsifier": "плагин не читает токен из файла: панель требует ручной вставки токена в настройках",
+      "register": "fact",
+      "control": "sh test/break/paseo_token_file_fallback_removed.sh",
       "waiver": null
     }
   ],
