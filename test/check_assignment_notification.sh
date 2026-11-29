@@ -44,6 +44,7 @@ if "~actor_id:(Some target.Actor.id)" not in body:
 PY
 
 # 2. Поведенческая часть: тест на живой базе.
+mkdir -p "$root/_build"
 rm -rf "$root/_build/verify"
 dune exec --root . --build-dir "$root/_build/verify" test/assignment_notification_test.exe >/dev/null \
   || fail "назначение не уведомляет исполнителя"

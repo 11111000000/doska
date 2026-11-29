@@ -32,6 +32,7 @@ if "let assignee = at 2 in" not in source:
 PY
 
 # 2. Поведенческая часть: тест на живой базе.
+mkdir -p "$root/_build"
 rm -rf "$root/_build/verify"
 dune exec --root . --build-dir "$root/_build/verify" test/webhook_command_test.exe >/dev/null \
   || fail "поля команды разбираются неверно"
