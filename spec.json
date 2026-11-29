@@ -2797,7 +2797,7 @@
     },
     {
       "id": "mcp-tools-contract",
-      "text": "tools/list отдает все 16 инструментов ADR §6.2 с их схемами из одного описания (§6.2)",
+      "text": "tools/list отдает все 16 инструментов ADR §6.2 с их схемами из одного описания; у каждого схема объекта, а у update_task и create_task — контрактные аргументы status и source_ref (§6.2)",
       "scope": [
         "src/mcp/dune", "src/mcp/server.ml", "src/mcp/tools.ml",
         "test/break/mcp_tools_list_short.sh", "test/mcp_test.ml"
@@ -2816,7 +2816,7 @@
           "spec": "dune exec --root . test/mcp_test.exe"
         }
       ],
-      "falsifier": "tools/list теряет инструмент: список короче 16",
+      "falsifier": "tools/list теряет инструмент или у инструмента пропадает схема с контрактным аргументом: status у update_task, source_ref у create_task",
       "register": "fact",
       "control": "sh test/break/mcp_tools_list_short.sh",
       "waiver": null
@@ -3007,6 +3007,57 @@
       "falsifier": "повторный импорт создаёт вторую задачу на ту же карточку",
       "register": "fact",
       "control": "sh test/break/teamboard_source_ref_dropped.sh",
+      "waiver": null
+    },
+    {
+      "id": "mcp-update-status",
+      "text": "update_task переводит задачу в другой статус через сервисный слой: правила переходов и приёмку (R1) проверяет сервер (§6.2, §6.0, §4.2)",
+      "scope": [
+        "src/mcp/tools.ml", "test/mcp_test.ml",
+        "test/check_mcp_update_status.sh",
+        "test/break/mcp_update_status_dropped.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "review": null
+      },
+      "owner": "Peter",
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_mcp_update_status.sh" }
+      ],
+      "falsifier": "агент правит статус в обход сервиса и закрывает задачу сам, минуя R1",
+      "register": "fact",
+      "control": "sh test/break/mcp_update_status_dropped.sh",
+      "waiver": null
+    },
+    {
+      "id": "mcp-create-idempotent",
+      "text": "создание через MCP идемпотентно по source_ref: повтор с тем же ключом возвращает ту же задачу, а не плодит дубль (§3.3, §8)",
+      "scope": [
+        "src/mcp/tools.ml", "test/mcp_test.ml",
+        "test/check_mcp_create_idempotent.sh",
+        "test/break/mcp_create_source_ref_dropped.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "review": null
+      },
+      "owner": "Peter",
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_mcp_create_idempotent.sh"
+        }
+      ],
+      "falsifier": "повтор create_task с тем же source_ref заводит вторую задачу",
+      "register": "fact",
+      "control": "sh test/break/mcp_create_source_ref_dropped.sh",
       "waiver": null
     }
   ],
