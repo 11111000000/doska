@@ -25,3 +25,4 @@ _build/
 node_modules/
 frontend/packages/core/dist/
 frontend/apps/web/dist/
+frontend/plugins/paseo/dist/

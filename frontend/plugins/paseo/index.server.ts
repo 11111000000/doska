@@ -9,6 +9,7 @@ import {
   reviewRpc,
 } from "./shared/doska-rpc.js";
 import { doskaSettings } from "./shared/doska-settings.js";
+import { tokenFromFile } from "./server/token.js";
 
 const claimedByAgent = new Map<string, string>();
 
@@ -25,8 +26,9 @@ export default function contribute(server: PluginServerContext) {
       state.status === "ready"
         ? state.values
         : { token: "", baseUrl: "http://127.0.0.1:8560" };
+    const fromFile = tokenFromFile(process.env.HOME ?? "");
     return {
-      token: input.token ?? fallback.token,
+      token: input.token ?? (fallback.token !== "" ? fallback.token : fromFile),
       baseUrl: input.baseUrl ?? fallback.baseUrl,
     };
   };
