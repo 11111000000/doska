@@ -35,6 +35,16 @@ let issue_token () =
   | Ok (_, token) -> token
   | Error f -> failwith ("токен не выдан: " ^ Service.Failure.to_string f)
 
+(** Токен с заданными правами: scope — часть учётки. *)
+let issue_token_with_scopes scopes =
+  match
+    Support.run
+      (Service.Credential.issue conn ~actor_id:agent.Actor.id ~title:"mcp ключ"
+         ~scopes ~created_by_id:agent.Actor.id ())
+  with
+  | Ok (_, token) -> token
+  | Error f -> failwith ("токен не выдан: " ^ Service.Failure.to_string f)
+
 let call ?(token = None) ?(body = "") () =
   let headers =
     match token with
@@ -134,6 +144,31 @@ let test_create_and_my_tasks () =
   let text = content_text value in
   Alcotest.(check bool) "заявка по MCP" true (has_sub text "взято в работу")
 
+(** Право токена проверяется по инструменту: читающий токен не создаёт
+    задачи. Scope хранится у учётки, поэтому право не зависит от роли. *)
+let test_read_only_token_cannot_write () =
+  let token = issue_token_with_scopes [ "task:read" ] in
+  let params =
+    `Assoc
+      [
+        ("name", `String "create_task");
+        ( "arguments",
+          `Assoc
+            [
+              ("title", `String "Задача от читателя");
+              ("project", `String "MCPMAIN");
+              ("source_ref", `String "mcp-readonly");
+            ] );
+      ]
+  in
+  let _, value = rpc ~token:(Some token) "7" "tools/call" (Some params) in
+  let text = content_text value in
+  Alcotest.(check bool) "отказ называет право" true (has_sub text "task:write");
+  (* Читающий токен читает. *)
+  let _, value = rpc ~token:(Some token) "8" "tools/list" (Some (`Assoc [])) in
+  Alcotest.(check bool) "чтение разрешено" true
+    (has_sub (Yojson.Safe.to_string value) "create_task")
+
 let test_business_refusal_is_error () =
   let token = issue_token () in
   (* Агент пытается закрыть backlog-задачу: правило запрещает переход. *)
@@ -168,5 +203,6 @@ let () =
           test_case "create_task идемпотентен и claim берёт" `Quick
             test_create_and_my_tasks;
           test_case "бизнес-отказ — isError" `Quick test_business_refusal_is_error;
+          test_case "читающий токен не пишет" `Quick test_read_only_token_cannot_write;
         ] );
     ]

@@ -17,38 +17,6 @@ open Domain
 
 let ( let* ) t f = Lwt.bind t f
 
-type config = { base_url : string; token : string; bot_id : string }
-
-(** Конфигурация из окружения на каждый запрос: секрет не живёт в памяти
-    дольше обработки. [Error] — интеграция не настроена. *)
-let config () : (config, string) result =
-  let read name = match Sys.getenv_opt name with Some v -> String.trim v | None -> "" in
-  (* Токен — из окружения; если дан путь к файлу (nix-секрет в
-     /etc/secrets), читаем оттуда: значение секрета не попадает ни в
-     переменные окружения, ни в список процессов. *)
-  let token =
-    match read "DOSKA_MATTERMOST_TOKEN" with
-    | "" -> (
-        match read "DOSKA_MATTERMOST_TOKEN_FILE" with
-        | "" -> ""
-        | path -> (
-            try
-              let ic = open_in path in
-              let value = String.trim (input_line ic) in
-              close_in ic;
-              value
-            with _ -> ""))
-    | value -> value
-  in
-  if token = "" then Error "DOSKA_MATTERMOST_TOKEN (или ..._TOKEN_FILE) не задана"
-  else
-    Ok
-      {
-        base_url =
-          (match read "DOSKA_MATTERMOST_URL" with "" -> "http://127.0.0.1:8065" | v -> v);
-        token;
-        bot_id = read "DOSKA_MATTERMOST_BOT_ID";
-      }
 
 let respond_mm ?(status = `OK) text =
   Dream.json ~status
@@ -203,21 +171,13 @@ let button conn ~actor ~payload_json =
     Mattermost API; интеграция не настроена — тихо пропускаем, уведомления
     остаются pending до следующего прохода. *)
 let deliver conn =
-  match config () with
-  | Error _ -> Lwt_result.lift (Ok (0, 0))
-  | Ok cfg -> (
-      let bot_id = cfg.bot_id in
-      if bot_id = "" then Lwt_result.lift (Ok (0, 0))
-      else
-        Service.Notify.deliver_pending conn ~send:(fun ~mm_user_id ~text ->
-            Service.Mattermost.send_dm ~base_url:cfg.base_url ~token:cfg.token
-              ~me_id:bot_id ~user_id:mm_user_id ~text))
+  Service.Mattermost.deliver_notifications conn
 
 (* ------------------------------------------------------------ обработчик --- *)
 
 let handle req =
   let* body = Dream.body req in
-  match config () with
+  match Service.Mattermost.config () with
   | Error e ->
       Dream.json ~status:`Service_Unavailable
         (Yojson.Safe.to_string (`Assoc [ ("text", `String ("интеграция не настроена: " ^ e)) ]))

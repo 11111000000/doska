@@ -66,6 +66,14 @@
     .lists { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; }
     .lists section { flex: 1 1 380px; }
     .muted { color: var(--muted); }
+    .goal { background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; margin-bottom: 12px; }
+    .goal h3 { margin: 0 0 8px; font-size: 15px; }
+    .goal-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .goal-bar { display: inline-block; width: 220px; height: 10px; background: var(--background);
+      border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+    .goal-fill { display: block; height: 100%; background: var(--accent); }
+    .goal-blocked { color: var(--danger); margin: 8px 0 2px; }
   </style>
 </head>
 <body>
@@ -74,6 +82,7 @@
     <nav id="nav">
       <a data-screen="mine" href="#mine">мои задачи</a>
       <a data-screen="board" href="#board">доска</a>
+      <a data-screen="goals" href="#goals">цели</a>
       <a data-screen="overview" href="#overview">обзор</a>
     </nav>
     <span id="who"></span>

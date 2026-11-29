@@ -48,6 +48,7 @@ export const TASK_KINDS = [
   "question",
   "spike",
   "risk",
+  "initiative",
 ] as const;
 export type TaskKind = (typeof TASK_KINDS)[number];
 
@@ -89,6 +90,23 @@ export interface Task {
 
 export const PROJECT_AUTONOMY = ["human_gate", "auto"] as const;
 export type ProjectAutonomy = (typeof PROJECT_AUTONOMY)[number];
+
+/** Цель с прогрессом: сама цель — задача вида initiative, работы и блокеры —
+    задачи. Прогресс считает сервер (ADR §6.1): клиент отражает модель
+    сервера, а не считает её заново. */
+export interface GoalItem {
+  goal: Task;
+  /** Закрытые работы. */
+  done: number;
+  /** Работы в пути (отменённые не в счёт). */
+  total: number;
+  /** Процент выполнения: 0…100. */
+  percent: number;
+  /** Работы, реализующие цель (связь implements). */
+  implementing: Task[];
+  /** Открытые блокеры пути: из-за них цель сейчас недостижима. */
+  blockers: Task[];
+}
 
 export interface Project {
   id: string;

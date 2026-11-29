@@ -267,13 +267,20 @@ let with_admin_handles handles run =
 
 (* --------------------------------------------------- проверки по базе --- *)
 
-(** Уведомления задачи: outbox ждёт доставки, и в нём видно адресата. *)
-let notifications_of ref_ =
+(** Уведомления задачи: outbox ждёт доставки, и в нём видно адресата.
+
+    Вид уведомления — часть фильтра: задача, созданная с исполнителем,
+    лежит в очереди с уведомлением о назначении, и проверка вопроса смотрит
+    именно на своё. *)
+let notifications_of ?(kind = "") ref_ =
   let sql =
     Printf.sprintf
       "SELECT row_to_json(n)::text FROM notification n \
-       WHERE n.task_id = (SELECT id FROM task WHERE ref = %s) ORDER BY n.created_at, n.id"
+       WHERE n.task_id = (SELECT id FROM task WHERE ref = %s) %s \
+       ORDER BY n.created_at, n.id"
       (Db.Conn.quote ref_)
+      (if kind = "" then ""
+       else Printf.sprintf "AND n.kind = %s" (Db.Conn.quote kind))
   in
   match Support.run (Db.Conn.query_json_rows conn sql) with
   | Ok rows -> rows
@@ -489,7 +496,7 @@ let test_notification_is_queued () =
       "needs_input" 1
   in
   Alcotest.(check int) "код ответа" 200 code;
-  let notifications = notifications_of ref_ in
+  let notifications = notifications_of ~kind:"needs_input" ref_ in
   let notification =
     match notifications with
     | [ one ] -> one

@@ -104,6 +104,20 @@ let project_of_card key =
       in
       if head = "" then None else Some (sanitize_key head)
 
+(** Описание цели: зачем она и какого результата ждут.
+
+    Инициатива отвечает на два разных вопроса — «зачем» ([why]) и «какого
+    результата ждём» ([outcome]); у задачи одно поле описания, поэтому ответы
+    различаются подписями, а не сливаются в прозу. *)
+let description_of (value : Yojson.Safe.t) : string =
+  let why = str "why" value in
+  let outcome = str "outcome" value in
+  match (why, outcome) with
+  | "", "" -> ""
+  | why, "" -> why
+  | "", outcome -> "Ожидаемый результат: " ^ outcome
+  | why, outcome -> why ^ "\n\nОжидаемый результат: " ^ outcome
+
 (* ------------------------------------------------------------- владельцы --- *)
 
 (** Владелец из annotations/epics: алиас в пространстве "teamboard", иначе
@@ -335,9 +349,10 @@ let cards_of value : string list =
   List.filter_map (function `String s -> Some s | _ -> None) (list "cards" value)
 
 let link_cards conn ~epic ~cards : (int, Failure.t) result Lwt.t =
-  (* Каждая карточка инициативы — связь relates_to с задачей инициативы.
-     Повторный импорт не плодит связи: уже существующая связь считается
-     найденной и пропускается. *)
+  (* Каждая карточка инициативы — работа, реализующая цель: связь
+     [implements] идёт от работы к цели (карточка → инициатива), потому что
+     «реализует» читается от работы. Повторный импорт не плодит связи: уже
+     существующая связь считается найденной и пропускается. *)
   let rec loop count = function
     | [] -> Lwt_result.lift (Ok count)
     | card :: rest ->
@@ -358,8 +373,8 @@ let link_cards conn ~epic ~cards : (int, Failure.t) result Lwt.t =
                 loop count rest
             | Ok (Some task) ->
                 Lwt.bind
-                  (Db.Repo_link.find conn ~from_id:epic.Domain.Task.id
-                     ~to_id:task.Domain.Task.id ~kind:Domain.Link.Relates_to
+                  (Db.Repo_link.find conn ~from_id:task.Domain.Task.id
+                     ~to_id:epic.Domain.Task.id ~kind:Domain.Link.Implements
                   |> Lwt_result.map_error storage_error)
                   (fun existing ->
                     match existing with
@@ -371,9 +386,9 @@ let link_cards conn ~epic ~cards : (int, Failure.t) result Lwt.t =
                     | Ok (Some _) -> loop (count + 1) rest
                     | Ok None ->
                         Lwt.bind
-                          (Db.Repo_link.create conn ~from_id:epic.Domain.Task.id
-                             ~to_id:task.Domain.Task.id
-                             ~kind:Domain.Link.Relates_to ~created_by_id:None
+                          (Db.Repo_link.create conn ~from_id:task.Domain.Task.id
+                             ~to_id:epic.Domain.Task.id
+                             ~kind:Domain.Link.Implements ~created_by_id:None
                           |> Lwt_result.map_error storage_error)
                           (fun _ -> loop (count + 1) rest)))
   in
@@ -413,8 +428,8 @@ let import_epics conn (data : Yojson.Safe.t) ~actor :
                   in
                   let input : Task.create_input =
                     { title;
-                      description = str "why" value;
-                      kind = Domain.Task.Decision;
+                      description = description_of value;
+                      kind = Domain.Task.Initiative;
                       status;
                       priority = Domain.Task.P2;
                       due_at = None;

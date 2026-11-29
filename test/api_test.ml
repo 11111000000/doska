@@ -1086,6 +1086,17 @@ let issue_token_for actor_id title =
   | Error failure ->
       failwith ("токен не выдан: " ^ Service.Failure.to_string failure)
 
+(** Токен с заданными правами: scope — часть учётки, а не роль. *)
+let issue_token_with_scopes actor_id title scopes =
+  match
+    Support.run
+      (Service.Credential.issue conn ~actor_id ~title ~scopes
+         ~created_by_id:actor_id ())
+  with
+  | Ok (_, token) -> token
+  | Error failure ->
+      failwith ("токен не выдан: " ^ Service.Failure.to_string failure)
+
 (* Ссылки задач из тела списка: для приоритета bearer над заголовком. *)
 let items_refs text =
   match field "items" (json text) with
@@ -1102,6 +1113,32 @@ let test_bearer_authenticates () =
   let _, token = issue_token_for agent.Actor.id "ключ для списка" in
   let code, _ = call ~bearer:(Some token) "/api/v1/tasks" in
   Alcotest.(check int) "запрос с bearer — 200" 200 code
+
+(** Право токена проверяется на границе: читающий токен читает, но не пишет.
+
+    Scope хранится у учётки агента, поэтому право не зависит от роли: агент с
+    правом писать — тот же агент с другим токеном. *)
+let test_scopes_are_enforced () =
+  let token =
+    issue_token_with_scopes agent.Actor.id "ключ только на чтение" [ "task:read" ]
+  in
+  let code, _ = call ~bearer:(Some token) "/api/v1/tasks" in
+  Alcotest.(check int) "чтение — 200" 200 code;
+  let body =
+    Yojson.Safe.to_string
+      (`Assoc
+        [
+          ("title", `String "проба");
+          ("kind", `String "task");
+          ("status", `String "todo");
+          ("priority", `String "p2");
+        ])
+  in
+  let code, text =
+    call ~method_:`POST ~bearer:(Some token) ~body "/api/v1/tasks"
+  in
+  Alcotest.(check int) "запись без права — 403" 403 code;
+  if not (String.length text >= 0) then Alcotest.fail "нечего проверять"
 
 let test_credentials_routes () =
   let _, token = issue_token_for agent.Actor.id "ключ учёток" in
@@ -1284,6 +1321,8 @@ let () =
         [
           Alcotest.test_case "bearer опознаёт актора" `Quick
             test_bearer_authenticates;
+          Alcotest.test_case "scope токена проверяется" `Quick
+            test_scopes_are_enforced;
           Alcotest.test_case "маршруты учёток работают" `Quick
             test_credentials_routes;
           Alcotest.test_case "отзыв гасит доступ" `Quick

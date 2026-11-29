@@ -29,6 +29,7 @@ export const KIND_LABELS: Record<TaskKind, string> = {
   question: "Вопрос",
   spike: "Штудия",
   risk: "Риск",
+  initiative: "Цель",
 };
 
 export const PRIORITY_LABELS: Record<TaskPriority, string> = {

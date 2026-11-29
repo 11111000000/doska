@@ -13,6 +13,9 @@ type kind =
   | Question
   | Spike
   | Risk
+  | Initiative
+  (** Цель: верхняя единица, к которой ведут работы. Не обязательство,
+      а то, ради чего обязательства и берут. *)
 
 type priority =
   | P0
@@ -74,6 +77,7 @@ let kind_to_string : kind -> string = function
   | Question -> "question"
   | Spike -> "spike"
   | Risk -> "risk"
+  | Initiative -> "initiative"
 
 let kind_of_string : string -> kind option = function
   | "task" -> Some Task
@@ -85,6 +89,7 @@ let kind_of_string : string -> kind option = function
   | "question" -> Some Question
   | "spike" -> Some Spike
   | "risk" -> Some Risk
+  | "initiative" -> Some Initiative
   | _ -> None
 
 let priority_to_string : priority -> string = function

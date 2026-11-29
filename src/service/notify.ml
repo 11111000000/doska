@@ -23,7 +23,13 @@ let text_of kind payload =
   in
   let title = field "title" in
   let question = field "question" in
+  let task = field "task" in
+  let with_task text =
+    if task = "" then text else text ^ " (" ^ task ^ ")"
+  in
   match kind with
+  | "assigned" when title <> "" -> with_task ("Вам назначена задача: " ^ title)
+  | "assigned" -> with_task "Вам назначена задача"
   | "needs_input" when question <> "" -> "Задача ждёт вашего ответа: " ^ question
   | "needs_input" when title <> "" -> "Задача ждёт вашего ответа: " ^ title
   | _ when title <> "" -> "Уведомление по задаче: " ^ title

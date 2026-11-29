@@ -98,9 +98,9 @@ let test_import_maps_columns_and_owners () =
     (Status.to_string wip.Task.status);
   let planned = task_by_source_ref "impfixture-beta::plan:three" in
   Alcotest.(check string) "planned → todo" "todo" (Status.to_string planned.Task.status);
-  (* Инициатива — задача вида decision. *)
+  (* Инициатива — цель: вид задачи «initiative». *)
   let epic = task_by_source_ref "epic:impfixture-epic" in
-  Alcotest.(check string) "инициатива — решение" "decision"
+  Alcotest.(check string) "инициатива — цель" "initiative"
     (Domain.Task.kind_to_string epic.Task.kind);
   cleanup ()
 

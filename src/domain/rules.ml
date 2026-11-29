@@ -48,6 +48,11 @@ type context = {
   (** Сколько детей задачи ещё открыто. Число считает владелец факта
       (сервис), решение принимает домен. *)
   open_children : int;
+  (** Вид задачи: цель ([Task.Initiative]) закрывается по своим правилам. *)
+  task_kind : Task.kind;
+  (** Сколько работ, реализующих цель, ещё открыто. Число считает владелец
+      факта (сервис), решение принимает домен. *)
+  open_implementing : int;
   asked_to_id : string option;
   (** Адресат вопроса: при входе в needs_input — кому адресуем вопрос;
       при выходе — кому был адресован открытый вопрос. *)
@@ -57,8 +62,8 @@ type context = {
 
 (** Конструктор контекста: собирает проверку из ролей и фактов. *)
 let make_context ~actor ~project_autonomy ~assignee_id ~is_requester ~is_supervisor
-    ~is_admin ~has_accept_right ~note ~has_evidence ~open_children ~asked_to_id
-    ~answer : context =
+    ~is_admin ~has_accept_right ~note ~has_evidence ~open_children ~task_kind
+    ~open_implementing ~asked_to_id ~answer : context =
   {
     actor;
     project_autonomy;
@@ -70,6 +75,8 @@ let make_context ~actor ~project_autonomy ~assignee_id ~is_requester ~is_supervi
     note;
     has_evidence;
     open_children;
+    task_kind;
+    open_implementing;
     asked_to_id;
     answer;
   }
@@ -205,6 +212,24 @@ let check_parent_closed ctx to_ =
              ctx.open_children)
   | _ -> Ok ()
 
+(** Цель не закрывается, пока открыты её работы.
+
+    Смысл тот же, что у родителя и детей (D7), но другое отношение: «цель» и
+    «её работы» — это связь [implements], а не дерево. Закрытая цель с открытыми
+    работами обманывает читателя прогресса: он увидит «достигнутую» цель, а
+    часть пути ещё открыта. *)
+let check_goal_closed ctx to_ =
+  match to_ with
+  | Done ->
+      if ctx.task_kind <> Task.Initiative then Ok ()
+      else if ctx.open_implementing = 0 then Ok ()
+      else
+        Error
+          (Printf.sprintf
+             "у цели открытых работ: %d — цель закрывают после работ"
+             ctx.open_implementing)
+  | _ -> Ok ()
+
 (** Проверка перехода. Возвращает причину отказа — её можно показать. *)
 let check ctx from_ to_ : (unit, string) result =
   match find_transition from_ to_ with
@@ -215,7 +240,8 @@ let check ctx from_ to_ : (unit, string) result =
   | Some tr ->
       Result.bind (check_permission ctx tr.permission) (fun () ->
           Result.bind (check_requirements ctx tr.requirements) (fun () ->
-              check_parent_closed ctx to_))
+              Result.bind (check_parent_closed ctx to_) (fun () ->
+                  check_goal_closed ctx to_)))
 
 (** Исходный статус для заявки.
 

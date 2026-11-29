@@ -10,6 +10,7 @@ import {
   apiErrorSchema,
   actorPageSchema,
   actorSchema,
+  goalsSchema,
   issuedCredentialSchema,
   overviewSchema,
   pageSchema,
@@ -20,6 +21,7 @@ import {
 import type {
   ApiErrorBody,
   Credential,
+  GoalItem,
   IssuedCredential,
   Overview,
   Page,
@@ -241,6 +243,15 @@ export class DoskaClient {
 
   revokeCredential(id: string): Promise<Result<void>> {
     return this.request("DELETE", `/api/v1/credentials/${encodeURIComponent(id)}`);
+  }
+
+  goals(project?: string): Promise<Result<{ items: GoalItem[] }>> {
+    return this.request(
+      "GET",
+      `/api/v1/goals${query({ project })}`,
+      undefined,
+      goalsSchema,
+    );
   }
 
   projects(): Promise<Result<Project[]>> {

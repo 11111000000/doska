@@ -14,7 +14,8 @@
   credential
   notify
   task
-  overview)
+  overview
+  goal)
  (libraries
   db
   domain
