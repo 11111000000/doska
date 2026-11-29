@@ -126,9 +126,8 @@ let routes =
 let handler = Dream.router routes
 
 let serve ~port =
-  (* Dream слушает [localhost], а не [127.0.0.1]: на этом хосте [localhost]
-     резолвится в IPv6 [::1], и IPv4-подключения отклоняются. Сообщение
-     говорит ровно то, что происходит, чтобы его не приняли за гарантию. *)
-  Printf.printf "doska %s: слушаю localhost:%d (dream биндит [::1])\n"
+  (* Явный IPv4-адрес: Caddy реверсит на 127.0.0.1, а [localhost] на этом
+     хосте резолвится в IPv6 [::1], и IPv4-подключения отклонялись бы. *)
+  Printf.printf "doska %s: слушаю 127.0.0.1:%d\n"
     Version.version port;
-  Dream.run ~port handler
+  Dream.run ~interface:"127.0.0.1" ~port handler
