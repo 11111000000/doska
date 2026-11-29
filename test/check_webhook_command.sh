@@ -2,11 +2,9 @@
 # Проверка: команда /task разбирается позиционно — проект и исполнитель не
 # меняются местами (ADR §7.1).
 #
-# Проверка двухслойная: статическая часть смотрит на разбор позиций (её
-# ломает отрицательный control), поведенческая — запускает тест на живой
-# базе. Причина двух частей та же, что и в check_assignment_notification.sh:
-# копия дерева у mathc наследует состояние сборки dune, и бинарник в ней может
-# остаться прежним.
+# Статический слой: разбор позиций в коде (его ломает отрицательный control).
+# Поведенческий слой: тот же тест на живой базе, в отдельной копии исходников
+# (причина — в комментарии к check_assignment_notification.sh).
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -31,10 +29,14 @@ if "let assignee = at 2 in" not in source:
     sys.exit("исполнитель берётся не со второй позиции")
 PY
 
-# 2. Поведенческая часть: тест на живой базе.
-mkdir -p "$root/_build"
-rm -rf "$root/_build/verify"
-dune exec --root . --build-dir "$root/_build/verify" test/webhook_command_test.exe >/dev/null \
+# 2. Поведенческая часть: копия исходников с нуля.
+tmp=$(mktemp -d /tmp/doska-verify-XXXX)
+cleanup() { rm -rf "$tmp"; }
+trap cleanup EXIT INT TERM
+tar -cf - src test migrations dune dune-project doska.opam flake.nix \
+  | tar -xf - -C "$tmp"
+
+dune exec --root "$tmp" test/webhook_command_test.exe >/dev/null \
   || fail "поля команды разбираются неверно"
 
 echo "OK (webhook-command)"
