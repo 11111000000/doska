@@ -26,3 +26,7 @@ node_modules/
 frontend/packages/core/dist/
 frontend/apps/web/dist/
 frontend/plugins/paseo/dist/
+
+# Сборка плагина Mattermost: артефакты не в репозитории.
+frontend/plugins/mattermost/dist/
+frontend/plugins/mattermost/server/dist/

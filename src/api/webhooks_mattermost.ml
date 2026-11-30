@@ -200,9 +200,47 @@ let handle req =
             | Ok actor -> (
                 match field fields "payload" with
                 | "" -> (
-                    (* slash-команда *)
-                    match field fields "command" with
-                    | "/task" -> task_from_chat conn ~actor ~text:(field fields "text") ~trigger_id:(field fields "trigger_id")
+                    (* Slash-команда приходит двумя формами: у интеграции
+                       Mattermost поле [command] ("/task …"), у команды —
+                       [trigger_word] ("task") и [text] с аргументами. *)
+                    let command =
+                      let explicit = field fields "command" in
+                      if explicit <> "" then explicit
+                      else
+                        let trigger = field fields "trigger_word" in
+                        if trigger = "" then "" else "/" ^ trigger
+                    in
+                    let arguments =
+                      let text = field fields "text" in
+                      match field fields "command" with
+                      | "" -> text
+                      | explicit ->
+                          let prefix = explicit ^ " " in
+                          if String.starts_with ~prefix text then
+                            String.trim (String.sub text (String.length prefix) (String.length text - String.length prefix))
+                          else text
+                    in
+                    (* Ключ идемпотентности: у интеграции это trigger_id, у
+                       slash-команды — post_id, а если нет и его, то метка
+                       времени: две разные команды не должны сойтись на одну
+                       задачу. *)
+                    let trigger_id =
+                      let first field_name =
+                        let value = field fields field_name in
+                        if value = "" then None else Some value
+                      in
+                      match first "trigger_id" with
+                      | Some value -> value
+                      | None -> (
+                          match first "post_id" with
+                          | Some value -> value
+                          | None ->
+                              Printf.sprintf "%s-%.0f" actor.Actor.id
+                                (Unix.gettimeofday () *. 1000.))
+                    in
+                    match command with
+                    | "/task" ->
+                        task_from_chat conn ~actor ~text:arguments ~trigger_id
                     | "/tasks" -> list_my conn ~actor
                     | other ->
                         Lwt_result.lift

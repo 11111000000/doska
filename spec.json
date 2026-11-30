@@ -26,7 +26,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -57,7 +57,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -91,7 +91,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -125,7 +125,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -159,7 +159,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -192,7 +192,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -226,7 +226,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -257,7 +257,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -288,7 +288,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -319,7 +319,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -350,7 +350,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -381,7 +381,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -415,7 +415,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -449,7 +449,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -480,7 +480,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -511,7 +511,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -544,7 +544,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -575,7 +575,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -611,7 +611,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -645,7 +645,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -679,7 +679,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_cli.sh" }
@@ -709,7 +709,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_tests_need_db.sh" }
@@ -809,7 +809,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_controls.sh" }
@@ -840,7 +840,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_actor_source.sh" }
@@ -871,7 +871,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -905,7 +905,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -940,7 +940,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -974,7 +974,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1008,7 +1008,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1042,7 +1042,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1077,7 +1077,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1111,7 +1111,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1146,7 +1146,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_service_layer.sh" }
@@ -1178,7 +1178,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1213,7 +1213,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1248,7 +1248,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1284,7 +1284,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1320,7 +1320,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_service_layer.sh" }
@@ -1351,7 +1351,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1385,7 +1385,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1419,7 +1419,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1453,7 +1453,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1487,7 +1487,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1521,7 +1521,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1556,7 +1556,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1590,7 +1590,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1624,7 +1624,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1659,7 +1659,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1694,7 +1694,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1729,7 +1729,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1763,7 +1763,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1797,7 +1797,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1831,7 +1831,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1865,7 +1865,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1899,7 +1899,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1933,7 +1933,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -1967,7 +1967,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2001,7 +2001,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2035,7 +2035,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2069,7 +2069,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2103,7 +2103,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2137,7 +2137,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2171,7 +2171,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2205,7 +2205,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2239,7 +2239,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2273,7 +2273,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2307,7 +2307,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2341,7 +2341,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2375,7 +2375,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2409,7 +2409,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2443,7 +2443,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2477,7 +2477,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2511,7 +2511,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2545,7 +2545,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2579,7 +2579,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2614,7 +2614,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2648,7 +2648,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2682,7 +2682,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2717,7 +2717,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2751,7 +2751,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2785,7 +2785,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2820,7 +2820,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2854,7 +2854,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2888,7 +2888,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -2923,7 +2923,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_types.sh" }
@@ -2970,7 +2970,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_core.sh" }
@@ -3069,7 +3069,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3103,7 +3103,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3137,7 +3137,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3247,7 +3247,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3282,7 +3282,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_webhook_command.sh" }
@@ -3315,7 +3315,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_web.sh" }
@@ -3348,7 +3348,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3382,7 +3382,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3411,7 +3411,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3440,7 +3440,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3472,7 +3472,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         {
@@ -3502,7 +3502,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_scopes.sh" }
@@ -3528,7 +3528,7 @@
       },
       "owner": "Peter",
       "risk": "medium",
-      "archived": false,
+      "archived": true,
       "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_dead_schema.sh" }
@@ -3565,6 +3565,95 @@
       "falsifier": "плагин не читает токен из файла: панель требует ручной вставки токена в настройках",
       "register": "fact",
       "control": "sh test/break/paseo_token_file_fallback_removed.sh",
+      "waiver": null
+    },
+    {
+      "id": "webhook-slash-command-shape",
+      "text": "Команда из чата Mattermost создаёт задачу в обеих формах payload: интеграция (command) и slash-команда (trigger_word); ключ идемпотентности — post_id, а не пустая строка",
+      "scope": [
+        "src/api/webhooks_mattermost.ml", "test/webhooks_test.ml",
+        "test/break/webhook_slash_command_ignored.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/webhooks_test.exe"
+        }
+      ],
+      "falsifier": "slash-команда (trigger_word) не создаёт задачу или создаёт вторую на месте первой",
+      "register": "fact",
+      "control": "sh test/break/webhook_slash_command_ignored.sh",
+      "waiver": null
+    },
+    {
+      "id": "paseo-endpoint-file-fallback",
+      "text": "Адрес API для панели doska берётся из файла ~/.doska/url (его пишет doska token create), если он не задан в настройках плагина: ручная настройка адреса не нужна",
+      "scope": [
+        "frontend/plugins/paseo/server/token.ts",
+        "frontend/plugins/paseo/index.server.ts",
+        "frontend/plugins/paseo/test/token.test.ts", "src/bin/doska.ml",
+        "test/check_paseo_endpoint.sh",
+        "test/break/paseo_endpoint_file_removed.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_paseo_endpoint.sh" }
+      ],
+      "falsifier": "адрес API не берётся из файла: панель идёт мимо развёрнутого сервиса",
+      "register": "fact",
+      "control": "sh test/break/paseo_endpoint_file_removed.sh",
+      "waiver": null
+    },
+    {
+      "id": "mattermost-plugin-commands",
+      "text": "Плагин Mattermost разбирает команду /task позиционно (заголовок | проект | исполнитель), а бандл собирается Go, которым собран Mattermost",
+      "scope": [
+        "frontend/plugins/mattermost/server/main.go",
+        "frontend/plugins/mattermost/server/main_test.go",
+        "frontend/plugins/mattermost/plugin.json",
+        "frontend/plugins/mattermost/build.sh",
+        "frontend/plugins/mattermost/install.sh",
+        "test/check_mattermost_plugin.sh",
+        "test/break/mattermost_plugin_payload_broken.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_mattermost_plugin.sh" }
+      ],
+      "falsifier": "команда разбирается неверно или бандл не собирается",
+      "register": "fact",
+      "control": "sh test/break/mattermost_plugin_payload_broken.sh",
       "waiver": null
     }
   ],

@@ -9,7 +9,7 @@ import {
   reviewRpc,
 } from "./shared/doska-rpc.js";
 import { doskaSettings } from "./shared/doska-settings.js";
-import { tokenFromFile } from "./server/token.js";
+import { endpointFromFile, tokenFromFile } from "./server/token.js";
 
 const claimedByAgent = new Map<string, string>();
 
@@ -23,13 +23,19 @@ export default function contribute(server: PluginServerContext) {
   }): Promise<DoskaAuth> => {
     const state = await settings.read();
     const fallback =
-      state.status === "ready"
-        ? state.values
-        : { token: "", baseUrl: "http://127.0.0.1:8560" };
-    const fromFile = tokenFromFile(process.env.HOME ?? "");
+      state.status === "ready" ? state.values : { token: "", baseUrl: "" };
+    const home = process.env.HOME ?? "";
+    const fromFile = tokenFromFile(home);
+    // Адрес: явный аргумент → настройка плагина → файл doska → умолчание
+    // развёрнутого сервиса. Ручная настройка не требуется.
+    const baseUrl =
+      input.baseUrl ||
+      fallback.baseUrl ||
+      endpointFromFile(home) ||
+      "http://127.0.0.1:8500";
     return {
       token: input.token ?? (fallback.token !== "" ? fallback.token : fromFile),
-      baseUrl: input.baseUrl ?? fallback.baseUrl,
+      baseUrl,
     };
   };
 
@@ -73,7 +79,10 @@ export default function contribute(server: PluginServerContext) {
       claimedByAgent.delete(event.agent.id);
       const auth: DoskaAuth = {
         token: process.env.DOSKA_MCP_TOKEN ?? "",
-        baseUrl: process.env.DOSKA_URL ?? "http://127.0.0.1:8560",
+        baseUrl:
+          process.env.DOSKA_URL ||
+          endpointFromFile(process.env.HOME ?? "") ||
+          "http://127.0.0.1:8500",
       };
       if (auth.token === "") return;
       const result = await release(auth, ref);

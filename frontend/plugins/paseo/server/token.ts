@@ -14,3 +14,13 @@ export function tokenFromFile(home: string): string {
     return "";
   }
 }
+
+// Адрес API doska из того же каталога: команда `doska token create` кладёт
+// и токен, и адрес. Ручная настройка плагина не нужна.
+export function endpointFromFile(home: string): string {
+  try {
+    return fs.readFileSync(path.join(home, ".doska", "url"), "utf8").trim();
+  } catch {
+    return "";
+  }
+}

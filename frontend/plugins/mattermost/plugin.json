@@ -1,0 +1,14 @@
+{
+  "id": "com.doska.tracker",
+  "name": "Doska: трекер обязательств",
+  "description": "Команды /task и /tasks: завести задачу в doska из чата и посмотреть свои открытые задачи.",
+  "homepage_url": "https://github.com/11111000000/doska",
+  "support_url": "https://github.com/11111000000/doska",
+  "version": "0.1.0",
+  "min_server_version": "9.5.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/dist/plugin.so"
+    }
+  }
+}

@@ -317,6 +317,35 @@ TypeScript-слой `frontend/packages/core`) и D3-R (плагин MM — во�
 | **4** | Плагин Mattermost (Go + webapp на ядре); деплой (NixOS-модуль, Caddy — AngaraConfig по отдельному указанию) | панель в MM живая; сервис развёрнут |
 | **сделано** | Этап 3: импорт Teamboard закрыт — 76 проектов, 97 суждений, 20 инициатив в трекере | повторный импорт обновляет, дублей не создаёт |
 
+### Mattermost: команды в чате
+
+Команды `task` и `tasks` заведены в Mattermost как slash-команды на адрес
+`POST /hooks/mattermost`. Обе формы вызова обслуживает один маршрут:
+интеграция присылает `command` («/task …»), slash-команда — `trigger_word` и
+`text` с аргументами. Токен команды — токен бота doska
+(`/etc/secrets/doska/mattermost-token`), он же проверяется вебхуком.
+
+Команда разбирается позиционно: `заголовок | проект | исполнитель`. Повтор той
+же команды не плодит вторую задачу: ключ идемпотентности — `post_id`/`trigger_id`.
+
+Плагин Go (нативные команды внутри Mattermost) собран, но не установлен:
+сервер Mattermost отвечает «загрузка плагинов отключена» — в конфиге
+`PluginSettings.EnableUploads=false`, а конфиг рисует nix-модуль AngaraConfig.
+Постоянная правка — строка `services.mattermost.settings.PluginSettings.EnableUploads = true`
+в AngaraConfig; после неё установка одной командой:
+
+```sh
+sh frontend/plugins/mattermost/build.sh
+MM_ADMIN_TOKEN=… sh frontend/plugins/mattermost/install.sh
+```
+
+### Локальные поверхности: токен и адрес из файла
+
+`doska token create --actor <админ>` кладёт токен в `~/.doska/token` и адрес
+API — в `~/.doska/url` (оба 0600). Плагины Paseo и Mattermost берут оба значения
+оттуда, если они не заданы в настройках плагина: ручная настройка токена и
+адреса человеку не нужна.
+
 Контракт работы субагентов (один на все волны):
 
 - все работают в одном дереве репозитория; git-коммиты делает только
