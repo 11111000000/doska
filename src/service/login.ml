@@ -93,7 +93,18 @@ let exchange_code ~config ~code : (Mattermost.user, exchange_error) result Lwt.t
       | json -> (
           match Db.Row.string_ json "access_token" ~default:"" with
           | "" ->
-              Lwt_result.lift (Error (Rejected "Mattermost не вернул токен доступа"))
+              (* Mattermost отверг код: это не поломка, а отказ. Различаем
+                 его и «до Mattermost не дотянулись» — у первого код 401,
+                 у второго 500. *)
+              let described = Db.Row.string_ json "error_description" ~default:"" in
+              let coded = Db.Row.string_ json "error" ~default:"" in
+              if described <> "" then
+                Lwt_result.lift (Error (Rejected described))
+              else if coded <> "" then
+                Lwt_result.lift (Error (Rejected coded))
+              else
+                Lwt_result.lift
+                  (Error (Transport "Mattermost не вернул токен доступа"))
           | access_token ->
               let* profile =
                 Mattermost.me ~base_url:config.base_url ~access_token

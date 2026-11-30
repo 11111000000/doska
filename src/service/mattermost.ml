@@ -265,7 +265,6 @@ let post_form ~url ~body : (string, string) result =
       "curl";
       "--silent";
       "--show-error";
-      "--fail-with-body";
       "--max-time";
       "30";
       "--request";

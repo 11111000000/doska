@@ -177,6 +177,21 @@ let test_callback_rejects_foreign_state () =
   in
   Alcotest.(check int) "подделанное состояние отвергнуто" 400 status
 
+let test_callback_rejects_bad_code () =
+  let _status, _text, header = call "/auth/mattermost" in
+  let state = state_of (header "location") in
+  let cookie = cookie_of (header "set-cookie") "doska_login_state" in
+  let status, text, _header =
+    call
+      ~headers:[ ("cookie", "doska_login_state=" ^ cookie) ]
+      ("/auth/mattermost/callback?code=bad-code&state=" ^ state)
+  in
+  (* Код, который Mattermost отверг, — это отказ (401), а не поломка (500):
+     человек должен увидеть «код не принят», а не «500». *)
+  Alcotest.(check int) "отвергнутый код — 401" 401 status;
+  Alcotest.(check bool) "в ответе есть причина"
+    (Support.has_sub text "код авторизации не принят") true
+
 let () =
   Alcotest.run "вход через Mattermost"
     [
@@ -188,5 +203,7 @@ let () =
             test_callback_issues_token;
           Alcotest.test_case "чужое состояние не проходит" `Quick
             test_callback_rejects_foreign_state;
+          Alcotest.test_case "отвергнутый код — не поломка" `Quick
+            test_callback_rejects_bad_code;
         ] );
     ]

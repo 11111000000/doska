@@ -40,6 +40,17 @@ class Handler(BaseHTTPRequestHandler):
             if "client_secret=" not in body or "code=" not in body:
                 self._send(400, {"error": "invalid_request"})
                 return
+            # Код, который Mattermost не принимает: ответ как у настоящего —
+            # код ошибки и описание, а не пустое тело.
+            if "code=bad-code" in body:
+                self._send(
+                    400,
+                    {
+                        "error": "invalid_grant",
+                        "error_description": "код авторизации не принят",
+                    },
+                )
+                return
             self._send(
                 200,
                 {
