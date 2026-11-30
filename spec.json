@@ -4000,6 +4000,38 @@
       "register": "fact",
       "control": "sh test/break/web_board_view_dropped.sh",
       "waiver": null
+    },
+    {
+      "id": "web-overview-view",
+      "text": "Экран обзора рисует графики: нагрузка по людям и по проектам рисуется через D3, а полотна не остаются пустыми (ADR §6.4, «Обзор»)",
+      "scope": [
+        "frontend/apps/web/overview-view.js",
+        "frontend/apps/web/app.js",
+        "test/check_web_overview_view.mjs",
+        "test/check_web_overview_view.sh",
+        "test/break/web_overview_chart_raw_node.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_web_overview_view.sh"
+        }
+      ],
+      "falsifier": "обзор не рисует графики: экран падает или полотна остаются пустыми",
+      "register": "fact",
+      "control": "sh test/break/web_overview_chart_raw_node.sh",
+      "waiver": null
     }
   ],
   "environment": "nix develop -c"
