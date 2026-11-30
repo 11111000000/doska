@@ -169,6 +169,22 @@ let env name = match Sys.getenv_opt name with Some v -> String.trim v | None -> 
 (** Публичный адрес doska: он же — адрес приложения и адрес возврата. *)
 let public_url () = env "DOSKA_PUBLIC_URL"
 
+(** Секрет клиента.
+
+    Estate держит секреты файлами в [/etc/secrets], а не значениями в
+    окружении (ADR §8): в Nix попадает только путь. Прямая переменная
+    оставлена для локальных запусков и тестов. *)
+let secret_client () =
+  match env "DOSKA_MATTERMOST_OAUTH_SECRET_FILE" with
+  | "" -> env "DOSKA_MATTERMOST_OAUTH_SECRET"
+  | path -> (
+      match open_in path with
+      | exception Sys_error _ -> ""
+      | channel ->
+          let content = really_input_string channel (in_channel_length channel) in
+          close_in channel;
+          String.trim content)
+
 (** Настройка входа из окружения.
 
     Пустая настройка — это «вход не включён», а не поломка: маршрут отвечает
@@ -176,7 +192,7 @@ let public_url () = env "DOSKA_PUBLIC_URL"
 let config_of_env () : (config option, string) result =
   let base_url = base_url_of (env "DOSKA_MATTERMOST_URL") in
   let client_id = env "DOSKA_MATTERMOST_OAUTH_CLIENT_ID" in
-  let client_secret = env "DOSKA_MATTERMOST_OAUTH_SECRET" in
+  let client_secret = secret_client () in
   let public_url = public_url () in
   if client_id = "" || client_secret = "" || public_url = "" then Ok None
   else
