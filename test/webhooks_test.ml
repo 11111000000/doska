@@ -22,19 +22,15 @@ let _ =
 
 (* Актор с привязкой к Mattermost: идентичность вебхука ищет по
    [source=mattermost, source_ref=user_id]. *)
-let mm_actor ?(ref_ = "mm-user-1") handle =
+let mm_actor ?ref_ handle =
   match
     Support.run
-      (Db.Repo_actor.upsert_from_source conn ~source:"mattermost" ~source_ref:ref_
+      (Db.Repo_actor.upsert_from_source conn ~source:"mattermost"
+         ~source_ref:(Option.value ~default:("mm-user-" ^ handle) ref_)
          ~kind:Actor.Agent ~handle:("wht-" ^ handle) ~display_name:"MM агент" ())
   with
   | Ok actor -> actor
   | Error e -> failwith ("MM актор не создан: " ^ e)
-
-let has_sub s sub =
-  let n = String.length sub in
-  let rec loop i = i + n > String.length s || String.sub s i n = sub || loop (i + 1) in
-  loop 0
 
 let client = Dream.test Api.Server.handler
 
@@ -87,20 +83,20 @@ let test_task_from_chat_is_created () =
   Alcotest.(check int) "команда /task — 200" 200 code;
   let created = field "text" (Yojson.Safe.from_string text) in
   Alcotest.(check bool) "в ответе номер задачи" true
-    (has_sub created "DSK-");
+    (Support.has_sub created "DSK-");
   (* Повтор той же команды — та же задача, дубликат не плодится. *)
   let code, text = call body in
   Alcotest.(check int) "повтор — 200" 200 code;
   let again = field "text" (Yojson.Safe.from_string text) in
   Alcotest.(check bool) "повтор распознан" true
-    (has_sub again "уже существует");
+    (Support.has_sub again "уже существует");
   Alcotest.(check bool) "тот же номер задачи" true
     (let dsk s =
        match (try Some (String.index s 'D') with Not_found -> None) with
        | Some i -> String.sub s i (String.length s - i)
        | None -> ""
      in
-     has_sub again (dsk created))
+     Support.has_sub again (dsk created))
 
 let test_tasks_lists_mine () =
   let a = mm_actor "bot2" in
@@ -109,21 +105,21 @@ let test_tasks_lists_mine () =
       [
         ("token", "test-token");
         ("command", "/task");
-        ("text", "Задача для списка");
+        (* Список показывает мои задачи: значит, задача назначена тому, кто
+           и спрашивает. *)
+        ("text", "Задача для списка | WHTMAIN | wht-bot2");
         ("user_id", a.Domain.Actor.id);
         ("user_name", "wht-bot2");
-        ("trigger_id", "trg-2");
+        ("trigger_id", Printf.sprintf "trg-2-%d-%d" (Unix.getpid ())
+           (int_of_float (Unix.gettimeofday ())));
       ]
   in
   let _, created = call body in
-  let ref_ =
-    field "text" (Yojson.Safe.from_string created) |> fun s ->
-    String.sub s 8 (String.length s - 8)
-  in
+  let ref_ = Support.task_ref_of (field "text" (Yojson.Safe.from_string created)) in
   let body = form [ ("token", "test-token") ; ("command", "/tasks") ; ("user_id", a.Domain.Actor.id) ; ("user_name", "wht-bot2") ] in
   let code, text = call body in
   Alcotest.(check int) "список — 200" 200 code;
-  Alcotest.(check bool) "задача в списке" true (has_sub text ref_)
+  Alcotest.(check bool) "задача в списке" true (Support.has_sub text ref_)
 
 let button token action task_ref =
   let payload =
@@ -179,7 +175,7 @@ let test_button_claims () =
   let code, text = button "test-token" "claim" ref_ in
   Alcotest.(check int) "кнопка заявки — 200" 200 code;
   Alcotest.(check bool) "взято в работу" true
-    (has_sub text "взято в работу")
+    (Support.has_sub text "взято в работу")
 
 let test_button_done_by_agent_is_refused () =
   let ref_, _requester = setup_task () in
@@ -188,7 +184,7 @@ let test_button_done_by_agent_is_refused () =
   let code, text = button "test-token" "done" ref_ in
   Alcotest.(check int) "кнопка закрытия — 200 (текст отказа)" 200 code;
   Alcotest.(check bool) "правило R1 отказало агенту" true
-    (has_sub text "forbidden" || has_sub text "запрещ")
+    (Support.has_sub text "forbidden" || Support.has_sub text "запрещ")
 
 let test_notify_delivers_pending () =
   (* Адресат с привязкой к MM: доставляемая учётка. *)
@@ -218,7 +214,7 @@ let test_notify_delivers_pending () =
           Alcotest.(check bool) "текст с вопросом уходит адресату" true
             (List.exists
                (fun (mm_user_id, text) ->
-                 mm_user_id = "mm-user-4" && has_sub text "билинга")
+                 mm_user_id = "mm-user-4" && Support.has_sub text "билинга")
                !sent))
 
 
@@ -234,15 +230,16 @@ let test_slash_command_shape () =
         ("text", "Задача из slash-команды");
         ("user_id", a.Domain.Actor.id);
         ("user_name", "wht-bot5");
-        ("post_id", "post-slash-1");
+        ("post_id", Printf.sprintf "post-slash-%d-%d" (Unix.getpid ())
+           (int_of_float (Unix.gettimeofday ())));
       ]
   in
   let code, text = call body in
   Alcotest.(check int) "slash-команда — 200" 200 code;
-  Alcotest.(check bool) "задача создана" true (has_sub text "создано DSK-");
+  Alcotest.(check bool) "задача создана" true (Support.has_sub text "создано DSK-");
   (* Ключ идемпотентности: post_id, а не пустая строка. *)
   let ref_ =
-    match has_sub text "создано DSK-" with
+    match Support.has_sub text "создано DSK-" with
     | true ->
         let start =
           match String.index_opt text 'D' with Some i -> i | None -> 0

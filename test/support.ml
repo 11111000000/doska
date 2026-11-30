@@ -3,6 +3,52 @@
     Тест без базы падает с понятным сообщением: «тест прошёл» не должен
     означать «тест не запускался». *)
 
+(** Есть ли в строке подстрока.
+
+    Ищем слева направо и за конец строки не заходим: иначе проверка «в тексте
+    есть такой фрагмент» всегда истинна, и ассерты, которые она сторожит,
+    ничего не проверяют. *)
+let has_sub s sub =
+  let n = String.length sub in
+  let len = String.length s in
+  if n = 0 then true
+  else if n > len then false
+  else
+    let rec loop i =
+      i + n <= len && (String.sub s i n = sub || loop (i + 1))
+    in
+    loop 0
+
+(** Номер задачи из ответа: «создано DSK-201931» → «DSK-201931».
+
+    Смещение в строке — хрупко: ответ меняет формулировку («уже существует
+    DSK-…»), и номер перестаёт читаться. Ищем по маркеру. *)
+let task_ref_of text =
+  let marker = "DSK-" in
+  let len = String.length text and n = String.length marker in
+  let rec find i =
+    if i + n > len then None
+    else if String.starts_with ~prefix:marker (String.sub text i n) then Some i
+    else find (i + 1)
+  in
+  match find 0 with
+  | None -> ""
+  | Some i ->
+      (* Номер кончается на первом символе, который в нём не встречается:
+         в JSON после номера идёт кавычка, а не пробел. *)
+      let rest = String.sub text i (len - i) in
+      let stop =
+        let rec loop j =
+          if j >= String.length rest then j
+          else
+            match rest.[j] with
+            | 'A' .. 'Z' | 'a' .. 'z' | '0' .. '9' | '-' -> loop (j + 1)
+            | _ -> j
+        in
+        loop 0
+      in
+      String.sub rest 0 stop
+
 let run = Lwt_main.run
 
 let database_url () =

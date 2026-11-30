@@ -21,19 +21,15 @@ let () =
 
 (* Актор с привязкой к Mattermost: идентичность вебхука ищет по
    [source=mattermost, source_ref=user_id]. *)
-let mm_actor ?(ref_ = "mm-user-cmd") handle =
+let mm_actor ?ref_ handle =
   match
     Support.run
-      (Db.Repo_actor.upsert_from_source conn ~source:"mattermost" ~source_ref:ref_
+      (Db.Repo_actor.upsert_from_source conn ~source:"mattermost"
+         ~source_ref:(Option.value ~default:("mm-user-" ^ handle) ref_)
          ~kind:Actor.Agent ~handle:("wc-" ^ handle) ~display_name:"MM агент" ())
   with
   | Ok actor -> actor
   | Error e -> failwith ("MM актор не создан: " ^ e)
-
-let has_sub s sub =
-  let n = String.length sub in
-  let rec loop i = i + n > String.length s || String.sub s i n = sub || loop (i + 1) in
-  loop 0
 
 let client = Dream.test Api.Server.handler
 
@@ -80,12 +76,13 @@ let test_task_command_fields () =
         ("text", "Задача с полями | " ^ key ^ " | wc-cmd | 2026-12-24");
         ("user_id", a.Domain.Actor.id);
         ("user_name", "wc-cmd");
-        ("trigger_id", "cmd-1");
+        ("trigger_id", Printf.sprintf "cmd-%d-%d" (Unix.getpid ())
+           (int_of_float (Unix.gettimeofday ())));
       ]
   in
   let code, text = call body in
   Alcotest.(check int) "команда — 200" 200 code;
-  Alcotest.(check bool) "задача создана" true (has_sub text "создано DSK-");
+  Alcotest.(check bool) "задача создана" true (Support.has_sub text "создано DSK-");
   let code, text =
     call
       (form
@@ -97,8 +94,17 @@ let test_task_command_fields () =
          ])
   in
   Alcotest.(check int) "список — 200" 200 code;
+  (* Проект из команды виден в карточке задачи: список печатает только
+     номер, заголовок и статус. *)
+  let ref_ = Support.task_ref_of text in
+  let card =
+    client
+      (Dream.request ~method_:`GET ~target:("/api/v1/tasks/" ^ ref_)
+         ~headers:[ ("x-doska-actor", "wc-cmd") ] "")
+  in
+  let card_text = Support.run (Dream.body card) in
   Alcotest.(check bool) "проект из команды виден в задаче" true
-    (has_sub text key)
+    (Support.has_sub card_text key)
 
 let () =
   Alcotest.run "команда /task из чата"
