@@ -91,6 +91,12 @@
   </header>
   <div id="view">загрузка…</div>
   <script src="./vendor/d3.min.js"></script>
+  <!-- Bare-импорты браузер не разрешает: ядро тянет zod, поэтому библиотека
+       вендорится в dist/vendor и подключается через import map. Без карты
+       модуль ядра не грузится, и страница остаётся на «загрузка…». -->
+  <script type="importmap">
+    { "imports": { "zod": "./vendor/zod/index.js" } }
+  </script>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
