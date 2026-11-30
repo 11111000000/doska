@@ -44,6 +44,16 @@ jobs:
         with:
           primary-key: nix-${{ runner.os }}-verify-${{ hashFiles('flake.lock') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
+      # Плагин Mattermost собирается Go той же версии, что и сам Mattermost
+      # (1.26.4 для 10.11.x): другой Go — и сервер плагин не примет. Раннер
+      # своего Go не приносит, а проверка плагина без него выходит
+      # inconclusive: доказательством это не считается.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.26.4'
+          cache: false
+      - name: Point the plugin checks at the installed Go
+        run: echo "GO_BIN=$(command -v go)" >> "$GITHUB_ENV"
       - name: Build and test
         run: |
           nix develop -c dune build --root .
