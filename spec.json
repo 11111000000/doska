@@ -3368,12 +3368,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
-          "at": 1795890947,
-          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
         }
       },
       "owner": "Peter",
@@ -3411,12 +3411,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
-          "at": 1795890949,
-          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
         }
       },
       "owner": "Peter",
@@ -3792,8 +3792,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -3822,8 +3827,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -3855,8 +3865,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -3889,8 +3904,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -3920,8 +3940,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -3951,8 +3976,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -3983,8 +4013,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -4015,8 +4050,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
-        "review": null
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
+          "at": 1796065846,
+          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -4031,6 +4071,41 @@
       "falsifier": "обзор не рисует графики: экран падает или полотна остаются пустыми",
       "register": "fact",
       "control": "sh test/break/web_overview_chart_raw_node.sh",
+      "waiver": null
+    },
+    {
+      "id": "mattermost-login",
+      "text": "Человек входит в веб через Mattermost: код авторизации подтверждается состоянием в cookie, а токен достаётся тому, кто вошёл (§5.4)",
+      "scope": [
+        "src/service/login.ml",
+        "src/service/mattermost.ml",
+        "src/service/secret.ml",
+        "src/api/auth_mattermost.ml",
+        "frontend/apps/web/app.js",
+        "test/login_test.ml",
+        "test/stub_mattermost.py",
+        "test/break/login_state_ignored.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/login_test.exe"
+        }
+      ],
+      "falsifier": "вход выпускает токен не тому, кто вошёл, или принимает код по чужой ссылке",
+      "register": "fact",
+      "control": "sh test/break/login_state_ignored.sh",
       "waiver": null
     }
   ],

@@ -149,19 +149,43 @@ let run ~url ~token : (string, string) result =
   | Unix.WSIGNALED signal -> Error (Printf.sprintf "curl убит сигналом %d" signal)
   | Unix.WSTOPPED signal -> Error (Printf.sprintf "curl остановлен сигналом %d" signal)
 
+(** Адрес Mattermost: пусто значит локальный по умолчанию. *)
+let base_url_of = function
+  | "" -> "http://127.0.0.1:8065"
+  | base -> String.trim base
+
 (** Активные пользователи Mattermost.
 
     [base_url] — адрес сервера, [token] — токен бота. Оба приходят из
     окружения: секрет в коде не живёт. *)
 let list_users ~base_url ~token : (user list, string) result Lwt.t =
-  let base = String.trim base_url in
-  let base = if base = "" then "http://127.0.0.1:8065" else base in
+  let base = base_url_of base_url in
   let url = Printf.sprintf "%s/api/v4/users?per_page=200&page=0&active=false" base in
   match run ~url ~token with
   | Error e -> Lwt_result.lift (Error e)
   | Ok body -> (
       match Yojson.Safe.from_string body with
       | json -> Lwt_result.lift (parse_users json)
+      | exception Yojson.Json_error e ->
+          Lwt_result.lift (Error ("ответ Mattermost не разобран: " ^ e)))
+
+(** Текущий пользователь по токену доступа.
+
+    Обмен кода на токен (OAuth) даёт токен доступа, а профиль человека
+    берётся отсюда: логин, имя и должность нужны, чтобы завести или найти
+    актёра в трекере (§5.3). *)
+let me ~base_url ~access_token : (user, string) result Lwt.t =
+  let base = base_url_of base_url in
+  let url = Printf.sprintf "%s/api/v4/users/me" base in
+  match run ~url ~token:access_token with
+  | Error e -> Lwt_result.lift (Error e)
+  | Ok body -> (
+      match Yojson.Safe.from_string body with
+      | json ->
+          Lwt_result.lift
+            (match parse_user json with
+            | Some user -> Ok user
+            | None -> Error "ответ Mattermost не разобран: нет пользователя")
       | exception Yojson.Json_error e ->
           Lwt_result.lift (Error ("ответ Mattermost не разобран: " ^ e)))
 
@@ -225,9 +249,67 @@ let run_post ~url ~token ~body : (string, string) result =
   | Unix.WSIGNALED signal -> Error (Printf.sprintf "curl убит сигналом %d" signal)
   | Unix.WSTOPPED signal -> Error (Printf.sprintf "curl остановлен сигналом %d" signal)
 
-let base_url_of = function
-  | "" -> "http://127.0.0.1:8065"
-  | base -> String.trim base
+(** POST с телом формы, которое уходит через stdin.
+
+    Отличие от [run_post] — в теле может быть секрет (обмен кода OAuth на
+    токен несёт client_secret). Аргументы процесса видны в списке процессов,
+    поэтому тело читается дочерним процессом из stdin, а не передаётся
+    аргументом. *)
+let post_form ~url ~body : (string, string) result =
+  let in_r, in_w = Unix.pipe () in
+  let out_r, out_w = Unix.pipe () in
+  let err_r, err_w = Unix.pipe () in
+  List.iter Unix.set_close_on_exec [ in_w; out_r; err_w ];
+  let argv =
+    [|
+      "curl";
+      "--silent";
+      "--show-error";
+      "--fail-with-body";
+      "--max-time";
+      "30";
+      "--request";
+      "POST";
+      "--header";
+      "Content-Type: application/x-www-form-urlencoded";
+      "--data-binary";
+      "@-";
+      "--url";
+      url;
+    |]
+  in
+  let env =
+    [|
+      "PATH="
+      ^ (match Sys.getenv_opt "PATH" with Some path -> path | None -> "/usr/bin:/bin");
+    |]
+  in
+  let pid = Unix.create_process_env "curl" argv env in_r out_w err_w in
+  Unix.close in_r;
+  Unix.close out_w;
+  Unix.close err_w;
+  (try
+     let payload = Bytes.of_string body in
+     let length = Bytes.length payload in
+     let written = ref 0 in
+     while !written < length do
+       let n = Unix.write in_w payload !written (length - !written) in
+       written := !written + n
+     done
+   with Unix.Unix_error _ -> ());
+  Unix.close in_w;
+  let response = read_all out_r in
+  let errors = read_all err_r in
+  let status = snd (Unix.waitpid [] pid) in
+  Unix.close out_r;
+  Unix.close err_r;
+  match status with
+  | Unix.WEXITED 0 -> Ok response
+  | Unix.WEXITED code ->
+      Error
+        (Printf.sprintf "curl завершился с кодом %d: %s" code (String.trim errors))
+  | Unix.WSIGNALED signal -> Error (Printf.sprintf "curl убит сигналом %d" signal)
+  | Unix.WSTOPPED signal -> Error (Printf.sprintf "curl остановлен сигналом %d" signal)
 
 (** Личный канал бота и пользователя: MM отдаёт его GET-ом, канал создаётся
     неявно при первом чтении. *)

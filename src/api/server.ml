@@ -32,6 +32,12 @@ let version _req =
       [
         ("service", `String Version.name);
         ("version", `String Version.version);
+        (* Включён ли вход через Mattermost: веб показывает кнопку входа,
+           только если сервер его умеет. Настройка — это наличие клиента и
+           публичного адреса; ни секрет, ни адрес наружу не уходят. *)
+        ( "mattermost_login",
+          `Bool
+            (match Service.Login.config_of_env () with Ok (Some _) -> true | _ -> false) );
       ])
 
 (** Актор обязателен для всех маршрутов [/api/v1]: сервер должен знать, чьё
@@ -114,6 +120,10 @@ let routes =
        агента внутри обработчика, тоже вне [/api/v1]. *)
     Dream.post "/hooks/mattermost" Webhooks_mattermost.handle;
     Dream.post "/mcp" Mcp.Server.handler;
+    (* Вход через Mattermost — тоже вне [/api/v1]: в браузере ещё нет
+       токена doska, токен и есть предмет входа. *)
+    Dream.get "/auth/mattermost" Auth_mattermost.start;
+    Dream.get "/auth/mattermost/callback" Auth_mattermost.callback;
     Dream.get "/" version;
     Dream.get "/version" version;
     Dream.get "/healthz" healthz;

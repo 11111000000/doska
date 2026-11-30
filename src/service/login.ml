@@ -1,0 +1,195 @@
+(** Вход человека через Mattermost.
+
+    Поток — код авторизации (RFC 6749): браузер уходит на страницу согласия
+    Mattermost, тот возвращает код, doska меняет код на токен и узнаёт
+    человека. Дальше работает трекер: кто вошёл — актёр, и ему выпускается
+    токен как любому другому пользователю.
+
+    Ключ актёра — пара (mattermost, id пользователя), та же, что у импорта
+    (§5.3): человек, которого в трекере ещё нет, заводится по данным
+    Mattermost — теми же правилами, что и при импорте.
+
+    Секрет клиента лежит в окружении. В URL он не попадает, а в списке
+    процессов — тем более: тело обмена уходит дочернему curl через stdin. *)
+
+open Domain
+
+let ( let* ) t f = Lwt.bind t f
+
+type config = {
+  base_url : string;
+  client_id : string;
+  client_secret : string;
+  redirect_uri : string;
+}
+
+(* ------------------------------------------------------- кодирование --- *)
+
+let unreserved c =
+  match c with
+  | 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' | '.' | '_' | '~' -> true
+  | _ -> false
+
+(** Percent-кодирование (RFC 3986): только незарезервированные символы
+    остаются как есть, остальное — «%XX» в верхнем регистре. *)
+let percent_encode s =
+  let out = Buffer.create (String.length s * 3) in
+  String.iter
+    (fun c ->
+      if unreserved c then Buffer.add_char out c
+      else Buffer.add_string out (Printf.sprintf "%%%02X" (Char.code c)))
+    s;
+  Buffer.contents out
+
+let form_of fields =
+  fields
+  |> List.map (fun (name, value) -> percent_encode name ^ "=" ^ percent_encode value)
+  |> String.concat "&"
+
+(* ---------------------------------------------------------- протокол --- *)
+
+(** Адрес Mattermost по умолчанию — локальный. *)
+let base_url_of = function
+  | "" -> "http://127.0.0.1:8065"
+  | base -> String.trim base
+
+(** Страница согласия Mattermost. [state] — одноразовое значение, его
+    браузер приносит обратно; сервер сверяет его с cookie. *)
+let authorize_url ~config ~state =
+  Printf.sprintf "%s/oauth/authorize?%s" config.base_url
+    (form_of
+       [
+         ("response_type", "code");
+         ("client_id", config.client_id);
+         ("redirect_uri", config.redirect_uri);
+         ("scope", "openid profile email");
+         ("state", state);
+       ])
+
+(** Почему обмен не вышел: с Mattermost не договорились (сеть, ответ не тот)
+    или код не принят. Разница важна: первое — «у нас сломалось», второе —
+    «человек пришёл не с тем». *)
+type exchange_error =
+  | Transport of string
+  | Rejected of string
+
+(** Обмен кода на токен и профиль человека. *)
+let exchange_code ~config ~code : (Mattermost.user, exchange_error) result Lwt.t =
+  let url = config.base_url ^ "/oauth/access_token" in
+  let body =
+    form_of
+      [
+        ("grant_type", "authorization_code");
+        ("client_id", config.client_id);
+        ("client_secret", config.client_secret);
+        ("code", code);
+        ("redirect_uri", config.redirect_uri);
+      ]
+  in
+  match Mattermost.post_form ~url ~body with
+  | Error e -> Lwt_result.lift (Error (Transport e))
+  | Ok response -> (
+      match Yojson.Safe.from_string response with
+      | json -> (
+          match Db.Row.string_ json "access_token" ~default:"" with
+          | "" ->
+              Lwt_result.lift (Error (Rejected "Mattermost не вернул токен доступа"))
+          | access_token ->
+              let* profile =
+                Mattermost.me ~base_url:config.base_url ~access_token
+              in
+              (match profile with
+              | Error e -> Lwt_result.lift (Error (Transport e))
+              | Ok user -> Lwt_result.lift (Ok user)))
+      | exception Yojson.Json_error e ->
+          Lwt_result.lift
+            (Error (Transport ("ответ Mattermost не разобран: " ^ e))))
+
+(* ------------------------------------------------------------- актёр --- *)
+
+(** Актёр трекера для человека из Mattermost.
+
+    Есть — берём его. Нет — заводим по данным Mattermost: теми же
+    правилами, что и при импорте (логин, полное имя, имя без фамилии,
+    человек или агент — по должности и служебному адресу). *)
+let actor_of_user conn (user : Mattermost.user) : (Actor.t, Failure.t) result Lwt.t =
+  let namespace = Import_actors.namespace in
+  let* found =
+    Db.Repo_actor.by_source conn ~source:namespace ~source_ref:user.Mattermost.id
+  in
+  match found with
+  | Error e -> Lwt_result.lift (Error (Failure.Storage { message = e }))
+  | Ok (Some actor) -> Lwt_result.lift (Ok actor)
+  | Ok None ->
+      let* imported = Import_actors.import_user conn ~namespace user in
+      (match imported with
+      | Error e -> Lwt_result.lift (Error (Failure.Storage { message = e }))
+      | Ok _ ->
+          let* again =
+            Db.Repo_actor.by_source conn ~source:namespace ~source_ref:user.Mattermost.id
+          in
+          (match again with
+          | Error e -> Lwt_result.lift (Error (Failure.Storage { message = e }))
+          | Ok (Some actor) -> Lwt_result.lift (Ok actor)
+          | Ok None ->
+              Lwt_result.lift
+                (Error (Failure.Storage { message = "актёр заведён, но не найден" }))))
+
+(* -------------------------------------------------------------- вход --- *)
+
+(** Вход по коду: человек → актёр → токен.
+
+    Токен бессрочный (решение владельца): Mattermost — единственный
+    источник правды о том, кто вошёл, а срок жизни решает владелец. *)
+let login conn ~config ~code : (string, Failure.t) result Lwt.t =
+  let* exchanged = exchange_code ~config ~code in
+  match exchanged with
+  | Error (Transport message) ->
+      Lwt_result.lift (Error (Failure.Storage { message }))
+  | Error (Rejected message) ->
+      Lwt_result.lift (Error (Failure.Unauthorized { message }))
+  | Ok user ->
+      let* actor_outcome = actor_of_user conn user in
+      (match actor_outcome with
+      | Error failure -> Lwt_result.lift (Error failure)
+      | Ok actor ->
+          let* issued =
+            Credential.issue conn ~actor_id:actor.Actor.id
+              ~title:("вход через Mattermost: " ^ user.Mattermost.username)
+              ~created_by_id:actor.Actor.id ()
+          in
+          (match issued with
+          | Error failure -> Lwt_result.lift (Error failure)
+          | Ok (_credential, token) -> Lwt_result.lift (Ok token)))
+
+(* --------------------------------------------------------- окружение --- *)
+
+let env name = match Sys.getenv_opt name with Some v -> String.trim v | None -> ""
+
+(** Публичный адрес doska: он же — адрес приложения и адрес возврата. *)
+let public_url () = env "DOSKA_PUBLIC_URL"
+
+(** Настройка входа из окружения.
+
+    Пустая настройка — это «вход не включён», а не поломка: маршрут отвечает
+    понятным сообщением, а не падает. *)
+let config_of_env () : (config option, string) result =
+  let base_url = base_url_of (env "DOSKA_MATTERMOST_URL") in
+  let client_id = env "DOSKA_MATTERMOST_OAUTH_CLIENT_ID" in
+  let client_secret = env "DOSKA_MATTERMOST_OAUTH_SECRET" in
+  let public_url = public_url () in
+  if client_id = "" || client_secret = "" || public_url = "" then Ok None
+  else
+    Ok
+      (Some
+         {
+           base_url;
+           client_id;
+           client_secret;
+           redirect_uri = public_url ^ "/auth/mattermost/callback";
+         })
+
+(** Куда возвращать браузер после входа: в приложение с токеном во
+    фрагменте. Фрагмент не уходит на сервер и не попадает в журналы. *)
+let app_url_with_token ~public_url ~token =
+  public_url ^ "/app/index.html#token=" ^ percent_encode token

@@ -12,6 +12,8 @@
   import_teamboard
   failure
   credential
+  secret
+  login
   notify
   task
   overview

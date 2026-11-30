@@ -5,7 +5,7 @@
     первые 12 символов открытого токена — хранится для различения учёток
     в списке и в логах.
 
-    Случайные байты берутся из [/dev/urandom] через [Unix]: без отдельного
+    Случайные байты берутся из [/dev/urandom] (см. [Secret]): без отдельного
     RNG, чья инициализация легко забывается и молча даёт предсказуемые
     токены. *)
 
@@ -16,31 +16,9 @@ let token_entropy_bytes = 32
 (** Сколько символов открытого токена хранится рядом с хэшем. *)
 let prefix_length = 12
 
-let random_bytes n =
-  let ic = Unix.openfile "/dev/urandom" [ Unix.O_RDONLY ] 0 in
-  let buf = Bytes.create n in
-  Fun.protect
-    ~finally:(fun () -> Unix.close ic)
-    (fun () ->
-      let rec fill offset =
-        if offset = n then ()
-        else
-          let count = Unix.read ic buf offset (n - offset) in
-          fill (offset + count)
-      in
-      fill 0);
-  buf
+let random_bytes = Secret.random_bytes
 
-let to_hex bytes =
-  let hex = "0123456789abcdef" in
-  let len = Bytes.length bytes in
-  let out = Bytes.create (len * 2) in
-  for i = 0 to len - 1 do
-    let b = Char.code (Bytes.get bytes i) in
-    Bytes.set out (i * 2) hex.[b lsr 4];
-    Bytes.set out ((i * 2) + 1) hex.[b land 0xf]
-  done;
-  Bytes.to_string out
+let to_hex = Secret.to_hex
 
 let hash_hex token = Digestif.SHA256.(to_hex (digest_string token))
 
