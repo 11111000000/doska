@@ -39,7 +39,7 @@ export function renderOverview(root, { overview, onOpenTask }) {
     <div class="charts">
       <figure><figcaption>Нагрузка по людям (открытые задачи)</figcaption>
         <svg id="wip-chart" role="img" aria-label="Нагрузка по людям"></svg></figure>
-      <figure><figcaption>Нагрузка по проектам</figcaption>
+      <figure><figcaption>Нагрузка по проектам (топ-12 по открытым задачам)</figcaption>
         <svg id="project-chart" role="img" aria-label="Нагрузка по проектам"></svg></figure>
     </div>
     <div class="lists">
@@ -111,7 +111,10 @@ function drawWip(d3, svgNode, actors) {
       });
       row
         .append("text")
-        .attr("x", -8)
+        // Имя стоит в левом поле (шкала начинается с 140), а не за полотном:
+        // при x = -8 текст уезжал за границу svg, и столбцы оставались без
+        // подписей — не видно, кто перегружен.
+        .attr("x", 132)
         .attr("y", y.bandwidth() / 2 + 4)
         .attr("text-anchor", "end")
         .attr("fill", COLORS.text)
@@ -134,13 +137,17 @@ function drawProjects(d3, svgNode, projects) {
   const height = 240;
   svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%");
 
-  const x = d3.scaleBand().domain(projects.map((p) => p.key)).range([10, width - 10]).padding(0.25);
-  const y = d3.scaleLinear().domain([0, d3.max(projects, (p) => p.open_tasks) ?? 1]).nice().range([height - 40, 10]);
+  // Показываем верхушку: проектов больше сотни, и подписи каждого не
+  // помещаются — длинный хвост нечего разглядывать, а полосы уезжают в
+  // пиксельную ширину. Сортировка по нагрузке приходит с сервера.
+  const shown = projects.slice(0, 12);
+  const x = d3.scaleBand().domain(shown.map((p) => p.key)).range([10, width - 10]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(shown, (p) => p.open_tasks) ?? 1]).nice().range([height - 40, 10]);
 
   const chart = svg.append("g");
   chart
     .selectAll("rect.open")
-    .data(projects)
+    .data(shown)
     .join("rect")
     .attr("class", "open")
     .attr("x", (p) => x(p.key))
@@ -153,7 +160,7 @@ function drawProjects(d3, svgNode, projects) {
 
   chart
     .selectAll("rect.stuck")
-    .data(projects.filter((p) => p.stuck > 0))
+    .data(shown.filter((p) => p.stuck > 0))
     .join("rect")
     .attr("class", "stuck")
     .attr("x", (p) => x(p.key) + x.bandwidth() * 0.62)
@@ -166,12 +173,18 @@ function drawProjects(d3, svgNode, projects) {
 
   chart
     .selectAll("text.label")
-    .data(projects)
+    .data(shown)
     .join("text")
     .attr("class", "label")
     .attr("x", (p) => (x(p.key) ?? 0) + x.bandwidth() / 2)
     .attr("y", height - 22)
-    .attr("text-anchor", "middle")
+    // Подписи повёрнуты: ключи проектов длинные, и прямо они наезжают
+    // друг на друга даже двенадцати штук.
+    .attr("text-anchor", "end")
+    .attr(
+      "transform",
+      (p) => `rotate(-45, ${(x(p.key) ?? 0) + x.bandwidth() / 2}, ${height - 22})`,
+    )
     .attr("fill", COLORS.text)
     .attr("font-size", 11)
     .text((p) => p.key);
