@@ -88,7 +88,11 @@ jobs:
           set -eu
           version=v7.0.1
           asset="mathc-${version}-linux-x86_64"
-          expected="7215d242e95a0f0653d4ecf77226ce9fa060aec369dcb66b0253675c1155c050"
+          # Хеш берём из SHA256SUMS, опубликованного тем же релизом
+          # (math-coding v7.0.1). До правки здесь стоял хеш v6.0.0 — тег
+          # версии обновили, а контрольную сумму забыли, и гейт падал на
+          # «не совпала контрольная сумма mathc», не доходя до проверок.
+          expected="3de0d92452a0c9b5a2bc6b6cb9f9a62765ff80bb63d9a0f7ee12f9abe9401bef"
           base="https://github.com/11111000000/math-coding/releases/download/${version}"
           dir="$RUNNER_TEMP/mathc"
           mkdir -p "$dir"
@@ -113,6 +117,19 @@ jobs:
           actual="$(sha256sum "$dir/mathc" | cut -d' ' -f1)"
           if [ "$actual" != "$expected" ]; then
             echo "не совпала контрольная сумма mathc: ожидалось $expected, получено $actual" >&2
+            exit 1
+          fi
+          # Закреплённый хеш обязан принадлежать закреплённой версии.
+          # Сверка с SHA256SUMS того же релиза ловит ровно ту ошибку, что
+          # уже была здесь: тег версии обновили, хеш оставили от прошлого
+          # релиза — и гейт падал, не объясняя, что расходится.
+          published="$(curl -fsSL "$base/SHA256SUMS" | awk -v a="$asset" '$2 == a {print $1}')"
+          if [ -z "$published" ]; then
+            echo "в релизе $version нет ассета $asset" >&2
+            exit 1
+          fi
+          if [ "$published" != "$expected" ]; then
+            echo "хеш в workflow ($expected) не совпадает с опубликованным для $version ($published)" >&2
             exit 1
           fi
           chmod +x "$dir/mathc"
