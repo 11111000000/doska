@@ -132,6 +132,15 @@ jobs:
             echo "хеш в workflow ($expected) не совпадает с опубликованным для $version ($published)" >&2
             exit 1
           fi
+          # Бинарь релиза собран Nix'ом: его ELF-загрузчик и RUNPATH указывают
+          # на glibc из того nixpkgs, которым собран релиз. На раннере
+          # (Ubuntu) этого пути нет, и запуск падает «cannot execute:
+          # required file not found» — гейт не доходит до проверок. Ставим
+          # ровно тот glibc из закреплённого nixpkgs math-coding: бинарь
+          # запускается без единой правки, поэтому его отпечаток остаётся
+          # хэшем файла, опубликованного в релизе.
+          runtime_nixpkgs="github:NixOS/nixpkgs/e94cb152ed51bd6e24eb4a41f1460252beb52cd2"
+          nix build --no-link "$runtime_nixpkgs#glibc"
           chmod +x "$dir/mathc"
           "$dir/mathc" --version
           echo "$dir" >> "$GITHUB_PATH"
