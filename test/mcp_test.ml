@@ -19,11 +19,6 @@ let agent = Support.ensure_actor conn ~prefix:"mcp-" ~kind:Actor.Agent ~handle:"
 
 let _project = Support.ensure_project conn ~prefix:"MCP" ~key:"MAIN" ~name:"MCP основной" ~autonomy:Actor.Human_gate
 
-let has_sub s sub =
-  let n = String.length sub in
-  let rec loop i = i + n > String.length s || String.sub s i n = sub || loop (i + 1) in
-  loop 0
-
 let client = Dream.test Api.Server.handler
 
 let issue_token () =
@@ -127,22 +122,40 @@ let test_create_and_my_tasks () =
   in
   let _, value = rpc ~token:(Some token) "3" "tools/call" (Some params) in
   let text = content_text value in
-  Alcotest.(check bool) "создание подтверждено" true (has_sub text "DSK-");
+  Alcotest.(check bool) "создание подтверждено" true (Support.has_sub text "DSK-");
   (* Повтор — та же задача (идемпотентность по source_ref). *)
   let _, value = rpc ~token:(Some token) "4" "tools/call" (Some params) in
   let text = content_text value in
-  Alcotest.(check bool) "повтор распознан" true (has_sub text "уже существует");
-  (* my_tasks видит задачу агента после заявки. *)
+  Alcotest.(check bool) "повтор распознан" true (Support.has_sub text "уже существует");
+  (* Заявку берёт задача, предложенная к работе: агент сам создаёт
+     задачи в backlog, а в работу берёт то, что предложено (todo).
+     Поэтому заявку проверяем на задаче, предложенной через REST. *)
+  let offered =
+    client
+      (Dream.request ~method_:`POST ~target:"/api/v1/tasks"
+         ~headers:[ ("x-doska-actor", "mcp-legist") ]
+         (Yojson.Safe.to_string
+            (`Assoc
+              [
+                ("title", `String "Задача, предложенная к работе");
+                ("description", `String "");
+                ("status", `String "todo");
+                ("project", `String "MCPMAIN");
+                ("source", `String "test-mcp");
+              ])))
+  in
+  let offered_body = Support.run (Dream.body offered) in
+  let offered_ref = Support.task_ref_of offered_body in
   let claim =
     `Assoc
       [
         ("name", `String "claim_task");
-        ("arguments", `Assoc [ ("ref", `String (String.sub text 15 (String.length text - 15))) ]);
+        ("arguments", `Assoc [ ("ref", `String offered_ref) ]);
       ]
   in
   let _, value = rpc ~token:(Some token) "5" "tools/call" (Some claim) in
   let text = content_text value in
-  Alcotest.(check bool) "заявка по MCP" true (has_sub text "взято в работу")
+  Alcotest.(check bool) "заявка по MCP" true (Support.has_sub text "взято в работу")
 
 (** Право токена проверяется по инструменту: читающий токен не создаёт
     задачи. Scope хранится у учётки, поэтому право не зависит от роли. *)
@@ -162,12 +175,14 @@ let test_read_only_token_cannot_write () =
       ]
   in
   let _, value = rpc ~token:(Some token) "7" "tools/call" (Some params) in
-  let text = content_text value in
-  Alcotest.(check bool) "отказ называет право" true (has_sub text "task:write");
+  (* Отказ по scope — протокольная ошибка JSON-RPC, а не результат
+     инструмента: читать надо весь ответ. *)
+  let text = Yojson.Safe.to_string value in
+  Alcotest.(check bool) "отказ называет право" true (Support.has_sub text "task:write");
   (* Читающий токен читает. *)
   let _, value = rpc ~token:(Some token) "8" "tools/list" (Some (`Assoc [])) in
   Alcotest.(check bool) "чтение разрешено" true
-    (has_sub (Yojson.Safe.to_string value) "create_task")
+    (Support.has_sub (Yojson.Safe.to_string value) "create_task")
 
 let test_business_refusal_is_error () =
   let token = issue_token () in

@@ -101,6 +101,7 @@ let tools : tool list =
                 [
                   ("project", `Assoc [ ("type", `String "string") ]);
                   ("assignee", `Assoc [ ("type", `String "string") ]);
+                ("source_ref", `Assoc [ ("type", `String "string") ]);
                   ("status", `Assoc [ ("type", `String "string") ]);
                   ("q", `Assoc [ ("type", `String "string") ]);
                 ] );
@@ -154,6 +155,9 @@ let tools : tool list =
                 [
                   ("title", `Assoc [ ("type", `String "string") ]);
                   ("description", `Assoc [ ("type", `String "string") ]);
+                  (* Ключ идемпотентности: без source_ref повторный вызов
+                     заведёт вторую задачу. *)
+                  ("source_ref", `Assoc [ ("type", `String "string") ]);
                   ("project", `Assoc [ ("type", `String "string") ]);
                   ("assignee", `Assoc [ ("type", `String "string") ]);
                   ("due_at", `Assoc [ ("type", `String "string") ]);
@@ -174,7 +178,7 @@ let tools : tool list =
                   due_at = arg_string args "due_at";
                   labels = [];
                   source = Some "agent";
-                  source_ref = None;
+                  source_ref = arg_string args "source_ref";
                   project = arg_string args "project";
                   assignee = arg_string args "assignee";
                   requester = None;
