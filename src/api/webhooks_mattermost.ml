@@ -17,38 +17,6 @@ open Domain
 
 let ( let* ) t f = Lwt.bind t f
 
-type config = { base_url : string; token : string; bot_id : string }
-
-(** Конфигурация из окружения на каждый запрос: секрет не живёт в памяти
-    дольше обработки. [Error] — интеграция не настроена. *)
-let config () : (config, string) result =
-  let read name = match Sys.getenv_opt name with Some v -> String.trim v | None -> "" in
-  (* Токен — из окружения; если дан путь к файлу (nix-секрет в
-     /etc/secrets), читаем оттуда: значение секрета не попадает ни в
-     переменные окружения, ни в список процессов. *)
-  let token =
-    match read "DOSKA_MATTERMOST_TOKEN" with
-    | "" -> (
-        match read "DOSKA_MATTERMOST_TOKEN_FILE" with
-        | "" -> ""
-        | path -> (
-            try
-              let ic = open_in path in
-              let value = String.trim (input_line ic) in
-              close_in ic;
-              value
-            with _ -> ""))
-    | value -> value
-  in
-  if token = "" then Error "DOSKA_MATTERMOST_TOKEN (или ..._TOKEN_FILE) не задана"
-  else
-    Ok
-      {
-        base_url =
-          (match read "DOSKA_MATTERMOST_URL" with "" -> "http://127.0.0.1:8065" | v -> v);
-        token;
-        bot_id = read "DOSKA_MATTERMOST_BOT_ID";
-      }
 
 let respond_mm ?(status = `OK) text =
   Dream.json ~status
@@ -208,21 +176,13 @@ let button conn ~actor ~payload_json =
     Mattermost API; интеграция не настроена — тихо пропускаем, уведомления
     остаются pending до следующего прохода. *)
 let deliver conn =
-  match config () with
-  | Error _ -> Lwt_result.lift (Ok (0, 0))
-  | Ok cfg -> (
-      let bot_id = cfg.bot_id in
-      if bot_id = "" then Lwt_result.lift (Ok (0, 0))
-      else
-        Service.Notify.deliver_pending conn ~send:(fun ~mm_user_id ~text ->
-            Service.Mattermost.send_dm ~base_url:cfg.base_url ~token:cfg.token
-              ~me_id:bot_id ~user_id:mm_user_id ~text))
+  Service.Mattermost.deliver_notifications conn
 
 (* ------------------------------------------------------------ обработчик --- *)
 
 let handle req =
   let* body = Dream.body req in
-  match config () with
+  match Service.Mattermost.config () with
   | Error e ->
       Dream.json ~status:`Service_Unavailable
         (Yojson.Safe.to_string (`Assoc [ ("text", `String ("интеграция не настроена: " ^ e)) ]))
@@ -245,9 +205,47 @@ let handle req =
             | Ok actor -> (
                 match field fields "payload" with
                 | "" -> (
-                    (* slash-команда *)
-                    match field fields "command" with
-                    | "/task" -> task_from_chat conn ~actor ~text:(field fields "text") ~trigger_id:(field fields "trigger_id")
+                    (* Slash-команда приходит двумя формами: у интеграции
+                       Mattermost поле [command] ("/task …"), у команды —
+                       [trigger_word] ("task") и [text] с аргументами. *)
+                    let command =
+                      let explicit = field fields "command" in
+                      if explicit <> "" then explicit
+                      else
+                        let trigger = field fields "trigger_word" in
+                        if trigger = "" then "" else "/" ^ trigger
+                    in
+                    let arguments =
+                      let text = field fields "text" in
+                      match field fields "command" with
+                      | "" -> text
+                      | explicit ->
+                          let prefix = explicit ^ " " in
+                          if String.starts_with ~prefix text then
+                            String.trim (String.sub text (String.length prefix) (String.length text - String.length prefix))
+                          else text
+                    in
+                    (* Ключ идемпотентности: у интеграции это trigger_id, у
+                       slash-команды — post_id, а если нет и его, то метка
+                       времени: две разные команды не должны сойтись на одну
+                       задачу. *)
+                    let trigger_id =
+                      let first field_name =
+                        let value = field fields field_name in
+                        if value = "" then None else Some value
+                      in
+                      match first "trigger_id" with
+                      | Some value -> value
+                      | None -> (
+                          match first "post_id" with
+                          | Some value -> value
+                          | None ->
+                              Printf.sprintf "%s-%.0f" actor.Actor.id
+                                (Unix.gettimeofday () *. 1000.))
+                    in
+                    match command with
+                    | "/task" ->
+                        task_from_chat conn ~actor ~text:arguments ~trigger_id
                     | "/tasks" -> list_my conn ~actor
                     | other ->
                         Lwt_result.lift

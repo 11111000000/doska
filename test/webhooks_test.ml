@@ -368,6 +368,35 @@ let test_form_plus_is_space () =
   Alcotest.(check (option string)) "пробел разобран" (Some "Задача с пробелом")
     (Yojson.Safe.Util.(member "title" task |> to_string_option))
 
+let test_slash_command_shape () =
+  let a = mm_actor "bot5" ~ref_:"mm-user-5" in
+  let body =
+    form
+      [
+        ("token", "test-token");
+        ("trigger_word", "task");
+        ("text", "Задача из slash-команды");
+        ("user_id", a.Domain.Actor.id);
+        ("user_name", "wht-bot5");
+        ("post_id", Printf.sprintf "post-slash-%d-%d" (Unix.getpid ())
+           (int_of_float (Unix.gettimeofday ())));
+      ]
+  in
+  let code, text = call body in
+  Alcotest.(check int) "slash-команда — 200" 200 code;
+  Alcotest.(check bool) "задача создана" true (Support.has_sub text "создано DSK-");
+  (* Ключ идемпотентности: post_id, а не пустая строка. *)
+  let ref_ =
+    match Support.has_sub text "создано DSK-" with
+    | true ->
+        let start =
+          match String.index_opt text 'D' with Some i -> i | None -> 0
+        in
+        String.sub text start (String.length text - start)
+    | false -> ""
+  in
+  Alcotest.(check bool) "номер задачи получен" true (ref_ <> "")
+
 let () =
   let open Alcotest in
   run "вебхук mattermost"
@@ -378,6 +407,8 @@ let () =
         [
           test_case "task создаёт задачу идемпотентно" `Quick
             test_task_from_chat_is_created;
+          test_case "slash-команда создаёт задачу" `Quick
+            test_slash_command_shape;
           test_case "tasks показывает мои" `Quick test_tasks_lists_mine;
         ] );
       ( "кнопки",

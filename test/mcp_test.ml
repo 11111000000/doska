@@ -65,6 +65,15 @@ let issue_token () =
   | Ok (_, token) -> token
   | Error f -> failwith ("токен не выдан: " ^ Service.Failure.to_string f)
 
+let issue_token_with_scopes scopes =
+  match
+    Support.run
+      (Service.Credential.issue conn ~actor_id:agent.Actor.id ~title:"mcp ключ"
+         ~scopes ~created_by_id:agent.Actor.id ())
+  with
+  | Ok (_, token) -> token
+  | Error f -> failwith ("токен не выдан: " ^ Service.Failure.to_string f)
+
 let call ?(token = None) ?(body = "") () =
   let headers =
     match token with
@@ -369,6 +378,31 @@ let test_update_task_moves_status () =
     (has_sub (response_text value) "неизвестный статус");
   drop_task conn ref_
 
+let test_read_only_token_cannot_write () =
+  let token = issue_token_with_scopes [ "task:read" ] in
+  let params =
+    `Assoc
+      [
+        ("name", `String "create_task");
+        ( "arguments",
+          `Assoc
+            [
+              ("title", `String "Задача от читателя");
+              ("project", `String "MCPMAIN");
+              ("source_ref", `String "mcp-readonly");
+            ] );
+      ]
+  in
+  let _, value = rpc ~token:(Some token) "7" "tools/call" (Some params) in
+  (* Отказ по scope — протокольная ошибка JSON-RPC, а не результат
+     инструмента: читать надо весь ответ. *)
+  let text = Yojson.Safe.to_string value in
+  Alcotest.(check bool) "отказ называет право" true (Support.has_sub text "task:write");
+  (* Читающий токен читает. *)
+  let _, value = rpc ~token:(Some token) "8" "tools/list" (Some (`Assoc [])) in
+  Alcotest.(check bool) "чтение разрешено" true
+    (Support.has_sub (Yojson.Safe.to_string value) "create_task")
+
 let test_business_refusal_is_error () =
   let token = issue_token () in
   (* Агент пытается закрыть backlog-задачу: правило запрещает переход. *)
@@ -408,6 +442,8 @@ let () =
             test_create_is_idempotent_by_source_ref;
           test_case "update_task переводит статус, правила в силе" `Quick
             test_update_task_moves_status;
+          test_case "читающий токен не пишет" `Quick
+            test_read_only_token_cannot_write;
           test_case "бизнес-отказ — isError" `Quick test_business_refusal_is_error;
         ] );
     ]

@@ -260,3 +260,58 @@ let send_dm ~base_url ~token ~me_id ~user_id ~text : (unit, string) result Lwt.t
         match run_post ~url ~token ~body with
         | Ok _ -> Lwt_result.lift (Ok ())
         | Error e -> Lwt_result.lift (Error e)
+
+(* --------------------------------------------------- доставка уведомлений --- *)
+
+(** Конфигурация интеграции: из окружения, каждый раз заново.
+
+    Секрет не живёт в памяти дольше обработки. Токен можно задать прямо или
+    путём к файлу (nix-секрет в [/etc/secrets]) — тогда значение не попадает
+    ни в переменные окружения, ни в список процессов. *)
+type config = { base_url : string; token : string; bot_id : string }
+
+let config () : (config, string) result =
+  let read name =
+    match Sys.getenv_opt name with Some v -> String.trim v | None -> ""
+  in
+  let token =
+    match read "DOSKA_MATTERMOST_TOKEN" with
+    | "" -> (
+        match read "DOSKA_MATTERMOST_TOKEN_FILE" with
+        | "" -> ""
+        | path -> (
+            try
+              let ic = open_in path in
+              let value = String.trim (input_line ic) in
+              close_in ic;
+              value
+            with _ -> ""))
+    | value -> value
+  in
+  if token = "" then Error "DOSKA_MATTERMOST_TOKEN (или ..._TOKEN_FILE) не задана"
+  else
+    Ok
+      {
+        base_url =
+          (match read "DOSKA_MATTERMOST_URL" with
+          | "" -> "http://127.0.0.1:8065"
+          | v -> v);
+        token;
+        bot_id = read "DOSKA_MATTERMOST_BOT_ID";
+      }
+
+(** Доставить ожидающие уведомления: (доставлено, не доставлено).
+
+    Интеграция не настроена — тихо ничего не доставляем: уведомления остаются
+    в очереди до следующего прохода, а не теряются. Отдельный проход
+    ([doska notify]) нужен, потому что назначение может произойти в любой
+    момент — и без него исполнитель о новой задаче не узнает. *)
+let deliver_notifications conn : (int * int, string) result Lwt.t =
+  match config () with
+  | Error _ -> Lwt_result.lift (Ok (0, 0))
+  | Ok cfg ->
+      if cfg.bot_id = "" then Lwt_result.lift (Ok (0, 0))
+      else
+        Notify.deliver_pending conn ~send:(fun ~mm_user_id ~text ->
+            send_dm ~base_url:cfg.base_url ~token:cfg.token ~me_id:cfg.bot_id
+              ~user_id:mm_user_id ~text)

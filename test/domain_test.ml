@@ -14,11 +14,12 @@ let agent =
 
 let make_ctx ?(autonomy = Actor.Human_gate) ?(assignee = None) ?(requester = false)
     ?(supervisor = false) ?(admin = false) ?(accept = false) ?(note = None)
-    ?(open_children = 0) ?(asked_to = None) ?(answer = None) actor =
+    ?(open_children = 0) ?(task_kind = Task.Task) ?(open_implementing = 0)
+    ?(asked_to = None) ?(answer = None) actor =
   Rules.make_context ~actor ~project_autonomy:autonomy ~assignee_id:assignee
     ~is_requester:requester ~is_supervisor:supervisor ~is_admin:admin
-    ~has_accept_right:accept ~note ~has_evidence:false ~open_children
-    ~asked_to_id:asked_to ~answer
+    ~has_accept_right:accept ~note ~has_evidence:false ~open_children ~task_kind
+    ~open_implementing ~asked_to_id:asked_to ~answer
 
 let expect_ok name ctx from_ to_ =
   match Rules.check ctx from_ to_ with
@@ -54,6 +55,23 @@ let tests_transitions =
   [
     Alcotest.test_case "агент не закрывает задачу сам (R1)" `Quick (fun () ->
         expect_error "R1" (make_ctx agent) Status.In_review Status.Done);
+    Alcotest.test_case "цель не закрывается, пока открыты её работы" `Quick (fun () ->
+        (* Закрытая цель с открытыми работами обманывает читателя прогресса:
+           он увидит «достигнутую» цель, а часть пути ещё открыта. *)
+        expect_error_about "goal" "у цели открытых работ"
+          (make_ctx ~task_kind:Task.Initiative ~open_implementing:2 ~requester:true
+             petr)
+          Status.In_review Status.Done);
+    Alcotest.test_case "цель закрывается, когда её работы закрыты" `Quick (fun () ->
+        expect_ok "goal closed"
+          (make_ctx ~task_kind:Task.Initiative ~requester:true petr)
+          Status.In_review Status.Done);
+    Alcotest.test_case "обычная задача не зависит от чужих целей" `Quick (fun () ->
+        (* Правило цели относится к целям: обычное обязательство закрывается,
+           даже если у другой цели открыты работы. *)
+        expect_ok "plain task"
+          (make_ctx ~open_implementing:5 ~requester:true petr)
+          Status.In_review Status.Done);
     Alcotest.test_case "в доверенном проекте агент закрывает сам" `Quick (fun () ->
         expect_ok "auto" (make_ctx ~autonomy:Actor.Auto agent) Status.In_review
           Status.Done);

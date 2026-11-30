@@ -1,5 +1,5 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "goal": {
     "text": "Каждое обязательство из принятой архитектуры doska связано с проверяемым доказательством",
     "scope": [ "src/", "test/", "migrations/", "frontend/" ],
@@ -16,15 +16,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890778,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -44,15 +47,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890779,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -75,15 +81,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890781,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -106,15 +115,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890783,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -137,15 +149,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890785,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -167,15 +182,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890787,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -198,15 +216,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890789,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -226,15 +247,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890790,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -254,15 +278,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890792,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -282,15 +309,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890794,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -310,15 +340,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890796,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -338,15 +371,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890797,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -369,15 +405,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890799,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -400,15 +439,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890801,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -428,15 +470,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890803,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -456,15 +501,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890805,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -486,15 +534,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890807,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -514,15 +565,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890809,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -547,15 +601,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890811,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -578,15 +635,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890813,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -609,15 +669,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890815,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_cli.sh" }
       ],
@@ -636,15 +699,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890817,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_tests_need_db.sh" }
       ],
@@ -733,15 +799,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890818,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_controls.sh" }
       ],
@@ -761,15 +830,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890820,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_actor_source.sh" }
       ],
@@ -789,15 +861,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890822,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -820,15 +895,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890823,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -852,15 +930,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890825,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -883,15 +964,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890826,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -914,15 +998,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890828,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -945,15 +1032,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890830,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -977,15 +1067,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890831,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1008,15 +1101,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890833,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1040,15 +1136,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890835,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_service_layer.sh" }
       ],
@@ -1069,15 +1168,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890836,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1101,15 +1203,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890838,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1133,15 +1238,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890840,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1166,15 +1274,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890842,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1199,15 +1310,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890844,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_service_layer.sh" }
       ],
@@ -1227,15 +1341,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890845,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1258,15 +1375,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890847,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1289,15 +1409,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890849,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1320,15 +1443,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890852,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1351,15 +1477,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890855,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1382,15 +1511,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890857,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1414,15 +1546,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890859,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1445,15 +1580,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890862,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1476,15 +1614,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890863,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1508,15 +1649,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890865,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1540,15 +1684,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890867,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1572,15 +1719,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672519,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890868,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1603,15 +1753,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890870,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1634,15 +1787,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890872,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1665,15 +1821,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890873,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1696,15 +1855,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890875,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1727,15 +1889,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890876,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1758,15 +1923,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890878,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1789,15 +1957,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890879,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1820,15 +1991,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890881,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1851,15 +2025,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890882,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1882,15 +2059,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890884,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1913,15 +2093,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890885,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1944,15 +2127,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890887,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -1975,15 +2161,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890888,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2006,15 +2195,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890890,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2037,15 +2229,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890892,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2068,15 +2263,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890893,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2099,15 +2297,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890895,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2130,15 +2331,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890897,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2161,15 +2365,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890899,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2192,15 +2399,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890902,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2223,15 +2433,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890905,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2254,15 +2467,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890908,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2285,15 +2501,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890910,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2316,15 +2535,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890911,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2347,15 +2569,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890913,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2379,15 +2604,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890915,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2410,15 +2638,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890917,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2441,15 +2672,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890919,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2473,15 +2707,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890921,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2504,15 +2741,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": {
           "by": "Peter",
-          "reason": "владелец (указание): утверждён план волн для субагентов — ADR §6.4 дополнен общим TypeScript-слоем (D4-R), §7.1/§7.2 — собственный webhook бота и monorepo плагина Paseo (D3-R: плагин MM — волна 4), §11/§13 обновлены. Основание — прямое утверждение плана владельцем 26.11.2026",
-          "at": 1795672520,
-          "previous_digest": "9b90ab580b56e2b61575523c99c69e2cb6ed6661f2b0c17641474bd5c6c883ce"
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890923,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
         }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2535,10 +2775,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890924,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2562,10 +2810,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890926,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2588,10 +2844,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890928,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2614,10 +2878,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890930,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2641,10 +2913,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890932,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_types.sh" }
       ],
@@ -2668,6 +2948,7 @@
         "frontend/packages/core/src/schemas.ts",
         "frontend/packages/core/test/board.test.ts",
         "frontend/packages/core/test/format.test.ts",
+        "frontend/packages/core/test/goals.test.ts",
         "frontend/packages/core/test/schemas.test.ts",
         "frontend/packages/core/test/urgency.test.ts",
         "frontend/packages/core/tsconfig.json",
@@ -2679,10 +2960,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890934,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_core.sh" }
       ],
@@ -2702,10 +2991,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890936,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2728,10 +3025,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890938,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2754,10 +3059,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890941,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2780,10 +3093,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890943,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2806,10 +3127,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890945,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2827,7 +3156,8 @@
       "scope": [
         "frontend/apps/web/app.js", "frontend/apps/web/board-view.js",
         "frontend/apps/web/build.sh", "frontend/apps/web/card-view.js",
-        "frontend/apps/web/index.html", "frontend/apps/web/overview-view.js",
+        "frontend/apps/web/goals-view.js", "frontend/apps/web/index.html",
+        "frontend/apps/web/overview-view.js",
         "frontend/apps/web/tasks-view.js", "frontend/package-lock.json",
         "frontend/package.json", "test/break/web_app_entry_dropped.sh",
         "test/check_frontend_web.sh"
@@ -2836,10 +3166,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890947,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_web.sh" }
       ],
@@ -2868,10 +3206,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890949,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_paseo_plugin.sh" }
       ],
@@ -2891,10 +3237,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890951,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2910,22 +3264,28 @@
       "id": "webhook-command-fields",
       "text": "Команда /task разбирается позиционно: заголовок | проект | исполнитель | срок; проект и исполнитель не меняются местами (ADR §7.1)",
       "scope": [
-        "src/api/webhooks_mattermost.ml", "test/webhooks_test.ml",
+        "src/api/webhooks_mattermost.ml", "test/webhook_command_test.ml",
+        "test/check_webhook_command.sh",
         "test/break/webhook_fields_swapped.sh"
       ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890952,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "dune exec --root . test/webhooks_test.exe"
-        }
+        { "kind": "verifier", "spec": "sh test/check_webhook_command.sh" }
       ],
       "falsifier": "проект и исполнитель меняются местами: задача уходит в несуществующий проект",
       "register": "fact",
@@ -2945,10 +3305,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890954,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_frontend_web.sh" }
       ],
@@ -2959,19 +3327,29 @@
     },
     {
       "id": "teamboard-import-mapping",
-      "text": "Импорт Teamboard переводит данные в трекер: колонка карточки → статус doska, владелец → актёр или заглушка, инициатива → задача вида decision со связями relates_to (ADR §10.1)",
+      "text": "Импорт Teamboard переводит данные в трекер: колонка карточки → статус doska, владелец → актёр или заглушка, инициатива → задача вида initiative (цель), а её карточки — работы со связью implements (работа → цель) (ADR §10.1)",
       "scope": [
-        "src/service/import_teamboard.ml", "test/import_teamboard_test.ml",
+        "src/service/import_teamboard.ml",
+        "migrations/008_epics_become_goals.sql",
+        "test/import_teamboard_test.ml",
         "test/break/teamboard_column_swapped.sh"
       ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890955,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -2994,10 +3372,18 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
-        "review": null
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец (указание) от 28.11.2026: реализовать слой целей и чистку — ADR от 28.11.2026 (цель как задача вида initiative с прогрессом, правило R4, удаление мёртвой схемы, проверка scope токена, уведомление о назначении)",
+          "at": 1795890956,
+          "previous_digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748"
+        }
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",
@@ -3007,6 +3393,267 @@
       "falsifier": "повторный импорт создаёт вторую задачу на ту же карточку",
       "register": "fact",
       "control": "sh test/break/teamboard_source_ref_dropped.sh",
+      "waiver": null
+    },
+    {
+      "id": "goals-progress",
+      "text": "Прогресс цели считается по работам, связанным с ней (связь implements): закрытые и все работы, процент выполнения и открытые блокеры пути (ADR §6.1)",
+      "scope": [
+        "src/service/goal.ml", "src/db/repo_goal.ml", "src/api/goals.ml",
+        "test/goal_test.ml", "test/break/goal_progress_broken.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/goal_test.exe"
+        }
+      ],
+      "falsifier": "прогресс цели не считается по работам или показывает неверное число",
+      "register": "fact",
+      "control": "sh test/break/goal_progress_broken.sh",
+      "waiver": null
+    },
+    {
+      "id": "goal-closed-after-works",
+      "text": "Цель не закрывается, пока открыты работы, реализующие её: закрытая цель с открытым путём обманывает читателя прогресса (ADR §4.2)",
+      "scope": [
+        "src/domain/rules.ml", "src/service/task.ml", "src/db/repo_goal.ml",
+        "test/goal_test.ml", "test/break/goal_closed_early.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/goal_test.exe"
+        }
+      ],
+      "falsifier": "цель закрывается при открытых работах",
+      "register": "fact",
+      "control": "sh test/break/goal_closed_early.sh",
+      "waiver": null
+    },
+    {
+      "id": "assignment-notifies",
+      "text": "Назначение задачи уведомляет исполнителя: уведомление лежит в очереди доставки, показывая вид, адресата и то, что доставка не начата (ADR §3.8)",
+      "scope": [
+        "src/service/task.ml", "src/service/notify.ml",
+        "src/db/repo_notification.ml",
+        "test/assignment_notification_test.ml",
+        "test/check_assignment_notification.sh",
+        "test/break/assignment_notification_removed.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_assignment_notification.sh"
+        }
+      ],
+      "falsifier": "назначение не кладёт уведомление в очередь доставки",
+      "register": "fact",
+      "control": "sh test/break/assignment_notification_removed.sh",
+      "waiver": null
+    },
+    {
+      "id": "scopes-enforced",
+      "text": "Право токена проверяется на границе: токен со scope task:read читает, но не пишет — ни через REST, ни через MCP (ADR §8)",
+      "scope": [
+        "src/api/auth.ml", "src/mcp/server.ml", "src/mcp/tools.ml",
+        "src/service/credential.ml", "test/api_test.ml", "test/mcp_test.ml",
+        "test/check_scopes.sh", "test/break/scope_not_enforced.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_scopes.sh" }
+      ],
+      "falsifier": "токен без права на запись получает право писать",
+      "register": "fact",
+      "control": "sh test/break/scope_not_enforced.sh",
+      "waiver": null
+    },
+    {
+      "id": "dead-schema-removed",
+      "text": "Мёртвая схема удалена: таблицы status_rule и колонок оценок трудозатрат в базе нет, а вид задачи «цель» есть (ADR §3.9)",
+      "scope": [
+        "migrations/", "migrations/007_goals_and_cleanup.sql",
+        "test/check_dead_schema.sh", "test/break/dead_schema_restored.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": true,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_dead_schema.sh" }
+      ],
+      "falsifier": "мёртвая таблица или колонки снова в схеме либо вида «цель» нет",
+      "register": "fact",
+      "control": "sh test/break/dead_schema_restored.sh",
+      "waiver": null
+    },
+    {
+      "id": "paseo-token-file-fallback",
+      "text": "Токен панели doska берётся из файла ~/.doska/token, если он не задан в настройках плагина: ручная вставка токена в панель не нужна (D4-R, §7.2)",
+      "scope": [
+        "frontend/plugins/paseo/server/token.ts",
+        "frontend/plugins/paseo/test/token.test.ts",
+        "frontend/plugins/paseo/index.server.ts",
+        "test/check_paseo_token.sh",
+        "test/break/paseo_token_file_fallback_removed.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_paseo_token.sh" }
+      ],
+      "falsifier": "плагин не читает токен из файла: панель требует ручной вставки токена в настройках",
+      "register": "fact",
+      "control": "sh test/break/paseo_token_file_fallback_removed.sh",
+      "waiver": null
+    },
+    {
+      "id": "webhook-slash-command-shape",
+      "text": "Команда из чата Mattermost создаёт задачу в обеих формах payload: интеграция (command) и slash-команда (trigger_word); ключ идемпотентности — post_id, а не пустая строка",
+      "scope": [
+        "src/api/webhooks_mattermost.ml", "test/webhooks_test.ml",
+        "test/break/webhook_slash_command_ignored.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/webhooks_test.exe"
+        }
+      ],
+      "falsifier": "slash-команда (trigger_word) не создаёт задачу или создаёт вторую на месте первой",
+      "register": "fact",
+      "control": "sh test/break/webhook_slash_command_ignored.sh",
+      "waiver": null
+    },
+    {
+      "id": "paseo-endpoint-file-fallback",
+      "text": "Адрес API для панели doska берётся из файла ~/.doska/url (его пишет doska token create), если он не задан в настройках плагина: ручная настройка адреса не нужна",
+      "scope": [
+        "frontend/plugins/paseo/server/token.ts",
+        "frontend/plugins/paseo/index.server.ts",
+        "frontend/plugins/paseo/test/token.test.ts", "src/bin/doska.ml",
+        "test/check_paseo_endpoint.sh",
+        "test/break/paseo_endpoint_file_removed.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_paseo_endpoint.sh" }
+      ],
+      "falsifier": "адрес API не берётся из файла: панель идёт мимо развёрнутого сервиса",
+      "register": "fact",
+      "control": "sh test/break/paseo_endpoint_file_removed.sh",
+      "waiver": null
+    },
+    {
+      "id": "mattermost-plugin-commands",
+      "text": "Плагин Mattermost разбирает команду /task позиционно (заголовок | проект | исполнитель), а бандл собирается Go, которым собран Mattermost",
+      "scope": [
+        "frontend/plugins/mattermost/server/main.go",
+        "frontend/plugins/mattermost/server/main_test.go",
+        "frontend/plugins/mattermost/plugin.json",
+        "frontend/plugins/mattermost/build.sh",
+        "frontend/plugins/mattermost/install.sh",
+        "test/check_mattermost_plugin.sh",
+        "test/break/mattermost_plugin_payload_broken.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "sh test/check_mattermost_plugin.sh" }
+      ],
+      "falsifier": "команда разбирается неверно или бандл не собирается",
+      "register": "fact",
+      "control": "sh test/break/mattermost_plugin_payload_broken.sh",
       "waiver": null
     },
     {
@@ -3021,10 +3668,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": null
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         { "kind": "verifier", "spec": "sh test/check_mcp_update_status.sh" }
       ],
@@ -3045,10 +3695,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4f67000ec5f6dcafd1ef5eb05044c9cf5b69080294f9b0df6b9902b55f76d748",
+        "digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0",
         "review": null
       },
       "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
       "requirements": [
         {
           "kind": "verifier",

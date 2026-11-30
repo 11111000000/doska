@@ -232,6 +232,22 @@ let create conn ~actor ~interface_ (input : create_input) :
                     ~from_value:None ~to_value:None
                     ~summary:(Some task.Task.title) ~interface_ ()
                 in
+                (* Задача, созданная с исполнителем, — тоже назначение:
+                   исполнитель должен узнать о ней. *)
+                let* _ =
+                  match assignee_id with
+                  | None -> Lwt_result.lift (Ok ())
+                  | Some id ->
+                      Db.Repo_notification.enqueue conn ~task_id:(Some task.Task.id)
+                        ~actor_id:(Some id) ~kind:"assigned"
+                        ~payload:
+                          (`Assoc
+                            [
+                              ("task", `String task.Task.ref_);
+                              ("title", `String task.Task.title);
+                              ("from", `String actor.Actor.handle);
+                            ])
+                in
                 Lwt_result.lift (Ok (Db.Repo_task.Created task)))
       in
       (match outcome with
@@ -515,15 +531,21 @@ let decide conn ~actor task target note ~asked_to_id ~answer :
   let* open_children =
     storage_result (Db.Repo_task.open_children_count conn ~parent_id:task.Task.id)
   in
-  match (autonomy, supervisor, evidence, open_children) with
-  | Ok autonomy, Ok supervisor, Ok evidence, Ok open_children ->
+  (* Сколько работ цели ещё открыто: цель закрывают после работ. Число
+     считает сервис, решение принимает домен. *)
+  let* open_implementing =
+    storage_result (Db.Repo_goal.open_implementing_count conn ~goal_id:task.Task.id)
+  in
+  match (autonomy, supervisor, evidence, open_children, open_implementing) with
+  | Ok autonomy, Ok supervisor, Ok evidence, Ok open_children, Ok open_implementing ->
       let context =
         Rules.make_context ~actor ~project_autonomy:autonomy
           ~assignee_id:task.Task.assignee_id
           ~is_requester:(task.Task.requester_id = Some actor.Actor.id)
           ~is_supervisor:supervisor ~is_admin:(Identity.Admin.is_admin actor)
           ~has_accept_right:false ~note ~has_evidence:(evidence > 0)
-          ~open_children ~asked_to_id ~answer
+          ~open_children ~task_kind:task.Task.kind ~open_implementing ~asked_to_id
+          ~answer
       in
       (match Rules.check context task.Task.status target with
       | Error message ->
@@ -540,10 +562,11 @@ let decide conn ~actor task target note ~asked_to_id ~answer :
                       ];
                   }))
       | Ok () -> Lwt_result.lift (Ok ()))
-  | Error e, _, _, _ -> Lwt_result.lift (Error e)
-  | _, Error e, _, _ -> Lwt_result.lift (Error e)
-  | _, _, Error e, _ -> Lwt_result.lift (Error e)
-  | _, _, _, Error e -> Lwt_result.lift (Error e)
+  | Error e, _, _, _, _ -> Lwt_result.lift (Error e)
+  | _, Error e, _, _, _ -> Lwt_result.lift (Error e)
+  | _, _, Error e, _, _ -> Lwt_result.lift (Error e)
+  | _, _, _, Error e, _ -> Lwt_result.lift (Error e)
+  | _, _, _, _, Error e -> Lwt_result.lift (Error e)
 
 (** Итог записи внутри транзакции: [Written] — запись сделана, [Stale] —
     строки задачи уже нет, версия устарела. *)
@@ -1211,6 +1234,22 @@ let assign conn ~actor ~interface_ ~ref_ ~assignee ~version ~note :
                             ~actor_id:(Some actor.Actor.id)
                             ~from_value:task.Task.assignee_id
                             ~to_value:(Some target.Actor.id) ~summary:note ~interface_ ()
+                        in
+                        (* Назначение без уведомления — это дневник, а не
+                           координация: исполнитель должен узнать о новой
+                           задаче. Уведомление ложится в ту же транзакцию,
+                           что и смена исполнителя. *)
+                        let* _ =
+                          Db.Repo_notification.enqueue conn
+                            ~task_id:(Some task.Task.id)
+                            ~actor_id:(Some target.Actor.id) ~kind:"assigned"
+                            ~payload:
+                              (`Assoc
+                                [
+                                  ("task", `String task.Task.ref_);
+                                  ("title", `String task.Task.title);
+                                  ("from", `String actor.Actor.handle);
+                                ])
                         in
                         Lwt_result.lift (Ok (Some id)))
               in

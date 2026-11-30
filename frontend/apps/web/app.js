@@ -6,6 +6,7 @@ import { renderMyTasks } from "./tasks-view.js";
 import { renderCard } from "./card-view.js";
 import { renderBoard } from "./board-view.js";
 import { renderOverview } from "./overview-view.js";
+import { renderGoals } from "./goals-view.js";
 
 const TOKEN_KEY = "doska_token";
 const view = document.getElementById("view");
@@ -121,10 +122,20 @@ async function overviewScreen() {
   });
 }
 
+async function goalsScreen() {
+  const result = await client().goals();
+  if (!result.ok) return showError(result.error);
+  renderGoals(view, {
+    goals: result.value.items,
+    onOpenTask: (ref) => cardScreen(ref),
+  });
+}
+
 const screens = {
   mine: myTasksScreen,
   board: boardScreen,
   overview: overviewScreen,
+  goals: goalsScreen,
 };
 
 function show(screen) {

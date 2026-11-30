@@ -190,6 +190,96 @@ let cmd_mcp =
     (Cmd.info "mcp" ~doc:"MCP-сервер через stdio (токен: DOSKA_MCP_TOKEN).")
     Term.(const run_mcp_stdio $ const ())
 
+(** Файл токена по умолчанию: ~/.doska/token.
+
+    Путь зависит от HOME, а не от текущего каталога: файл лежит в
+    домашнем каталоге пользователя, который запустил трекер. *)
+let default_token_path () =
+  let home =
+    match Sys.getenv_opt "HOME" with Some home when home <> "" -> home | _ -> "/root"
+  in
+  Filename.concat (Filename.concat home ".doska") "token"
+
+(** Выдача токена локальным поверхностям (веб-панель, плагин Paseo).
+
+    Токен кладётся в файл с правами 0600 и на stdout не печатается:
+    секрет живёт в файле, а не в истории команд и не в чате. Право выдачи —
+    администраторское ([DOSKA_ADMIN_HANDLES]): токен от имени агента
+    выпускает тот, кто и так может закрывать его задачи. *)
+let run_token_create uri actor out : (unit, string) result =
+  let outcome =
+    with_db uri (fun conn ->
+        let* found = Db.Repo_actor.by_handle conn actor in
+        match found with
+        | Error e -> Lwt_result.lift (Error e)
+        | Ok None -> Lwt_result.lift (Error ("актор не найден: " ^ actor))
+        | Ok Some a ->
+            if not (Identity.Admin.is_admin a) then
+              Lwt_result.lift (Error "выдача токена — только администратору")
+            else
+              let* issued =
+                Service.Credential.issue conn ~actor_id:a.Domain.Actor.id
+                  ~title:("локальная панель: " ^ actor)
+                  ~created_by_id:a.Domain.Actor.id ()
+              in
+              match issued with
+              | Error failure ->
+                  Lwt_result.lift (Error (Service.Failure.to_string failure))
+              | Ok (_cred, token) ->
+                  let dir = Filename.dirname out in
+                  (try Unix.mkdir dir 0o700 with
+                  | Unix.Unix_error (Unix.EEXIST, _, _) -> ());
+                  let fd =
+                    Unix.openfile out
+                      [ Unix.O_WRONLY; Unix.O_CREAT; Unix.O_TRUNC ]
+                      0o600
+                  in
+                  (try
+                     let bytes = Bytes.of_string token in
+                     let length = Bytes.length bytes in
+                     let written = ref 0 in
+                     while !written < length do
+                       let chunk =
+                         Unix.write fd bytes !written (length - !written)
+                       in
+                       written := !written + chunk
+                     done;
+                     Unix.fsync fd;
+                     Unix.close fd;
+                     Lwt_result.lift (Ok ())
+                   with error ->
+                     Unix.close fd;
+                     Lwt_result.lift (Error (Printexc.to_string error))))
+  in
+  match outcome with
+  | Ok () ->
+      Printf.printf "токен записан: %s (0600)\n" out;
+      Ok ()
+  | Error e -> Error e
+
+let cmd_token_create =
+  let actor =
+    Arg.(
+      required
+      & opt (some string) None
+      & info [ "actor" ] ~docv:"HANDLE"
+          ~doc:"Логин актора-администратора, которому выдаётся токен")
+  in
+  let out =
+    Arg.(
+      value
+      & opt string (default_token_path ())
+      & info [ "out" ] ~docv:"PATH" ~doc:"Файл, куда пишется токен (права 0600)")
+  in
+  Cmd.v
+    (Cmd.info "create" ~doc:"Выдать токен и записать его в файл.")
+    Term.(const run_token_create $ db_uri $ actor $ out)
+
+let cmd_token =
+  Cmd.group
+    (Cmd.info "token" ~doc:"Токены локальных поверхностей (панель, плагин).")
+    [ cmd_token_create ]
+
 let cmd_migrate =
   Cmd.v
     (Cmd.info "migrate" ~doc:"Применить миграции к базе данных.")
@@ -204,6 +294,29 @@ let cmd_serve =
   Cmd.v
     (Cmd.info "serve" ~doc:"Запустить HTTP-сервер трекера.")
     Term.(const run_serve $ db_uri $ port)
+
+(** Раздать очередь уведомлений: отдельный проход доставки.
+
+    Назначение кладёт уведомление в очередь, но отправка — отдельный шаг:
+    павший Mattermost не должен ломать назначение. Без этого прохода
+    исполнитель о новой задаче не узнает. *)
+let run_notify uri : (unit, string) result =
+  match
+    with_db uri (fun conn ->
+        let* outcome = Service.Mattermost.deliver_notifications conn in
+        match outcome with
+        | Error e -> Lwt_result.lift (Error e)
+        | Ok (sent, failed) ->
+            Printf.printf "уведомлений: доставлено %d, не доставлено %d\n" sent failed;
+            Lwt_result.lift (Ok ()))
+  with
+  | Ok () -> Ok ()
+  | Error e -> Error (Printf.sprintf "ошибка доставки: %s" e)
+
+let cmd_notify =
+  Cmd.v
+    (Cmd.info "notify" ~doc:"Раздать очередь уведомлений (DM в Mattermost).")
+    Term.(const run_notify $ db_uri)
 
 let cmd_version =
   Cmd.v
@@ -231,4 +344,4 @@ let () =
   in
   exit
     (Cmd.eval_result
-       (Cmd.group info [ cmd_migrate; cmd_health; cmd_serve; cmd_version; cmd_import; cmd_mcp ]))
+       (Cmd.group info [ cmd_migrate; cmd_health; cmd_serve; cmd_version; cmd_import; cmd_notify; cmd_mcp; cmd_token ]))

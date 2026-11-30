@@ -60,6 +60,19 @@ export const taskSchema = z.object({
   completed_at: nullableString,
 });
 
+export const goalItemSchema = z.object({
+  goal: taskSchema,
+  done: z.number().int(),
+  total: z.number().int(),
+  percent: z.number().int(),
+  implementing: z.array(taskSchema),
+  blockers: z.array(taskSchema),
+});
+
+export const goalsSchema = z.object({
+  items: z.array(goalItemSchema),
+});
+
 export const projectSchema = z.object({
   id: z.string(),
   key: z.string(),

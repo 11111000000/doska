@@ -86,6 +86,15 @@ let verify conn token : verified Lwt.t =
           let* _touch = Db.Repo_credential.touch_last_used conn cred.id in
           Lwt.return (Verified (cred, a)))
 
+(** Право токена на действие.
+
+    Scope хранится у учётки агента и проверяется на границе запроса: токен без
+    права читать не читает, токен без права писать не пишет. Право — часть
+    учётки, а не роль в базе: один и тот же агент может иметь несколько
+    токенов с разными правами. *)
+let has_scope (cred : Db.Repo_credential.t) (scope : string) : bool =
+  List.mem scope cred.scopes
+
 (** Список учёток актора: хэши и открытые токены не возвращаются. *)
 let list conn ~actor_id : (Db.Repo_credential.t list, Failure.t) result Lwt.t =
   Db.Repo_credential.list_by_actor conn actor_id

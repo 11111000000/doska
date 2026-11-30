@@ -32,6 +32,13 @@ let bearer_token (value : string) : string option =
         if token = "" then None else Some token
       else None
 
+(** Право, нужное для метода: чтение или изменение.
+
+    Scope хранится у учётки агента. Запасной путь ([X-Doska-Actor]) scope'ов не
+    имеет — там доверенная сеть, и право задаёт роль, а не токен. *)
+let scope_for_method method_ =
+  match method_ with `GET -> "task:read" | _ -> "task:write"
+
 (** Актор запроса по bearer-токену. *)
 let actor_of_token conn token : (Actor.t, Errors.t) result Lwt.t =
   let* verified = Service.Credential.verify conn token in
@@ -39,12 +46,31 @@ let actor_of_token conn token : (Actor.t, Errors.t) result Lwt.t =
   | Invalid failure -> Lwt_result.lift (Error (Errors.of_failure failure))
   | Verified (_, actor) -> Lwt_result.lift (Ok actor)
 
+(** Тот же актор — но с проверкой права токена.
+
+    Право проверяется здесь, на границе: правило живёт в учётке, а не в
+    обработчике, иначе пять интерфейсов разойдутся по частям. *)
+let actor_of_token_with_scope conn token ~method_ :
+    (Actor.t, Errors.t) result Lwt.t =
+  let* verified = Service.Credential.verify conn token in
+  match verified with
+  | Invalid failure -> Lwt_result.lift (Error (Errors.of_failure failure))
+  | Verified (cred, actor) ->
+      let required = scope_for_method method_ in
+      if Service.Credential.has_scope cred required then
+        Lwt_result.lift (Ok actor)
+      else
+        Lwt_result.lift
+          (Error
+             (Errors.make Errors.Forbidden
+                ("в токене нет права " ^ required ^ ": выдайте токен с этим scope")))
+
 (** Актор запроса: токен, иначе — запасной заголовок. *)
 let actor_of conn req : (Actor.t, Errors.t) result Lwt.t =
   match Dream.headers req authorization_header with
   | value :: _ -> (
       match bearer_token value with
-      | Some token -> actor_of_token conn token
+      | Some token -> actor_of_token_with_scope conn token ~method_:(Dream.method_ req)
       | None ->
           Lwt_result.lift
             (Error

@@ -598,3 +598,15 @@ let run conn actor name args =
   match find name with
   | None -> Lwt_result.lift (Error (Service.Failure.Not_found { message = "нет такого инструмента: " ^ name }))
   | Some tool -> tool.run conn actor args
+
+(** Право, нужное инструменту: читающие — «task:read», остальные —
+    «task:write».
+
+    Список читающих инструментов задан явно: право по умолчанию — писать, и
+    забытый инструмент молча получил бы право писать. *)
+let read_tools =
+  [ "whoami"; "my_tasks"; "list_tasks"; "get_task"; "list_projects";
+    "activity_feed"; "search_tasks" ]
+
+let scope_of_tool name =
+  if List.mem name read_tools then "task:read" else "task:write"

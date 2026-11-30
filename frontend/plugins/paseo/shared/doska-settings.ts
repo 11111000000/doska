@@ -7,6 +7,6 @@ export const doskaSettings = defineSettings({
   version: 1,
   schema: z.object({
     token: z.string(),
-    baseUrl: z.string().default("http://127.0.0.1:8560"),
+    baseUrl: z.string().default(""),
   }),
 });

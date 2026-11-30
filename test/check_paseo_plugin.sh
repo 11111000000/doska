@@ -5,7 +5,9 @@
 set -eu
 
 cd frontend
-npm ci --no-audit --no-fund > /dev/null 2>&1
+# npm ci сносит node_modules и падает на гонке с параллельной установкой:
+# при сбое берём install — lockfile при этом не меняется.
+npm ci --no-audit --no-fund > /dev/null 2>&1 || npm install --no-audit --no-fund > /dev/null 2>&1
 cd plugins/paseo
 npx tsc --noEmit
 grep -q 'doska.my_tasks' shared/doska-rpc.ts

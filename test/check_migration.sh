@@ -62,8 +62,9 @@ fail() {
 }
 
 # Сколько таблиц и типов ожидается в схеме doska.
-# 11 доменных таблиц + schema_version.
-expected_tables=12
+# 10 доменных таблиц + schema_version: таблица status_rule удалена
+# миграцией 007 (правила переходов живут в коде).
+expected_tables=11
 # 9 типов-enum: actor_kind, actor_status, project_status, task_kind,
 # task_status, task_priority, evidence_kind, link_kind, activity_action.
 expected_types=9
