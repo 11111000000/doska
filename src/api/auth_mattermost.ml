@@ -40,14 +40,18 @@ let start req =
   | Ok None ->
       error Errors.Not_found "вход через Mattermost не настроен: нет client_id, секрета или публичного адреса"
   | Ok (Some config) ->
-      let state = Service.Secret.random_hex 16 in
-      let cookie =
-        Printf.sprintf
-          "%s=%s; Path=/auth/mattermost; Max-Age=600; HttpOnly; SameSite=Lax; Secure"
-          cookie_name state
-      in
-      Dream.redirect ~status:`Found ~headers:[ ("set-cookie", cookie) ] req
-        (Service.Login.authorize_url ~config ~state)
+      let* site_url = Service.Login.site_url ~config in
+      (match site_url with
+      | Error e -> error Errors.Internal ("Mattermost не назвал публичный адрес: " ^ e)
+      | Ok site_url ->
+          let state = Service.Secret.random_hex 16 in
+          let cookie =
+            Printf.sprintf
+              "%s=%s; Path=/auth/mattermost; Max-Age=600; HttpOnly; SameSite=Lax; Secure"
+              cookie_name state
+          in
+          Dream.redirect ~status:`Found ~headers:[ ("set-cookie", cookie) ] req
+            (Service.Login.authorize_url ~config ~site_url ~state))
 
 (** Конец входа: код меняется на токен, токен уходит в браузер. *)
 let callback req =
@@ -72,4 +76,4 @@ let callback req =
             | Ok token ->
                 Dream.redirect ~status:`Found req
                   (Service.Login.app_url_with_token
-                     ~public_url:(Service.Login.public_url ()) ~token)))
+                     ~public_url:(Service.Login.doska_public_url ()) ~token)))

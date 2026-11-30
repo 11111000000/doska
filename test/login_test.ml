@@ -136,8 +136,12 @@ let test_start_redirects_to_consent () =
   let status, _text, header = call "/auth/mattermost" in
   Alcotest.(check int) "редирект на страницу согласия" 302 status;
   let location = header "location" in
-  Alcotest.(check bool) "адрес — Mattermost"
-    (Support.has_sub location "/oauth/authorize") true;
+  (* Адрес — публичный: браузер идёт к Mattermost, а не к 127.0.0.1. *)
+  Alcotest.(check bool) "редирект ведёт на публичный адрес Mattermost"
+    (String.starts_with ~prefix:"https://chat.example.org/oauth/authorize" location)
+    true;
+  Alcotest.(check bool) "внутреннего адреса в редиректе нет"
+    (not (Support.has_sub location "127.0.0.1")) true;
   Alcotest.(check bool) "в адресе есть состояние" (state_of location <> "") true;
   Alcotest.(check bool) "состояние лежит в cookie"
     (cookie_of (header "set-cookie") "doska_login_state" <> "") true

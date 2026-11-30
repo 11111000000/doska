@@ -17,6 +17,8 @@ open Domain
 let ( let* ) t f = Lwt.bind t f
 
 type config = {
+  (* Адрес Mattermost для вызовов сервера: обмен кода и профиль
+     человека. Внутри хоста это локальный адрес. *)
   base_url : string;
   client_id : string;
   client_secret : string;
@@ -53,10 +55,29 @@ let base_url_of = function
   | "" -> "http://127.0.0.1:8065"
   | base -> String.trim base
 
+(** Публичный адрес Mattermost: как этот сервер называют снаружи.
+
+    Спрашиваем у него самого ([SiteURL]): так адрес всегда совпадает с тем,
+    куда ходят люди, и не зависит от того, как Mattermost спрятан за
+    прокси. Внутренний адрес ([base_url]) браузеру недоступен — редирект на
+    него увел бы человека в 127.0.0.1. *)
+let site_url ~config : (string, string) result Lwt.t =
+  let url = config.base_url ^ "/api/v4/config/client?format=old" in
+  match Mattermost.run_plain ~url with
+  | Error e -> Lwt_result.lift (Error e)
+  | Ok body -> (
+      match Yojson.Safe.from_string body with
+      | json -> (
+          match Db.Row.string_ json "SiteURL" ~default:"" with
+          | "" -> Lwt_result.lift (Error "Mattermost не назвал свой публичный адрес")
+          | value -> Lwt_result.lift (Ok value))
+      | exception Yojson.Json_error e ->
+          Lwt_result.lift (Error ("ответ Mattermost не разобран: " ^ e)))
+
 (** Страница согласия Mattermost. [state] — одноразовое значение, его
     браузер приносит обратно; сервер сверяет его с cookie. *)
-let authorize_url ~config ~state =
-  Printf.sprintf "%s/oauth/authorize?%s" config.base_url
+let authorize_url ~config ~site_url ~state =
+  Printf.sprintf "%s/oauth/authorize?%s" site_url
     (form_of
        [
          ("response_type", "code");
@@ -178,7 +199,7 @@ let login conn ~config ~code : (string, Failure.t) result Lwt.t =
 let env name = match Sys.getenv_opt name with Some v -> String.trim v | None -> ""
 
 (** Публичный адрес doska: он же — адрес приложения и адрес возврата. *)
-let public_url () = env "DOSKA_PUBLIC_URL"
+let doska_public_url () = env "DOSKA_PUBLIC_URL"
 
 (** Секрет клиента.
 
@@ -204,17 +225,17 @@ let config_of_env () : (config option, string) result =
   let base_url = base_url_of (env "DOSKA_MATTERMOST_URL") in
   let client_id = env "DOSKA_MATTERMOST_OAUTH_CLIENT_ID" in
   let client_secret = secret_client () in
-  let public_url = public_url () in
-  if client_id = "" || client_secret = "" || public_url = "" then Ok None
+  let doska_public_url = doska_public_url () in
+  if client_id = "" || client_secret = "" || doska_public_url = "" then Ok None
   else
     Ok
       (Some
-         {
-           base_url;
-           client_id;
-           client_secret;
-           redirect_uri = public_url ^ "/auth/mattermost/callback";
-         })
+        {
+          base_url;
+          client_id;
+          client_secret;
+          redirect_uri = doska_public_url ^ "/auth/mattermost/callback";
+        })
 
 (** Куда возвращать браузер после входа: в приложение с токеном во
     фрагменте. Фрагмент не уходит на сервер и не попадает в журналы. *)

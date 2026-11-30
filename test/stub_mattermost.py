@@ -64,6 +64,12 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
     def do_GET(self):
+        if self.path.startswith("/api/v4/config/client"):
+            # Публичный адрес — как Mattermost называет себя снаружи. Он
+            # намеренно не совпадает с адресом, на котором слушает
+            # заглушка: браузер идёт по публичному, сервер — по своему.
+            self._send(200, {"SiteURL": "https://chat.example.org", "Version": "10.11.20"})
+            return
         if self.path == "/api/v4/users/me":
             self._send(200, USER)
             return

@@ -91,7 +91,7 @@ let config_of token : string =
 
     Блокирующий вызов: используется только в командной строке импорта, где
     до ответа больше делать нечего. *)
-let run ~url ~token : (string, string) result =
+let run_with_config ~config ~url : (string, string) result =
   (* Труба: первый конец — читающий, второй — пишущий. *)
   let in_r, in_w = Unix.pipe () in
   let out_r, out_w = Unix.pipe () in
@@ -125,9 +125,9 @@ let run ~url ~token : (string, string) result =
   Unix.close in_r;
   Unix.close out_w;
   Unix.close err_w;
-  (* Конфигурация с токеном уходит в stdin дочернего процесса. *)
+  (* Конфигурация уходит в stdin дочернего процесса. *)
   (try
-     let config = Bytes.of_string (config_of token) in
+     let config = Bytes.of_string config in
      let length = Bytes.length config in
      let written = ref 0 in
      while !written < length do
@@ -148,6 +148,14 @@ let run ~url ~token : (string, string) result =
         (Printf.sprintf "curl завершился с кодом %d: %s" code (String.trim errors))
   | Unix.WSIGNALED signal -> Error (Printf.sprintf "curl убит сигналом %d" signal)
   | Unix.WSTOPPED signal -> Error (Printf.sprintf "curl остановлен сигналом %d" signal)
+
+(** Запрос с токеном: обычный путь к Mattermost. *)
+let run ~url ~token : (string, string) result =
+  run_with_config ~config:(config_of token) ~url
+
+(** Запрос без токена: публичные адреса Mattermost (например, его
+    SiteURL — как этот сервер называют снаружи). *)
+let run_plain ~url : (string, string) result = run_with_config ~config:"" ~url
 
 (** Адрес Mattermost: пусто значит локальный по умолчанию. *)
 let base_url_of = function
