@@ -67,7 +67,12 @@ jobs:
           tables="$(psql "$DOSKA_DATABASE_URL" -tAc \
             "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")"
           echo "таблиц в public: $tables"
-          test "$tables" -ge 12
+          # 10 доменных таблиц + schema_version: status_rule удалена миграцией
+          # 007 (правила переходов живут в коде, ADR §3.9).
+          test "$tables" -eq 11
+          # Мёртвой таблицы в схеме нет — иначе читатель решит, что правила
+          # переходов настраиваются в базе.
+          psql "$DOSKA_DATABASE_URL" -tAc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name='status_rule'" | grep -q '^0$'
           psql "$DOSKA_DATABASE_URL" -tAc \
             "SELECT count(*) FROM schema_version WHERE version = '001_init.sql'" \
             | grep -q '^1$'
