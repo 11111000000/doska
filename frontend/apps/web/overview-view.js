@@ -66,7 +66,9 @@ function agedList(items, onOpenTask) {
     .join("")}</ul>`;
 }
 
-function drawWip(d3, svg, actors) {
+function drawWip(d3, svgNode, actors) {
+  // Рисуем через d3-выделение: DOM-узел сам не умеет ни selectAll, ни attr.
+  const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
   const width = 620;
   const rowHeight = 30;
@@ -125,7 +127,8 @@ function drawWip(d3, svg, actors) {
     .call((g) => g.selectAll("line,path").attr("stroke", COLORS.border ?? "#263041"));
 }
 
-function drawProjects(d3, svg, projects) {
+function drawProjects(d3, svgNode, projects) {
+  const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
   const width = 620;
   const height = 240;
