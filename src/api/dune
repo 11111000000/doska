@@ -6,6 +6,7 @@
   errors
   params
   auth
+  auth_mattermost
   credentials
   webhooks_mattermost
   view

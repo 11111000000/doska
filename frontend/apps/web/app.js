@@ -49,6 +49,7 @@ function tokenScreen(message = "") {
     <p>Токен выдаёт администратор: POST /api/v1/credentials. Вставьте его сюда.</p>
     <input id="token" placeholder="dsk_…" style="width:32rem" />
     <button class="primary" id="save">Сохранить</button>
+    <button id="mattermost-login" hidden>Войти через Mattermost</button>
     <div class="error">${message}</div>
   `);
   document.getElementById("save").onclick = async () => {
@@ -56,6 +57,34 @@ function tokenScreen(message = "") {
     state.client = null;
     await enter();
   };
+  document.getElementById("mattermost-login").onclick = () => {
+    window.location.href = "/auth/mattermost";
+  };
+  mattermost_login_available().then((available) => {
+    document.getElementById("mattermost-login").hidden = !available;
+  });
+}
+
+// Включён ли вход через Mattermost: сервер знает по своей настройке.
+async function mattermost_login_available() {
+  try {
+    const response = await fetch("/version");
+    if (!response.ok) return false;
+    const info = await response.json();
+    return info.mattermost_login === true;
+  } catch {
+    return false;
+  }
+}
+
+// Токен может прийти во фрагменте адреса: так его возвращает вход через
+// Mattermost. Фрагмент не уходит на сервер, поэтому секрет не попадает в
+// журналы; из адреса его убираем сразу.
+function token_from_fragment() {
+  const hash = window.location.hash ?? "";
+  const match = /^#token=(.+)$/.exec(hash);
+  if (!match) return "";
+  return decodeURIComponent(match[1]);
 }
 
 async function myTasksScreen() {
@@ -168,6 +197,12 @@ document.getElementById("nav").addEventListener("click", (event) => {
 });
 
 document.getElementById("logout").onclick = () => { state.token = ""; tokenScreen(); };
+
+const from_fragment = token_from_fragment();
+if (from_fragment !== "") {
+  state.token = from_fragment;
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+}
 
 if (state.token === "") tokenScreen();
 else enter().catch((e) => showError({ message: String(e) }));
