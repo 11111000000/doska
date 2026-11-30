@@ -91,13 +91,17 @@ async function loadBoard() {
   const result = await client().listTasks(filters);
   if (!result.ok) {
     showError(result.error);
-    return;
+    return null;
   }
   state.tasks = result.value.items;
+  // Задачи возвращаются вызывающему: экран рисует доску только когда
+  // данные пришли. Молчаливый возврат без задач оставлял оболочку на
+  // прежнем экране — переключение на доску ничего не меняло.
+  return state.tasks;
 }
 
 async function boardScreen() {
-  const [projects, tasks] = await Promise.all([loadProjects(), loadBoard()]);
+  const [, tasks] = await Promise.all([loadProjects(), loadBoard()]);
   if (!tasks) return;
   renderBoard(view, {
     client: client(),
@@ -131,7 +135,7 @@ async function goalsScreen() {
   });
 }
 
-const screens = {
+export const screens = {
   mine: myTasksScreen,
   board: boardScreen,
   overview: overviewScreen,
