@@ -7,6 +7,7 @@ import { renderCard } from "./card-view.js";
 import { renderBoard } from "./board-view.js";
 import { renderOverview } from "./overview-view.js";
 import { renderGoals } from "./goals-view.js";
+import { renderProjects } from "./projects-view.js";
 
 const TOKEN_KEY = "doska_token";
 const view = document.getElementById("view");
@@ -25,6 +26,12 @@ export const state = {
   assignee: "",
   kind: "",
   overview: null,
+  // Дерево проектов: фильтры, свёрнутые ветки и загруженные данные.
+  tree: {
+    filters: { hideClosed: true },
+    collapsed: null,
+    data: null,
+  },
 };
 
 export function client() {
@@ -104,7 +111,11 @@ async function cardScreen(ref) {
   renderCard(view, {
     details: result.value,
     client: client(),
-    onBack: () => (state.screen === "board" ? boardScreen() : myTasksScreen()),
+    onBack: () => {
+      if (state.screen === "board") return boardScreen();
+      if (state.screen === "projects") return projectsScreen();
+      return myTasksScreen();
+    },
     onChanged: () => cardScreen(ref),
     onError: showError,
   });
@@ -164,11 +175,86 @@ async function goalsScreen() {
   });
 }
 
+/** Все задачи трекера: дерево показывает проекты целиком, а не страницу. */
+async function loadAllTasks() {
+  const items = [];
+  let cursor = undefined;
+  let truncated = false;
+  for (let page = 0; page < 5; page += 1) {
+    const result = await client().listTasks({
+      limit: 200,
+      ...(cursor === undefined ? {} : { cursor }),
+    });
+    if (!result.ok) return { items, truncated, error: result.error };
+    items.push(...result.value.items);
+    cursor = result.value.next_cursor ?? undefined;
+    if (cursor === undefined) break;
+    if (page === 4) truncated = true;
+  }
+  return { items, truncated };
+}
+
+/** Данные дерева: цели с работами и все задачи. */
+async function loadTreeData(force) {
+  if (state.tree.data !== null && !force) return state.tree.data;
+  const [goals, tasks] = await Promise.all([client().goals(), loadAllTasks()]);
+  if (!goals.ok) return { goals: [], tasks: [], truncated: false, error: goals.error };
+  if (tasks.error !== undefined) {
+    return { goals: [], tasks: [], truncated: false, error: tasks.error };
+  }
+  state.tree.data = {
+    goals: goals.value.items,
+    tasks: tasks.items,
+    truncated: tasks.truncated,
+  };
+  return state.tree.data;
+}
+
+async function projectsScreen(options = {}) {
+  await loadProjects();
+  const data = await loadTreeData(options.force === true);
+  if (data.error !== undefined) return showError(data.error);
+  // Проекты свёрнуты по умолчанию: список проектов — это вход в дерево,
+  // а не простыня из тысяч строк.
+  if (state.tree.collapsed === null) {
+    state.tree.collapsed = new Set(state.projects.map((p) => `p:${p.key}`));
+    state.tree.collapsed.add("p:");
+  }
+  renderProjects(view, {
+    projects: state.projects,
+    goals: data.goals,
+    tasks: data.tasks,
+    filters: state.tree.filters,
+    collapsed: state.tree.collapsed,
+    note: data.truncated ? `показаны первые ${data.tasks.length} задач` : "",
+    onOpenTask: (ref) => cardScreen(ref),
+    onFilters: (filters) => {
+      state.tree.filters = filters;
+      projectsScreen();
+    },
+    onToggle: (id, payload) => {
+      if (id === "expand") {
+        state.tree.collapsed = new Set();
+        return projectsScreen();
+      }
+      if (id === "collapse") {
+        state.tree.collapsed = new Set(payload);
+        return projectsScreen();
+      }
+      if (payload === true) state.tree.collapsed.add(id);
+      else state.tree.collapsed.delete(id);
+      return undefined;
+    },
+    onRefresh: () => projectsScreen({ force: true }),
+  });
+}
+
 export const screens = {
   mine: myTasksScreen,
   board: boardScreen,
   overview: overviewScreen,
   goals: goalsScreen,
+  projects: projectsScreen,
 };
 
 function show(screen) {

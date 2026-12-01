@@ -22,6 +22,10 @@ test -s dist/vendor/d3.min.js
 grep -q 'd3.min.js' dist/index.html
 grep -q 'window.d3' dist/overview-view.js
 grep -q 'transitionTask' dist/board-view.js
+# Экран проектов: собран, подключён к навигации и грузится.
+test -f dist/projects-view.js
+grep -q 'data-screen="projects"' dist/index.html
+grep -q 'projects-view.js' dist/app.js
 # zod вендорится и подключён import map: браузер не разрешает bare-импорты,
 # а node_modules разрешает — поэтому проверка в node проходила, когда веб был
 # сломан, и страница висела на «загрузка…».
@@ -47,7 +51,9 @@ PYEOF
 # Собранные модули должны грузиться: импорт и синтаксис — тоже контракт.
 node --input-type=module -e "
 import('./dist/board-view.js').then(() => import('./dist/overview-view.js')).then(
-  () => console.log('модули доски и обзора грузятся'),
+  () => import('./dist/projects-view.js'),
+).then(
+  () => console.log('модули доски, обзора и проектов грузятся'),
   (e) => { console.error(e); process.exit(1); },
 );"
 

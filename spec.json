@@ -3358,6 +3358,7 @@
         "frontend/apps/web/goals-view.js",
         "frontend/apps/web/index.html",
         "frontend/apps/web/overview-view.js",
+        "frontend/apps/web/projects-view.js",
         "frontend/apps/web/tasks-view.js",
         "frontend/package-lock.json",
         "frontend/package.json",
@@ -4106,6 +4107,36 @@
       "falsifier": "вход выпускает токен не тому, кто вошёл, или принимает код по чужой ссылке",
       "register": "fact",
       "control": "sh test/break/login_state_ignored.sh",
+      "waiver": null
+    },
+    {
+      "id": "projects-tree-view",
+      "text": "Проекты видны в вебе деревом: проект → цели → работы, фильтры по исполнителю, статусу, виду и тексту (указание владельца 01.12.2026)",
+      "scope": [
+        "frontend/apps/web/app.js",
+        "frontend/apps/web/index.html",
+        "frontend/apps/web/projects-view.js",
+        "frontend/packages/core/src/index.ts",
+        "frontend/packages/core/src/logic/tree.ts",
+        "frontend/packages/core/test/tree.test.ts",
+        "test/break/projects_tree_broken.sh",
+        "test/check_projects_tree.mjs",
+        "test/check_projects_tree.sh"
+      ],
+      "source": null,
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_projects_tree.sh"
+        }
+      ],
+      "falsifier": "дерево не собирает проекты, цели и работы или фильтры не отбирают — экран показывает плоский список задач вместо структуры",
+      "register": "fact",
+      "control": "sh test/break/projects_tree_broken.sh",
       "waiver": null
     }
   ],
