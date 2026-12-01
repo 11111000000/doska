@@ -3369,12 +3369,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3412,12 +3412,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3793,12 +3793,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3828,12 +3828,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3866,12 +3866,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3905,12 +3905,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3941,12 +3941,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069336,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -3977,12 +3977,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069337,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -4014,12 +4014,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069337,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -4051,12 +4051,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069337,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
@@ -4091,12 +4091,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
         "review": {
           "by": "Peter",
-          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
-          "at": 1796069337,
-          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+          "reason": "владелец 01.12.2026 одобрил правку ADR: экран «Проекты» в §6.4 — прежние решения по остальным пунктам сохранены",
+          "at": 1796106807,
+          "previous_digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e"
         }
       },
       "owner": "Peter",
