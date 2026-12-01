@@ -2,12 +2,7 @@
   "schema_version": 7,
   "goal": {
     "text": "Каждое обязательство из принятой архитектуры doska связано с проверяемым доказательством",
-    "scope": [
-      "src/",
-      "test/",
-      "migrations/",
-      "frontend/"
-    ],
+    "scope": [ "src/", "test/", "migrations/", "frontend/" ],
     "by": "Peter",
     "at": 1795677831,
     "reason": "реализация: D4-R вводит TypeScript-ядро frontend/packages/core — обязательства фронта входят в проект и обязаны иметь доказательства"
@@ -16,10 +11,7 @@
     {
       "id": "r1-agent-acceptance",
       "text": "Агент не закрывает задачу сам: переход in_review → done доступен агенту только в проекте с autonomy = auto (решение D1, §4.2)",
-      "scope": [
-        "src/domain/rules.ml",
-        "test/domain_test.ml"
-      ],
+      "scope": [ "src/domain/rules.ml", "test/domain_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -50,10 +42,7 @@
     {
       "id": "identity-resolution",
       "text": "Имя «Пётр» и его варианты разрешаются в одного актора, а нераспознанное имя не теряется, а возвращается заглушкой (§5.2)",
-      "scope": [
-        "src/identity/resolve.ml",
-        "test/identity_test.ml"
-      ],
+      "scope": [ "src/identity/resolve.ml", "test/identity_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -85,8 +74,7 @@
       "id": "migration-idempotent",
       "text": "Схема doska разворачивается повторно без дублей: повторное применение миграции не создаёт ни дублей таблиц, ни задвоенных типов (этап 0, §9.2)",
       "scope": [
-        "src/db/migrate.ml",
-        "migrations/001_init.sql",
+        "src/db/migrate.ml", "migrations/001_init.sql",
         "test/check_migration.sh"
       ],
       "source": {
@@ -120,8 +108,7 @@
       "id": "migration-immutable",
       "text": "Файл миграции, уже применённый, нельзя менять молча: мигратор сверяет контрольную сумму и отказывается работать (§9.2)",
       "scope": [
-        "src/db/migrate.ml",
-        "migrations/001_init.sql",
+        "src/db/migrate.ml", "migrations/001_init.sql",
         "test/check_migration.sh"
       ],
       "source": {
@@ -155,12 +142,8 @@
       "id": "api-transition-r1",
       "text": "Запрет правила домена через API — это 403 с деталями перехода, а не 500: клиент должен отличать «правило запрещает» от «сервер сломался» (§6.1, D1, §4.2)",
       "scope": [
-        "src/api/tasks.ml",
-        "src/domain/rules.ml",
-        "test/api_test.ml",
-        "src/service/task.ml",
-        "src/service/failure.ml",
-        "src/api/errors.ml"
+        "src/api/tasks.ml", "src/domain/rules.ml", "test/api_test.ml",
+        "src/service/task.ml", "src/service/failure.ml", "src/api/errors.ml"
       ],
       "source": {
         "kind": "madr",
@@ -193,9 +176,7 @@
       "id": "api-list-pagination",
       "text": "Список задач отдаётся постранично: фильтры отбирают нужное, курсор следующей страницы приходит, пока список не кончился (§6.1)",
       "scope": [
-        "src/api/tasks.ml",
-        "src/db/repo_task.ml",
-        "test/api_test.ml"
+        "src/api/tasks.ml", "src/db/repo_task.ml", "test/api_test.ml"
       ],
       "source": {
         "kind": "madr",
@@ -228,8 +209,7 @@
       "id": "api-idempotent-create",
       "text": "Повторное создание задачи с той же парой (source, source_ref) возвращает ту же задачу и не плодит дубль (§3.3, §10.2)",
       "scope": [
-        "src/db/repo_task.ml",
-        "migrations/002_task_ref_seq.sql",
+        "src/db/repo_task.ml", "migrations/002_task_ref_seq.sql",
         "test/api_test.ml"
       ],
       "source": {
@@ -262,10 +242,7 @@
     {
       "id": "repo-status-persistence",
       "text": "Смена статуса сохраняется в базе, а version защищает задачу от гонки: правка с устаревшей версией не проходит (§3.3)",
-      "scope": [
-        "src/db/repo_task.ml",
-        "test/repo_test.ml"
-      ],
+      "scope": [ "src/db/repo_task.ml", "test/repo_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -296,11 +273,7 @@
     {
       "id": "api-error-contract",
       "text": "Ошибки API различаются по классу: клиент отличает «запрос неправильный» (400), «нужна аутентификация» (401), «правило запрещает» (403), «нет ресурса» (404) и «конфликт версии» (409); тело ошибки — один и тот же объект с кодом и сообщением (§6.1, «Факт на 18.11.2026: этап 1»)",
-      "scope": [
-        "src/api/errors.ml",
-        "src/api/dune",
-        "test/api_test.ml"
-      ],
+      "scope": [ "src/api/errors.ml", "src/api/dune", "test/api_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -331,11 +304,7 @@
     {
       "id": "api-actor-required",
       "text": "Актор обязателен: запрос к /api/v1 без заголовка X-Doska-Actor отвечает 401, и неизвестный логин — тоже 401, а не 403 и не анонимный доступ (§6.1)",
-      "scope": [
-        "src/api/auth.ml",
-        "src/api/server.ml",
-        "test/api_test.ml"
-      ],
+      "scope": [ "src/api/auth.ml", "src/api/server.ml", "test/api_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -366,10 +335,7 @@
     {
       "id": "api-view-links",
       "text": "Карточка задачи отдаёт читаемые человеком ссылки: исполнитель — именем и идентификатором, а не только uuid (§3.1, П1)",
-      "scope": [
-        "src/api/view.ml",
-        "test/api_test.ml"
-      ],
+      "scope": [ "src/api/view.ml", "test/api_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -400,10 +366,7 @@
     {
       "id": "api-invalid-body",
       "text": "Битое тело запроса — ошибка запроса (400), а не поломка сервера (500): разбор тела не роняет обработчик (§6.1)",
-      "scope": [
-        "src/api/params.ml",
-        "test/api_test.ml"
-      ],
+      "scope": [ "src/api/params.ml", "test/api_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -435,11 +398,8 @@
       "id": "db-value-escaping",
       "text": "Значения, попадающие в SQL, экранируются: кавычка в тексте не ломает запрос, а значение доезжает до базы целым (решение этапа 1: SQL собирается из проверенных значений и экранируется Conn.quote)",
       "scope": [
-        "src/db/conn.ml",
-        "src/db/row.ml",
-        "src/db/repo_task.ml",
-        "src/db/dune",
-        "test/repo_test.ml"
+        "src/db/conn.ml", "src/db/row.ml", "src/db/repo_task.ml",
+        "src/db/dune", "test/repo_test.ml"
       ],
       "source": {
         "kind": "madr",
@@ -472,9 +432,7 @@
       "id": "db-transaction-atomicity",
       "text": "Транзакция цела: сбой внутри неё не оставляет изменений — изменения обязательства и записи в журнал идут вместе или не идут вовсе (§3.3, P4)",
       "scope": [
-        "src/db/conn.ml",
-        "src/db/repo_task.ml",
-        "src/db/repo_activity.ml",
+        "src/db/conn.ml", "src/db/repo_task.ml", "src/db/repo_activity.ml",
         "test/repo_test.ml"
       ],
       "source": {
@@ -507,10 +465,7 @@
     {
       "id": "db-activity-filters",
       "text": "Журнал выбирается по фильтрам: выборка по задаче не содержит событий другой задачи (§3.6, P4)",
-      "scope": [
-        "src/db/repo_activity.ml",
-        "test/repo_test.ml"
-      ],
+      "scope": [ "src/db/repo_activity.ml", "test/repo_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -541,10 +496,7 @@
     {
       "id": "db-actor-lookup",
       "text": "Актёр находится по своему логину, а не по отображаемому имени (§5.2)",
-      "scope": [
-        "src/db/repo_actor.ml",
-        "test/repo_test.ml"
-      ],
+      "scope": [ "src/db/repo_actor.ml", "test/repo_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -576,9 +528,7 @@
       "id": "db-project-lookup",
       "text": "Проект находится по своему ключу, а не по названию (§3.2)",
       "scope": [
-        "src/db/repo_project.ml",
-        "src/db/dune",
-        "test/repo_test.ml"
+        "src/db/repo_project.ml", "src/db/dune", "test/repo_test.ml"
       ],
       "source": {
         "kind": "madr",
@@ -610,10 +560,7 @@
     {
       "id": "db-evidence-ownership",
       "text": "Доказательство принадлежит своей задаче: в списке доказательств чужой задачи его нет (§3.4)",
-      "scope": [
-        "src/db/repo_evidence.ml",
-        "test/repo_test.ml"
-      ],
+      "scope": [ "src/db/repo_evidence.ml", "test/repo_test.ml" ],
       "source": {
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
@@ -645,16 +592,10 @@
       "id": "domain-closed-types",
       "text": "Домен — замкнутые типы, и имя каждого варианта обратимо: to_string и of_string возвращают друг друга, а чужое имя не принимается (§4.2, §3.1)",
       "scope": [
-        "src/domain/status.ml",
-        "src/domain/task.ml",
-        "src/domain/actor.ml",
-        "src/domain/project.ml",
-        "src/domain/evidence.ml",
-        "src/domain/activity.ml",
-        "src/domain/comment.ml",
-        "src/domain/dune",
-        "test/domain_types_test.ml",
-        "src/domain/interface.ml"
+        "src/domain/status.ml", "src/domain/task.ml", "src/domain/actor.ml",
+        "src/domain/project.ml", "src/domain/evidence.ml",
+        "src/domain/activity.ml", "src/domain/comment.ml", "src/domain/dune",
+        "test/domain_types_test.ml", "src/domain/interface.ml"
       ],
       "source": {
         "kind": "madr",
@@ -687,8 +628,7 @@
       "id": "identity-alias-namespace",
       "text": "Пространства имён разделяют алиасы: алиас из чужого пространства не работает как свой, а предлагается как новый алиас текущего (§5.2)",
       "scope": [
-        "src/identity/resolve.ml",
-        "src/identity/dune",
+        "src/identity/resolve.ml", "src/identity/dune",
         "test/identity_test.ml"
       ],
       "source": {
@@ -722,12 +662,8 @@
       "id": "cli-health-and-version",
       "text": "CLI объявляет версию и честно проверяет живость базы: без базы health падает, а не печатает «ok» (§6.3, §9.1)",
       "scope": [
-        "src/bin/doska.ml",
-        "src/bin/dune",
-        "src/version/version.ml",
-        "src/version/dune",
-        "test/check_cli.sh",
-        "src/db/conn.ml"
+        "src/bin/doska.ml", "src/bin/dune", "src/version/version.ml",
+        "src/version/dune", "test/check_cli.sh", "src/db/conn.ml"
       ],
       "source": {
         "kind": "madr",
@@ -746,10 +682,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_cli.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_cli.sh" }
       ],
       "falsifier": "health печатает «ok» при недоступной базе либо версия не объявлена",
       "register": "fact",
@@ -760,9 +693,7 @@
       "id": "test-harness-needs-db",
       "text": "Обвязка тестов не молчит: тест, которому нужна база, без базы падает, а не проходит мимо (решение этапа 1: тесты живут на настоящей базе)",
       "scope": [
-        "test/support.ml",
-        "test/dune",
-        "test/check_tests_need_db.sh"
+        "test/support.ml", "test/dune", "test/check_tests_need_db.sh"
       ],
       "source": {
         "kind": "madr",
@@ -781,10 +712,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_tests_need_db.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_tests_need_db.sh" }
       ],
       "falsifier": "тест проходит без базы либо обвязка подставляет чужую базу молча",
       "register": "fact",
@@ -806,10 +734,8 @@
         "test/break/api_error_status_is_400.sh",
         "test/break/api_forbidden_is_500.sh",
         "test/break/api_invalid_body_is_500.sh",
-        "test/break/api_link_cycle.sh",
-        "test/break/api_link_duplicate.sh",
-        "test/break/api_link_self.sh",
-        "test/break/api_link_unknown_kind.sh",
+        "test/break/api_link_cycle.sh", "test/break/api_link_duplicate.sh",
+        "test/break/api_link_self.sh", "test/break/api_link_unknown_kind.sh",
         "test/break/api_link_unlink_scope.sh",
         "test/break/api_mine_assignee_ignored.sh",
         "test/break/api_mine_closed_included.sh",
@@ -817,8 +743,7 @@
         "test/break/api_mine_order_swapped.sh",
         "test/break/api_mine_route_after_ref.sh",
         "test/break/api_pagination_broken.sh",
-        "test/break/api_parent_create.sh",
-        "test/break/api_parent_cycle.sh",
+        "test/break/api_parent_create.sh", "test/break/api_parent_cycle.sh",
         "test/break/api_parent_version.sh",
         "test/break/api_release_any_agent.sh",
         "test/break/api_release_journal_swapped.sh",
@@ -843,19 +768,14 @@
         "test/break/identity_import_no_first_name.sh",
         "test/break/identity_placeholder_not_flagged.sh",
         "test/break/identity_resolve_no_alias_write.sh",
-        "test/break/identity_yo.sh",
-        "test/break/migration_no_checksum.sh",
-        "test/break/migration_not_idempotent.sh",
-        "test/break/ov_limit.sh",
-        "test/break/ov_limit_range.sh",
-        "test/break/ov_open_condition.sh",
-        "test/break/ov_project_having.sh",
-        "test/break/ov_response_shape.sh",
+        "test/break/identity_yo.sh", "test/break/migration_no_checksum.sh",
+        "test/break/migration_not_idempotent.sh", "test/break/ov_limit.sh",
+        "test/break/ov_limit_range.sh", "test/break/ov_open_condition.sh",
+        "test/break/ov_project_having.sh", "test/break/ov_response_shape.sh",
         "test/break/ov_stuck_days_threshold.sh",
         "test/break/ov_stuck_statuses.sh",
         "test/break/ov_unparsable_parameter.sh",
-        "test/break/ov_wip_order.sh",
-        "test/break/q_addressee_required.sh",
+        "test/break/ov_wip_order.sh", "test/break/q_addressee_required.sh",
         "test/break/q_addressee_resolved.sh",
         "test/break/q_answer_required.sh",
         "test/break/q_answerer_only_human.sh",
@@ -864,8 +784,7 @@
         "test/break/q_notification_enqueued.sh",
         "test/break/q_previous_answer_cleared.sh",
         "test/break/q_question_required.sh",
-        "test/break/q_question_stored.sh",
-        "test/break/r1_autonomy.sh",
+        "test/break/q_question_stored.sh", "test/break/r1_autonomy.sh",
         "test/break/repo_status_not_saved.sh",
         "test/break/service_assign_rule_allowed.sh",
         "test/break/service_interface_set_mismatch.sh",
@@ -874,8 +793,7 @@
         "test/break/service_rules_in_api.sh",
         "test/break/service_storage_is_forbidden.sh",
         "test/break/test_harness_ignores_db_url.sh",
-        "test/break/upsert_skips_update.sh",
-        "test/check_controls.sh"
+        "test/break/upsert_skips_update.sh", "test/check_controls.sh"
       ],
       "source": {
         "kind": "madr",
@@ -894,10 +812,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_controls.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_controls.sh" }
       ],
       "falsifier": "control меняет больше одного места, не применим к исходникам или объявлен у нескольких claim’ов",
       "register": "fact",
@@ -908,8 +823,7 @@
       "id": "migration-actor-source",
       "text": "Один внешний объект — одна строка актёра: пара (source, source_ref) уникальна, миграция 003 идемпотентна (§10.2)",
       "scope": [
-        "migrations/003_actor_source.sql",
-        "test/check_actor_source.sh",
+        "migrations/003_actor_source.sql", "test/check_actor_source.sh",
         "test/break/actor_source_not_unique.sh"
       ],
       "source": {
@@ -929,10 +843,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_actor_source.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_actor_source.sh" }
       ],
       "falsifier": "повторный импорт того же объекта заводит вторую строку либо повторное применение миграции падает",
       "register": "fact",
@@ -943,8 +854,7 @@
       "id": "db-actor-source-lookup",
       "text": "Актёр находится по паре (source, source_ref): ключ составной, актёр одного источника не находится по ключу другого (§10.2)",
       "scope": [
-        "src/db/repo_actor.ml",
-        "test/identity_db_test.ml",
+        "src/db/repo_actor.ml", "test/identity_db_test.ml",
         "test/break/db_actor_source_ignored.sh"
       ],
       "source": {
@@ -978,8 +888,7 @@
       "id": "db-alias-repository",
       "text": "Алиасы актёра живут в пространстве имён, имя в базе регистронезависимо, а повторная запись того же имени не создаёт второй строки (§5.2)",
       "scope": [
-        "src/db/repo_actor_alias.ml",
-        "test/identity_db_test.ml",
+        "src/db/repo_actor_alias.ml", "test/identity_db_test.ml",
         "test/break/db_alias_duplicate.sh"
       ],
       "source": {
@@ -1013,8 +922,7 @@
       "id": "identity-placeholder-write",
       "text": "Нераспознанное имя не теряется: резолвер создаёт заглушку с unresolved = true и алиасом на неё, а повторный резолв находит ту же заглушку (§3.1, §5.2)",
       "scope": [
-        "src/service/resolve.ml",
-        "src/db/repo_actor.ml",
+        "src/service/resolve.ml", "src/db/repo_actor.ml",
         "test/identity_db_test.ml",
         "test/break/identity_placeholder_not_flagged.sh"
       ],
@@ -1049,8 +957,7 @@
       "id": "identity-resolve-alias-write",
       "text": "Алиас, найденный в чужом пространстве имён, копируется в своё: имя, найденное по чужому алиасу, появляется в текущем пространстве (§5.2, шаг 4)",
       "scope": [
-        "src/service/resolve.ml",
-        "test/identity_db_test.ml",
+        "src/service/resolve.ml", "test/identity_db_test.ml",
         "test/break/identity_resolve_no_alias_write.sh"
       ],
       "source": {
@@ -1084,11 +991,8 @@
       "id": "api-actors-resolve",
       "text": "POST /api/v1/actors/resolve отвечает актёром по имени, неизвестное имя даёт заглушку, пустое имя — 400 (§6.1)",
       "scope": [
-        "src/api/actors.ml",
-        "src/api/server.ml",
-        "src/api/context.ml",
-        "test/api_test.ml",
-        "test/break/api_actors_resolve_missing.sh"
+        "src/api/actors.ml", "src/api/server.ml", "src/api/context.ml",
+        "test/api_test.ml", "test/break/api_actors_resolve_missing.sh"
       ],
       "source": {
         "kind": "madr",
@@ -1121,8 +1025,7 @@
       "id": "identity-import-kind",
       "text": "Импорт из Mattermost различает человека и агента: агент — непустая должность или служебный адрес @localhost, иначе человек (§5.3)",
       "scope": [
-        "src/service/import_actors.ml",
-        "test/identity_db_test.ml",
+        "src/service/import_actors.ml", "test/identity_db_test.ml",
         "test/break/identity_import_kind_by_position.sh"
       ],
       "source": {
@@ -1156,12 +1059,9 @@
       "id": "identity-import-idempotent",
       "text": "Повторный импорт из Mattermost обновляет те же строки, а не создаёт новые: ключ актёра — пара (source, source_ref) (§10.2)",
       "scope": [
-        "src/service/import_actors.ml",
-        "src/service/mattermost.ml",
-        "src/service/dune",
-        "src/db/repo_actor.ml",
-        "test/identity_db_test.ml",
-        "test/break/identity_import_duplicate.sh"
+        "src/service/import_actors.ml", "src/service/mattermost.ml",
+        "src/service/dune", "src/db/repo_actor.ml",
+        "test/identity_db_test.ml", "test/break/identity_import_duplicate.sh"
       ],
       "source": {
         "kind": "madr",
@@ -1194,8 +1094,7 @@
       "id": "identity-import-aliases",
       "text": "Импорт заводит алиасы по логину, полному имени и имени без фамилии — чтобы «Пётр» разрешался в «Пётр Косов» (§5.3)",
       "scope": [
-        "src/service/import_actors.ml",
-        "test/identity_db_test.ml",
+        "src/service/import_actors.ml", "test/identity_db_test.ml",
         "test/break/identity_import_no_first_name.sh"
       ],
       "source": {
@@ -1229,13 +1128,9 @@
       "id": "service-layer-rules",
       "text": "правила и транзакции задач живут в сервисном слое, а не в HTTP-обработчике (D5): REST, MCP и CLI — адаптеры над одним use case (§6.0, D5)",
       "scope": [
-        "src/service/task.ml",
-        "src/api/tasks.ml",
-        "src/domain/rules.ml",
-        "src/api/auth.ml",
-        "src/identity/admin.ml",
-        "test/check_service_layer.sh",
-        "test/break/service_rules_in_api.sh"
+        "src/service/task.ml", "src/api/tasks.ml", "src/domain/rules.ml",
+        "src/api/auth.ml", "src/identity/admin.ml",
+        "test/check_service_layer.sh", "test/break/service_rules_in_api.sh"
       ],
       "source": {
         "kind": "madr",
@@ -1254,10 +1149,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_service_layer.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_service_layer.sh" }
       ],
       "falsifier": "в src/api/tasks.ml появляется прямой вызов Rules.check или Db.Repo_task.set_status либо проверка администратора возвращается в src/api/auth.ml — логика уехала обратно в адаптер",
       "register": "fact",
@@ -1268,10 +1160,8 @@
       "id": "service-journal-interface",
       "text": "журнал помнит интерфейс, через который пришло действие: вызов агента из paseo не выглядит как человеческий REST (§11, D5)",
       "scope": [
-        "src/domain/interface.ml",
-        "src/service/task.ml",
-        "src/db/repo_activity.ml",
-        "test/service_task_test.ml",
+        "src/domain/interface.ml", "src/service/task.ml",
+        "src/db/repo_activity.ml", "test/service_task_test.ml",
         "test/break/service_journal_interface_constant.sh"
       ],
       "source": {
@@ -1305,8 +1195,7 @@
       "id": "service-assign-rule",
       "text": "правило назначения доменное: агент не может назначить задачу другому, отказ приходит как запрет правила (§4.2, D5)",
       "scope": [
-        "src/domain/rules.ml",
-        "src/service/task.ml",
+        "src/domain/rules.ml", "src/service/task.ml",
         "test/service_task_test.ml",
         "test/break/service_assign_rule_allowed.sh"
       ],
@@ -1341,8 +1230,7 @@
       "id": "service-failure-types",
       "text": "отказ use case — данные: закрытый тип ошибок сервиса, ошибка хранилища не выглядит как запрет правила (§6.0, D5)",
       "scope": [
-        "src/service/failure.ml",
-        "src/api/errors.ml",
+        "src/service/failure.ml", "src/api/errors.ml",
         "test/service_task_test.ml",
         "test/break/service_storage_is_forbidden.sh"
       ],
@@ -1377,8 +1265,7 @@
       "id": "service-patch-journal",
       "text": "правка задачи пишет в журнал updated со сводкой изменённых полей, а не выдаёт себя за смену статуса (§3.6, D5)",
       "scope": [
-        "src/domain/activity.ml",
-        "src/service/task.ml",
+        "src/domain/activity.ml", "src/service/task.ml",
         "migrations/004_activity_action_updated.sql",
         "test/service_task_test.ml",
         "test/break/service_patch_journal_is_status_change.sh"
@@ -1436,10 +1323,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_service_layer.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_service_layer.sh" }
       ],
       "falsifier": "в базу можно записать интерфейс, которого нет в домене, либо домен читает значение, которого нет в базе — наборы разошлись",
       "register": "fact",
@@ -1450,11 +1334,8 @@
       "id": "api-mine-assignee-scope",
       "text": "«Мои задачи» — это задачи исполнителя из заголовка актора: чужая задача в выборку не попадает (§6.1)",
       "scope": [
-        "src/db/repo_task.ml",
-        "src/service/task.ml",
-        "src/api/tasks.ml",
-        "test/api_test.ml",
-        "test/break/api_mine_assignee_ignored.sh"
+        "src/db/repo_task.ml", "src/service/task.ml", "src/api/tasks.ml",
+        "test/api_test.ml", "test/break/api_mine_assignee_ignored.sh"
       ],
       "source": {
         "kind": "madr",
@@ -1487,8 +1368,7 @@
       "id": "api-mine-order",
       "text": "Главный запрос отсортирован по срочности: просроченная задача раньше задачи со сроком позже (§6.1)",
       "scope": [
-        "src/db/repo_task.ml",
-        "test/api_test.ml",
+        "src/db/repo_task.ml", "test/api_test.ml",
         "test/break/api_mine_order_swapped.sh"
       ],
       "source": {
@@ -1522,8 +1402,7 @@
       "id": "api-mine-open-only",
       "text": "В главный запрос попадают только открытые задачи: завершённые и отменённые — нет (§6.1)",
       "scope": [
-        "src/db/repo_task.ml",
-        "test/api_test.ml",
+        "src/db/repo_task.ml", "test/api_test.ml",
         "test/break/api_mine_closed_included.sh"
       ],
       "source": {
@@ -1557,8 +1436,7 @@
       "id": "api-mine-pagination",
       "text": "Пагинация главного запроса не теряет и не повторяет строку: курсор — строго следующая по порядку (§6.1)",
       "scope": [
-        "src/db/repo_task.ml",
-        "test/api_test.ml",
+        "src/db/repo_task.ml", "test/api_test.ml",
         "test/break/api_mine_cursor_inclusive.sh"
       ],
       "source": {
@@ -1592,9 +1470,7 @@
       "id": "api-mine-route",
       "text": "/tasks/mine — главный запрос, а не чтение задачи по референсу: статический маршрут стоит раньше параметризованного (§6.1)",
       "scope": [
-        "src/api/server.ml",
-        "src/api/tasks.ml",
-        "test/api_test.ml",
+        "src/api/server.ml", "src/api/tasks.ml", "test/api_test.ml",
         "test/break/api_mine_route_after_ref.sh"
       ],
       "source": {
@@ -1628,9 +1504,7 @@
       "id": "api-claim-assignee-scope",
       "text": "Заявку на чужую задачу агент получить не может: свободную берёт любой агент, назначенную — только её исполнитель (§4.1, §6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "src/service/task.ml",
-        "test/api_test.ml",
+        "src/domain/rules.ml", "src/service/task.ml", "test/api_test.ml",
         "test/break/api_claim_steal_assigned.sh"
       ],
       "source": {
@@ -1664,8 +1538,7 @@
       "id": "api-claim-assignee",
       "text": "Заявка на свободную задачу назначает претендента исполнителем, а назначение не отменяет: у назначенной задачи исполнитель после заявки прежний (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "src/db/repo_task.ml",
+        "src/service/task.ml", "src/db/repo_task.ml",
         "test/service_task_test.ml",
         "test/break/api_claim_assignee_replaced.sh"
       ],
@@ -1700,10 +1573,8 @@
       "id": "api-claim-source-status",
       "text": "Заявка допустима только из статуса todo: из другого статуса — отказ по состоянию (409), а не 400 и не 200 (§6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "src/service/task.ml",
-        "test/service_task_test.ml",
-        "test/break/api_claim_source_status.sh"
+        "src/domain/rules.ml", "src/service/task.ml",
+        "test/service_task_test.ml", "test/break/api_claim_source_status.sh"
       ],
       "source": {
         "kind": "madr",
@@ -1736,9 +1607,7 @@
       "id": "api-release-owner",
       "text": "Отпустить задачу может её исполнитель-агент или любой человек; посторонний агент — 403 (§4.1, §6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "src/service/task.ml",
-        "test/api_test.ml",
+        "src/domain/rules.ml", "src/service/task.ml", "test/api_test.ml",
         "test/break/api_release_any_agent.sh"
       ],
       "source": {
@@ -1772,8 +1641,7 @@
       "id": "api-release-pool",
       "text": "Отпуск возвращает задачу в пул: статус становится todo, исполнитель снят (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "src/db/repo_task.ml",
+        "src/service/task.ml", "src/db/repo_task.ml",
         "test/service_task_test.ml",
         "test/break/api_release_keeps_assignee.sh"
       ],
@@ -1808,8 +1676,7 @@
       "id": "api-claim-journal",
       "text": "Заявка оставляет в журнале действие claimed — по нему видно, кто задачу взял (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "src/domain/activity.ml",
+        "src/service/task.ml", "src/domain/activity.ml",
         "test/service_task_test.ml",
         "test/break/api_claim_journal_swapped.sh"
       ],
@@ -1844,8 +1711,7 @@
       "id": "api-release-journal",
       "text": "Отпуск оставляет в журнале действие released — по нему видно, кто задачу вернул в пул (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "src/domain/activity.ml",
+        "src/service/task.ml", "src/domain/activity.ml",
         "test/service_task_test.ml",
         "test/break/api_release_journal_swapped.sh"
       ],
@@ -1880,8 +1746,7 @@
       "id": "domain-link-direction",
       "text": "Направление блокировки в домене однозначно: blocks означает «от задачи к задаче», blocked_by — то же отношение с обратной точкой отсчёта (§6.1)",
       "scope": [
-        "src/domain/link.ml",
-        "test/domain_test.ml",
+        "src/domain/link.ml", "test/domain_test.ml",
         "test/break/domain_link_direction.sh"
       ],
       "source": {
@@ -1915,8 +1780,7 @@
       "id": "domain-parent-closed",
       "text": "Задачу с открытыми детьми нельзя перевести в Done: правило живёт в домене и не влияет на прочие переходы (§6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "test/domain_test.ml",
+        "src/domain/rules.ml", "test/domain_test.ml",
         "test/break/domain_parent_closed.sh"
       ],
       "source": {
@@ -1950,9 +1814,7 @@
       "id": "api-link-kind",
       "text": "Неизвестный вид связи отклоняется с кодом 400 и не создаётся как-нибудь (§6.1)",
       "scope": [
-        "src/api/tasks.ml",
-        "src/db/repo_link.ml",
-        "test/api_test.ml",
+        "src/api/tasks.ml", "src/db/repo_link.ml", "test/api_test.ml",
         "test/break/api_link_unknown_kind.sh"
       ],
       "source": {
@@ -1986,9 +1848,7 @@
       "id": "api-link-self",
       "text": "Связь задачи с собой отклоняется с кодом 400 (§6.1)",
       "scope": [
-        "src/db/repo_link.ml",
-        "src/service/task.ml",
-        "test/api_test.ml",
+        "src/db/repo_link.ml", "src/service/task.ml", "test/api_test.ml",
         "test/break/api_link_self.sh"
       ],
       "source": {
@@ -2022,9 +1882,7 @@
       "id": "api-link-duplicate",
       "text": "Повторная связь между теми же задачами отклоняется с кодом 409, в том числе записанная с другой стороны (§6.1)",
       "scope": [
-        "src/db/repo_link.ml",
-        "src/service/task.ml",
-        "test/api_test.ml",
+        "src/db/repo_link.ml", "src/service/task.ml", "test/api_test.ml",
         "test/break/api_link_duplicate.sh"
       ],
       "source": {
@@ -2058,10 +1916,8 @@
       "id": "api-link-cycle",
       "text": "Кольцо блокировок запрещается: цикл из связей blocks и blocked_by отклоняется, а отказ объясняет цепочку (§6.1)",
       "scope": [
-        "src/db/repo_link.ml",
-        "src/service/task.ml",
-        "test/break/api_link_cycle.sh",
-        "test/service_task_test.ml"
+        "src/db/repo_link.ml", "src/service/task.ml",
+        "test/break/api_link_cycle.sh", "test/service_task_test.ml"
       ],
       "source": {
         "kind": "madr",
@@ -2094,9 +1950,7 @@
       "id": "api-link-unlink-scope",
       "text": "Снять связь, не принадлежащую задаче, нельзя: такой запрос даёт 404, а чужая связь остаётся на месте (§6.1)",
       "scope": [
-        "src/db/repo_link.ml",
-        "src/service/task.ml",
-        "test/api_test.ml",
+        "src/db/repo_link.ml", "src/service/task.ml", "test/api_test.ml",
         "test/break/api_link_unlink_scope.sh"
       ],
       "source": {
@@ -2130,8 +1984,7 @@
       "id": "api-parent-cycle",
       "text": "Цикл по родителю запрещён: задача не может стать родителем собственного потомка (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "test/api_test.ml",
+        "src/service/task.ml", "test/api_test.ml",
         "test/break/api_parent_cycle.sh"
       ],
       "source": {
@@ -2165,9 +2018,7 @@
       "id": "api-parent-version",
       "text": "Смена родителя требует актуальную версию задачи: без версии — 400, с устаревшей — 409 (§6.1)",
       "scope": [
-        "src/api/tasks.ml",
-        "src/db/repo_task.ml",
-        "test/api_test.ml",
+        "src/api/tasks.ml", "src/db/repo_task.ml", "test/api_test.ml",
         "test/break/api_parent_version.sh"
       ],
       "source": {
@@ -2201,9 +2052,7 @@
       "id": "api-parent-create",
       "text": "Задача, созданная с указанием родителя, сразу связана с этим родителем (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "src/db/repo_task.ml",
-        "test/api_test.ml",
+        "src/service/task.ml", "src/db/repo_task.ml", "test/api_test.ml",
         "test/break/api_parent_create.sh"
       ],
       "source": {
@@ -2237,8 +2086,7 @@
       "id": "overview-open-tasks",
       "text": "открытая задача считается открытой по статусу: закрытые (done, cancelled) и удалённые в сводку не попадают (§6.1)",
       "scope": [
-        "src/db/repo_overview.ml",
-        "test/service_overview_test.ml",
+        "src/db/repo_overview.ml", "test/service_overview_test.ml",
         "test/break/ov_open_condition.sh"
       ],
       "source": {
@@ -2272,8 +2120,7 @@
       "id": "overview-stuck-rule",
       "text": "застой — это начатые статусы (in_progress, blocked, in_review): задача, ждущая ответа человека, в застой не попадает (R2, §4.2, §6.1)",
       "scope": [
-        "src/db/repo_overview.ml",
-        "test/service_overview_test.ml",
+        "src/db/repo_overview.ml", "test/service_overview_test.ml",
         "test/break/ov_stuck_statuses.sh"
       ],
       "source": {
@@ -2307,8 +2154,7 @@
       "id": "overview-project-load",
       "text": "нагрузка по проектам — только проекты с открытыми задачами (§6.1)",
       "scope": [
-        "src/db/repo_overview.ml",
-        "test/service_overview_test.ml",
+        "src/db/repo_overview.ml", "test/service_overview_test.ml",
         "test/break/ov_project_having.sh"
       ],
       "source": {
@@ -2342,8 +2188,7 @@
       "id": "overview-wip-order",
       "text": "нагрузка по людям отсортирована по убыванию числа открытых задач, при равенстве — по логину (§6.1)",
       "scope": [
-        "src/db/repo_overview.ml",
-        "test/service_overview_test.ml",
+        "src/db/repo_overview.ml", "test/service_overview_test.ml",
         "test/break/ov_wip_order.sh"
       ],
       "source": {
@@ -2377,8 +2222,7 @@
       "id": "overview-stuck-threshold",
       "text": "порог застоя задан параметром stuck_days, и применённый порог возвращается в ответе (§6.1)",
       "scope": [
-        "src/service/overview.ml",
-        "test/service_overview_test.ml",
+        "src/service/overview.ml", "test/service_overview_test.ml",
         "test/break/ov_stuck_days_threshold.sh"
       ],
       "source": {
@@ -2412,8 +2256,7 @@
       "id": "overview-limit",
       "text": "предел длины списков задан параметром limit, и применённый предел возвращается в ответе (§6.1)",
       "scope": [
-        "src/service/overview.ml",
-        "test/service_overview_test.ml",
+        "src/service/overview.ml", "test/service_overview_test.ml",
         "test/break/ov_limit.sh"
       ],
       "source": {
@@ -2447,8 +2290,7 @@
       "id": "overview-parameter-range",
       "text": "значения вне допустимого диапазона отклоняются: stuck_days меньше суток и limit вне 1…200 — 400 (§6.1)",
       "scope": [
-        "src/service/overview.ml",
-        "test/service_overview_test.ml",
+        "src/service/overview.ml", "test/service_overview_test.ml",
         "test/break/ov_limit_range.sh"
       ],
       "source": {
@@ -2482,9 +2324,7 @@
       "id": "overview-api-shape",
       "text": "GET /api/v1/overview отдаёт сводку в объявленной форме: счётчики, нагрузка по людям и проектам, застрявшие и ждущие ответа (§6.1)",
       "scope": [
-        "src/api/overview.ml",
-        "src/api/server.ml",
-        "test/api_test.ml",
+        "src/api/overview.ml", "src/api/server.ml", "test/api_test.ml",
         "test/break/ov_response_shape.sh"
       ],
       "source": {
@@ -2518,9 +2358,7 @@
       "id": "overview-api-parameters",
       "text": "неразобранный параметр сводки — ошибка запроса (400), а не молчаливая замена (§6.1)",
       "scope": [
-        "src/api/overview.ml",
-        "src/api/server.ml",
-        "test/api_test.ml",
+        "src/api/overview.ml", "src/api/server.ml", "test/api_test.ml",
         "test/break/ov_unparsable_parameter.sh"
       ],
       "source": {
@@ -2554,8 +2392,7 @@
       "id": "needs-input-question-required",
       "text": "вход в needs_input требует текст вопроса: reason в переходе — это вопрос (§6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "test/domain_test.ml",
+        "src/domain/rules.ml", "test/domain_test.ml",
         "test/break/q_question_required.sh"
       ],
       "source": {
@@ -2589,8 +2426,7 @@
       "id": "needs-input-addressee-required",
       "text": "вход в needs_input требует адресата: вопрос без адресата (явного или выведенного) отклоняется (§6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "test/domain_test.ml",
+        "src/domain/rules.ml", "test/domain_test.ml",
         "test/break/q_addressee_required.sh"
       ],
       "source": {
@@ -2624,8 +2460,7 @@
       "id": "needs-input-answer-required",
       "text": "выход из needs_input требует ответа: reason ответ не заменяет (§6.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "test/domain_test.ml",
+        "src/domain/rules.ml", "test/domain_test.ml",
         "test/break/q_answer_required.sh"
       ],
       "source": {
@@ -2659,8 +2494,7 @@
       "id": "needs-input-answerer",
       "text": "отвечает на вопрос только человек — адресат, заявитель, руководитель или администратор (§4.1)",
       "scope": [
-        "src/domain/rules.ml",
-        "test/domain_test.ml",
+        "src/domain/rules.ml", "test/domain_test.ml",
         "test/break/q_answerer_only_human.sh"
       ],
       "source": {
@@ -2694,10 +2528,8 @@
       "id": "needs-input-question-stored",
       "text": "текст вопроса и адресат сохраняются в задаче и остаются в карточке после перехода в needs_input (§6.1)",
       "scope": [
-        "src/db/repo_task.ml",
-        "src/service/task.ml",
-        "test/task_question_test.ml",
-        "test/break/q_question_stored.sh"
+        "src/db/repo_task.ml", "src/service/task.ml",
+        "test/task_question_test.ml", "test/break/q_question_stored.sh"
       ],
       "source": {
         "kind": "madr",
@@ -2730,8 +2562,7 @@
       "id": "needs-input-addressee-resolved",
       "text": "адресат вопроса — человек: он задан явно или выведен по цепочке (заявитель → руководитель исполнителя → руководитель заявителя → администратор) (§6.1)",
       "scope": [
-        "src/service/task.ml",
-        "test/task_question_test.ml",
+        "src/service/task.ml", "test/task_question_test.ml",
         "test/break/q_addressee_resolved.sh"
       ],
       "source": {
@@ -2765,8 +2596,7 @@
       "id": "needs-input-history",
       "text": "вопрос и ответ переживают смену статуса, а новый вопрос обнуляет прежний ответ (§6.1)",
       "scope": [
-        "src/db/repo_task.ml",
-        "src/service/task.ml",
+        "src/db/repo_task.ml", "src/service/task.ml",
         "test/task_question_test.ml",
         "test/break/q_previous_answer_cleared.sh"
       ],
@@ -2801,10 +2631,8 @@
       "id": "needs-input-notification",
       "text": "постановка вопроса кладёт в outbox уведомление адресату: канал mattermost_dm, вид needs_input, состояние pending (§3.8)",
       "scope": [
-        "src/db/repo_notification.ml",
-        "src/service/task.ml",
-        "test/task_question_test.ml",
-        "test/break/q_notification_enqueued.sh"
+        "src/db/repo_notification.ml", "src/service/task.ml",
+        "test/task_question_test.ml", "test/break/q_notification_enqueued.sh"
       ],
       "source": {
         "kind": "madr",
@@ -2837,9 +2665,7 @@
       "id": "api-ask-answer-contract",
       "text": "REST-контракт перехода с вопросом: reason — текст question, answer обязателен на выходе, карточка отдаёт question, asked_to_id, asked_to, answer, answered_at (§6.1)",
       "scope": [
-        "src/api/tasks.ml",
-        "src/api/view.ml",
-        "test/task_question_test.ml",
+        "src/api/tasks.ml", "src/api/view.ml", "test/task_question_test.ml",
         "test/break/q_api_asked_to.sh"
       ],
       "source": {
@@ -2908,8 +2734,7 @@
       "id": "task-upsert-from-source",
       "text": "Повторный импорт с той же парой (source, source_ref) обновляет контентные поля задачи версионированной правкой с записью в журнал и не плодит дубль; статус и исполнитель меняются только машиной переходов (ADR §10.2)",
       "scope": [
-        "src/service/task.ml",
-        "test/service_task_test.ml",
+        "src/service/task.ml", "test/service_task_test.ml",
         "test/break/upsert_skips_update.sh"
       ],
       "source": {
@@ -2943,8 +2768,7 @@
       "id": "credential-issue-roundtrip",
       "text": "Выпущенный токен признаётся проверкой: в учётке хранится SHA-256 предъявленного токена, открытый текст возвращается только при выпуске (ADR §8)",
       "scope": [
-        "src/service/credential.ml",
-        "test/service_credential_test.ml",
+        "src/service/credential.ml", "test/service_credential_test.ml",
         "test/break/credential_issue_stores_wrong_hash.sh"
       ],
       "source": {
@@ -2978,8 +2802,7 @@
       "id": "credential-revoke-gates-access",
       "text": "Отзыв учётки немедленно гасит её токен: проверка не проходит для отозванной учётки (ADR §8)",
       "scope": [
-        "src/service/credential.ml",
-        "src/db/repo_credential.ml",
+        "src/service/credential.ml", "src/db/repo_credential.ml",
         "test/service_credential_test.ml",
         "test/break/credential_verify_ignores_revocation.sh"
       ],
@@ -3014,8 +2837,7 @@
       "id": "credential-foreign-revoke-needs-admin",
       "text": "Чужую учётку отзывает только администратор; владелец отзывает свою (ADR §8)",
       "scope": [
-        "src/service/credential.ml",
-        "test/service_credential_test.ml",
+        "src/service/credential.ml", "test/service_credential_test.ml",
         "test/break/credential_foreign_revoke_without_admin.sh"
       ],
       "source": {
@@ -3049,11 +2871,8 @@
       "id": "api-bearer-auth",
       "text": "Bearer-токен проходит REST-путь: резолвится в актора с приоритетом над запасным заголовком, отозванный и подделанный дают 401, маршруты учёток работают (ADR §8)",
       "scope": [
-        "src/api/auth.ml",
-        "src/api/credentials.ml",
-        "src/api/server.ml",
-        "test/api_test.ml",
-        "test/break/api_bearer_ignored_by_server.sh"
+        "src/api/auth.ml", "src/api/credentials.ml", "src/api/server.ml",
+        "test/api_test.ml", "test/break/api_bearer_ignored_by_server.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3107,10 +2926,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_frontend_types.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_frontend_types.sh" }
       ],
       "falsifier": "перечисление в зеркале TS расходится с доменом: значение переименовано, добавлено или удалено",
       "register": "fact",
@@ -3121,8 +2937,7 @@
       "id": "frontend-core-contracts",
       "text": "Ядро собирается строгим tsc, zod-схемы валидируют контракты API (приоритет не в том регистре — ошибка контракта), группировка по корзинам срочности и форматтеры работают, зависимости зафиксированы lockfile (D4-R)",
       "scope": [
-        "frontend/package-lock.json",
-        "frontend/package.json",
+        "frontend/package-lock.json", "frontend/package.json",
         "frontend/packages/core/package.json",
         "frontend/packages/core/src/client.ts",
         "frontend/packages/core/src/i18n/ru.ts",
@@ -3158,10 +2973,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_frontend_core.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_frontend_core.sh" }
       ],
       "falsifier": "ядро не собирается строгим tsc, схема пропускает чужой контракт или логика срочности теряет корзины",
       "register": "fact",
@@ -3172,8 +2984,7 @@
       "id": "webhook-token-auth",
       "text": "Вебхук Mattermost не принимает команды с неверным токеном интеграции: 401, и секрет не в коде (D3, §8)",
       "scope": [
-        "src/api/webhooks_mattermost.ml",
-        "test/webhooks_test.ml",
+        "src/api/webhooks_mattermost.ml", "test/webhooks_test.ml",
         "test/break/webhook_token_not_checked.sh"
       ],
       "source": {
@@ -3207,8 +3018,7 @@
       "id": "task-from-chat-idempotent",
       "text": "Задача из чата создается с source=mattermost и source_ref=cmd:<trigger_id>: повтор команды возвращает ту же задачу, дубль не плодится (D2, §10.2)",
       "scope": [
-        "src/api/webhooks_mattermost.ml",
-        "test/webhooks_test.ml",
+        "src/api/webhooks_mattermost.ml", "test/webhooks_test.ml",
         "test/break/webhook_source_ref_dropped.sh"
       ],
       "source": {
@@ -3242,10 +3052,8 @@
       "id": "outbox-delivery",
       "text": "Доставка outbox помечает уведомление sent после успешной отправки адресату по его source_ref=mattermost (§3.8)",
       "scope": [
-        "src/service/notify.ml",
-        "src/db/repo_notification.ml",
-        "test/webhooks_test.ml",
-        "test/break/notify_sent_not_marked.sh"
+        "src/service/notify.ml", "src/db/repo_notification.ml",
+        "test/webhooks_test.ml", "test/break/notify_sent_not_marked.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3278,10 +3086,8 @@
       "id": "mcp-protocol",
       "text": "MCP initialize согласует protocolVersion 2024-11-05 и возвращает serverInfo (§6.2)",
       "scope": [
-        "src/mcp/rpc.ml",
-        "src/mcp/server.ml",
-        "test/break/mcp_version_mismatched.sh",
-        "test/mcp_test.ml"
+        "src/mcp/rpc.ml", "src/mcp/server.ml",
+        "test/break/mcp_version_mismatched.sh", "test/mcp_test.ml"
       ],
       "source": {
         "kind": "madr",
@@ -3314,11 +3120,8 @@
       "id": "mcp-tools-contract",
       "text": "tools/list отдает все 16 инструментов ADR §6.2 с их схемами из одного описания; у каждого схема объекта, а у update_task и create_task — контрактные аргументы status и source_ref (§6.2)",
       "scope": [
-        "src/mcp/dune",
-        "src/mcp/server.ml",
-        "src/mcp/tools.ml",
-        "test/break/mcp_tools_list_short.sh",
-        "test/mcp_test.ml"
+        "src/mcp/dune", "src/mcp/server.ml", "src/mcp/tools.ml",
+        "test/break/mcp_tools_list_short.sh", "test/mcp_test.ml"
       ],
       "source": {
         "kind": "madr",
@@ -3351,18 +3154,13 @@
       "id": "frontend-web-app",
       "text": "Веб-приложение собирается из исходников в dist, index.html подключает входную точку, ядро и экраны на месте: без сборки и точки входа веб — пустая страница (D4-R)",
       "scope": [
-        "frontend/apps/web/app.js",
-        "frontend/apps/web/board-view.js",
-        "frontend/apps/web/build.sh",
-        "frontend/apps/web/card-view.js",
-        "frontend/apps/web/goals-view.js",
-        "frontend/apps/web/index.html",
+        "frontend/apps/web/app.js", "frontend/apps/web/board-view.js",
+        "frontend/apps/web/build.sh", "frontend/apps/web/card-view.js",
+        "frontend/apps/web/goals-view.js", "frontend/apps/web/index.html",
         "frontend/apps/web/overview-view.js",
         "frontend/apps/web/projects-view.js",
-        "frontend/apps/web/tasks-view.js",
-        "frontend/package-lock.json",
-        "frontend/package.json",
-        "test/break/web_app_entry_dropped.sh",
+        "frontend/apps/web/tasks-view.js", "frontend/package-lock.json",
+        "frontend/package.json", "test/break/web_app_entry_dropped.sh",
         "test/check_frontend_web.sh"
       ],
       "source": {
@@ -3382,10 +3180,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_frontend_web.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_frontend_web.sh" }
       ],
       "falsifier": "index.html теряет подключение app.js: сборка проходит, приложение не работает",
       "register": "fact",
@@ -3425,10 +3220,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_paseo_plugin.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_paseo_plugin.sh" }
       ],
       "falsifier": "имя RPC с заглавной буквой или отсутствие hookа: плагин не загружается или не выпускает claim",
       "register": "fact",
@@ -3439,9 +3231,7 @@
       "id": "projects-endpoint",
       "text": "Проекты трекера: список и создание по маршруту /api/v1/projects; ключ уникален (повтор — 409) и проверяется на форму (ADR §3.1, §6.1)",
       "scope": [
-        "src/api/projects.ml",
-        "src/api/server.ml",
-        "test/api_test.ml",
+        "src/api/projects.ml", "src/api/server.ml", "test/api_test.ml",
         "test/break/project_key_check_removed.sh"
       ],
       "source": {
@@ -3475,8 +3265,7 @@
       "id": "webhook-command-fields",
       "text": "Команда /task разбирается позиционно: заголовок | проект | исполнитель | срок; проект и исполнитель не меняются местами (ADR §7.1)",
       "scope": [
-        "src/api/webhooks_mattermost.ml",
-        "test/webhook_command_test.ml",
+        "src/api/webhooks_mattermost.ml", "test/webhook_command_test.ml",
         "test/check_webhook_command.sh",
         "test/break/webhook_fields_swapped.sh"
       ],
@@ -3497,10 +3286,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_webhook_command.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_webhook_command.sh" }
       ],
       "falsifier": "проект и исполнитель меняются местами: задача уходит в несуществующий проект",
       "register": "fact",
@@ -3512,10 +3298,8 @@
       "text": "Веб собирается доска и D3-обзор: доска зовёт переходы с версией, обзор рисует D3, библиотека вендорена файлом (ADR §6.4, §6.5)",
       "scope": [
         "frontend/apps/web/board-view.js",
-        "frontend/apps/web/overview-view.js",
-        "frontend/apps/web/build.sh",
-        "frontend/apps/web/index.html",
-        "test/check_frontend_web.sh",
+        "frontend/apps/web/overview-view.js", "frontend/apps/web/build.sh",
+        "frontend/apps/web/index.html", "test/check_frontend_web.sh",
         "test/break/frontend_d3_not_vendored.sh"
       ],
       "source": {
@@ -3535,10 +3319,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_frontend_web.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_frontend_web.sh" }
       ],
       "falsifier": "D3 не вендорен или доска не зовёт переходы: обзор и доска не работают",
       "register": "fact",
@@ -3585,8 +3366,7 @@
       "id": "teamboard-import-idempotent",
       "text": "Повторный импорт Teamboard обновляет те же задачи (ключ source+source_ref) и не плодит дублей: созданных — ноль (ADR §10.2)",
       "scope": [
-        "src/service/import_teamboard.ml",
-        "test/import_teamboard_test.ml",
+        "src/service/import_teamboard.ml", "test/import_teamboard_test.ml",
         "test/break/teamboard_source_ref_dropped.sh"
       ],
       "source": {
@@ -3620,11 +3400,8 @@
       "id": "goals-progress",
       "text": "Прогресс цели считается по работам, связанным с ней (связь implements): закрытые и все работы, процент выполнения и открытые блокеры пути (ADR §6.1)",
       "scope": [
-        "src/service/goal.ml",
-        "src/db/repo_goal.ml",
-        "src/api/goals.ml",
-        "test/goal_test.ml",
-        "test/break/goal_progress_broken.sh"
+        "src/service/goal.ml", "src/db/repo_goal.ml", "src/api/goals.ml",
+        "test/goal_test.ml", "test/break/goal_progress_broken.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3652,11 +3429,8 @@
       "id": "goal-closed-after-works",
       "text": "Цель не закрывается, пока открыты работы, реализующие её: закрытая цель с открытым путём обманывает читателя прогресса (ADR §4.2)",
       "scope": [
-        "src/domain/rules.ml",
-        "src/service/task.ml",
-        "src/db/repo_goal.ml",
-        "test/goal_test.ml",
-        "test/break/goal_closed_early.sh"
+        "src/domain/rules.ml", "src/service/task.ml", "src/db/repo_goal.ml",
+        "test/goal_test.ml", "test/break/goal_closed_early.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3684,8 +3458,7 @@
       "id": "assignment-notifies",
       "text": "Назначение задачи уведомляет исполнителя: уведомление лежит в очереди доставки, показывая вид, адресата и то, что доставка не начата (ADR §3.8)",
       "scope": [
-        "src/service/task.ml",
-        "src/service/notify.ml",
+        "src/service/task.ml", "src/service/notify.ml",
         "src/db/repo_notification.ml",
         "test/assignment_notification_test.ml",
         "test/check_assignment_notification.sh",
@@ -3717,14 +3490,9 @@
       "id": "scopes-enforced",
       "text": "Право токена проверяется на границе: токен со scope task:read читает, но не пишет — ни через REST, ни через MCP (ADR §8)",
       "scope": [
-        "src/api/auth.ml",
-        "src/mcp/server.ml",
-        "src/mcp/tools.ml",
-        "src/service/credential.ml",
-        "test/api_test.ml",
-        "test/mcp_test.ml",
-        "test/check_scopes.sh",
-        "test/break/scope_not_enforced.sh"
+        "src/api/auth.ml", "src/mcp/server.ml", "src/mcp/tools.ml",
+        "src/service/credential.ml", "test/api_test.ml", "test/mcp_test.ml",
+        "test/check_scopes.sh", "test/break/scope_not_enforced.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3738,10 +3506,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_scopes.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_scopes.sh" }
       ],
       "falsifier": "токен без права на запись получает право писать",
       "register": "fact",
@@ -3752,10 +3517,8 @@
       "id": "dead-schema-removed",
       "text": "Мёртвая схема удалена: таблицы status_rule и колонок оценок трудозатрат в базе нет, а вид задачи «цель» есть (ADR §3.9)",
       "scope": [
-        "migrations/",
-        "migrations/007_goals_and_cleanup.sql",
-        "test/check_dead_schema.sh",
-        "test/break/dead_schema_restored.sh"
+        "migrations/", "migrations/007_goals_and_cleanup.sql",
+        "test/check_dead_schema.sh", "test/break/dead_schema_restored.sh"
       ],
       "source": {
         "kind": "madr",
@@ -3769,10 +3532,7 @@
       "archived": true,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_dead_schema.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_dead_schema.sh" }
       ],
       "falsifier": "мёртвая таблица или колонки снова в схеме либо вида «цель» нет",
       "register": "fact",
@@ -3806,10 +3566,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_paseo_token.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_paseo_token.sh" }
       ],
       "falsifier": "плагин не читает токен из файла: панель требует ручной вставки токена в настройках",
       "register": "fact",
@@ -3820,8 +3577,7 @@
       "id": "webhook-slash-command-shape",
       "text": "Команда из чата Mattermost создаёт задачу в обеих формах payload: интеграция (command) и slash-команда (trigger_word); ключ идемпотентности — post_id, а не пустая строка",
       "scope": [
-        "src/api/webhooks_mattermost.ml",
-        "test/webhooks_test.ml",
+        "src/api/webhooks_mattermost.ml", "test/webhooks_test.ml",
         "test/break/webhook_slash_command_ignored.sh"
       ],
       "source": {
@@ -3857,8 +3613,7 @@
       "scope": [
         "frontend/plugins/paseo/server/token.ts",
         "frontend/plugins/paseo/index.server.ts",
-        "frontend/plugins/paseo/test/token.test.ts",
-        "src/bin/doska.ml",
+        "frontend/plugins/paseo/test/token.test.ts", "src/bin/doska.ml",
         "test/check_paseo_endpoint.sh",
         "test/break/paseo_endpoint_file_removed.sh"
       ],
@@ -3879,10 +3634,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_paseo_endpoint.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_paseo_endpoint.sh" }
       ],
       "falsifier": "адрес API не берётся из файла: панель идёт мимо развёрнутого сервиса",
       "register": "fact",
@@ -3918,10 +3670,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_mattermost_plugin.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_mattermost_plugin.sh" }
       ],
       "falsifier": "команда разбирается неверно или бандл не собирается",
       "register": "fact",
@@ -3932,8 +3681,7 @@
       "id": "mcp-update-status",
       "text": "update_task переводит задачу в другой статус через сервисный слой: правила переходов и приёмку (R1) проверяет сервер (§6.2, §6.0, §4.2)",
       "scope": [
-        "src/mcp/tools.ml",
-        "test/mcp_test.ml",
+        "src/mcp/tools.ml", "test/mcp_test.ml",
         "test/check_mcp_update_status.sh",
         "test/break/mcp_update_status_dropped.sh"
       ],
@@ -3954,10 +3702,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_mcp_update_status.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_mcp_update_status.sh" }
       ],
       "falsifier": "агент правит статус в обход сервиса и закрывает задачу сам, минуя R1",
       "register": "fact",
@@ -3968,8 +3713,7 @@
       "id": "mcp-create-idempotent",
       "text": "создание через MCP идемпотентно по source_ref: повтор с тем же ключом возвращает ту же задачу, а не плодит дубль (§3.3, §8)",
       "scope": [
-        "src/mcp/tools.ml",
-        "test/mcp_test.ml",
+        "src/mcp/tools.ml", "test/mcp_test.ml",
         "test/check_mcp_create_idempotent.sh",
         "test/break/mcp_create_source_ref_dropped.sh"
       ],
@@ -4004,10 +3748,8 @@
       "id": "web-board-view",
       "text": "Экран доски рисуется: переключение на «доску» приводит к колонкам по статусам, а не оставляет страницу на прежнем экране (ADR §6.4, «Доска проекта»)",
       "scope": [
-        "frontend/apps/web/app.js",
-        "frontend/apps/web/board-view.js",
-        "test/check_web_board_view.mjs",
-        "test/check_web_board_view.sh",
+        "frontend/apps/web/app.js", "frontend/apps/web/board-view.js",
+        "test/check_web_board_view.mjs", "test/check_web_board_view.sh",
         "test/break/web_board_view_dropped.sh"
       ],
       "source": {
@@ -4027,10 +3769,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_web_board_view.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_web_board_view.sh" }
       ],
       "falsifier": "переключение на доску не рисует колонки: страница остаётся на прежнем экране",
       "register": "fact",
@@ -4041,8 +3780,7 @@
       "id": "web-overview-view",
       "text": "Экран обзора рисует графики: нагрузка по людям и по проектам рисуется через D3, а полотна не остаются пустыми (ADR §6.4, «Обзор»)",
       "scope": [
-        "frontend/apps/web/overview-view.js",
-        "frontend/apps/web/app.js",
+        "frontend/apps/web/overview-view.js", "frontend/apps/web/app.js",
         "test/check_web_overview_view.mjs",
         "test/check_web_overview_view.sh",
         "test/break/web_overview_chart_raw_node.sh"
@@ -4064,10 +3802,7 @@
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_web_overview_view.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_web_overview_view.sh" }
       ],
       "falsifier": "обзор не рисует графики: экран падает или полотна остаются пустыми",
       "register": "fact",
@@ -4078,14 +3813,10 @@
       "id": "mattermost-login",
       "text": "Человек входит в веб через Mattermost: код авторизации подтверждается состоянием в cookie, а токен достаётся тому, кто вошёл (§5.4)",
       "scope": [
-        "src/service/login.ml",
-        "src/service/mattermost.ml",
-        "src/service/secret.ml",
-        "src/api/auth_mattermost.ml",
-        "frontend/apps/web/app.js",
-        "test/login_test.ml",
-        "test/stub_mattermost.py",
-        "test/break/login_state_ignored.sh"
+        "src/service/login.ml", "src/service/mattermost.ml",
+        "src/service/secret.ml", "src/api/auth_mattermost.ml",
+        "frontend/apps/web/app.js", "test/login_test.ml",
+        "test/stub_mattermost.py", "test/break/login_state_ignored.sh"
       ],
       "source": {
         "kind": "madr",
@@ -4113,26 +3844,32 @@
       "id": "projects-tree-view",
       "text": "Проекты видны в вебе деревом: проект → цели → работы, фильтры по исполнителю, статусу, виду и тексту (указание владельца 01.12.2026)",
       "scope": [
-        "frontend/apps/web/app.js",
-        "frontend/apps/web/index.html",
+        "frontend/apps/web/app.js", "frontend/apps/web/index.html",
         "frontend/apps/web/projects-view.js",
         "frontend/packages/core/src/index.ts",
         "frontend/packages/core/src/logic/tree.ts",
         "frontend/packages/core/test/tree.test.ts",
-        "test/break/projects_tree_broken.sh",
-        "test/check_projects_tree.mjs",
+        "test/break/projects_tree_broken.sh", "test/check_projects_tree.mjs",
         "test/check_projects_tree.sh"
       ],
-      "source": null,
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
+        "review": {
+          "by": "Peter",
+          "reason": "указание владельца 01.12.2026: экран «Проекты» добавлен в §6.4 — дерево «проект → цели → работы» с фильтрами",
+          "at": 1796106752,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+        }
+      },
       "owner": "Peter",
       "risk": "medium",
       "archived": false,
       "risks": [],
       "requirements": [
-        {
-          "kind": "verifier",
-          "spec": "sh test/check_projects_tree.sh"
-        }
+        { "kind": "verifier", "spec": "sh test/check_projects_tree.sh" }
       ],
       "falsifier": "дерево не собирает проекты, цели и работы или фильтры не отбирают — экран показывает плоский список задач вместо структуры",
       "register": "fact",
