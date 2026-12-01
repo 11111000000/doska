@@ -106,12 +106,15 @@ export function renderBoard(root, { client, state, onRefresh }) {
 function cardHtml(task) {
   const due = task.due_at ? new Date(task.due_at).toLocaleString("ru-RU") : "—";
   const targets = targetsFor(task.status);
+  // Проект виден на карточке: доска показывала задачи, но не показывала,
+  // в каком проекте они живут.
+  const project = task.project ? `${task.project} · ` : "";
   return `
     <article class="board-card" data-ref="${esc(task.ref)}">
       <div class="board-card-ref">${esc(task.ref)}</div>
       <div class="board-card-title">${esc(task.title)}</div>
       <div class="board-card-meta">
-        ${esc(task.assignee ?? "не назначен")} · ${esc(PRIORITY_LABELS[task.priority] ?? task.priority)} · ${esc(due)}
+        ${esc(project)}${esc(task.assignee ?? "не назначен")} · ${esc(PRIORITY_LABELS[task.priority] ?? task.priority)} · ${esc(due)}
       </div>
       ${targets.length > 0 ? `<div class="board-card-hint">можно: ${targets.map((t) => esc(statusLabel(t))).join(", ")}</div>` : ""}
     </article>`;
