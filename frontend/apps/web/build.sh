@@ -12,7 +12,7 @@ import shutil
 shutil.rmtree('dist', ignore_errors=True)
 PY
 mkdir -p dist/core dist/vendor
-cp index.html app.js tasks-view.js card-view.js board-view.js overview-view.js goals-view.js dist/
+cp index.html app.js tasks-view.js card-view.js board-view.js overview-view.js goals-view.js projects-view.js dist/
 cp -r ../../packages/core/dist/src dist/core/src
 cp ../../node_modules/d3/dist/d3.min.js dist/vendor/d3.min.js
 

@@ -3358,6 +3358,7 @@
         "frontend/apps/web/goals-view.js",
         "frontend/apps/web/index.html",
         "frontend/apps/web/overview-view.js",
+        "frontend/apps/web/projects-view.js",
         "frontend/apps/web/tasks-view.js",
         "frontend/package-lock.json",
         "frontend/package.json",
@@ -3368,12 +3369,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3411,12 +3412,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3792,12 +3793,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3827,12 +3828,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3865,12 +3866,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3904,12 +3905,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3940,12 +3941,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069336,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -3976,12 +3977,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069337,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -4013,12 +4014,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069337,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -4050,12 +4051,12 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
         "review": {
           "by": "Peter",
-          "reason": "владелец 30.11.2026 одобрил правку ADR: вход человека через Mattermost (OAuth2), §5.4, §6.1 и §8 — прежние решения по остальным пунктам сохранены",
-          "at": 1796065846,
-          "previous_digest": "57a8d81a260c7a569d31e1222630cd3b3c31af3106c192b6b85516e322236ee0"
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069337,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
         }
       },
       "owner": "Peter",
@@ -4090,8 +4091,13 @@
         "kind": "madr",
         "path": "docs/design/doska-architecture-2026-11-16.md",
         "section": null,
-        "digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40",
-        "review": null
+        "digest": "ecb8af5f5a21c95783c3b00763e8e63225908b40588613c46ef69d4e15847c3e",
+        "review": {
+          "by": "Peter",
+          "reason": "владелец 01.12.2026: уточнение §5.4 — у Mattermost два адреса (внутренний для сервера, публичный для браузера); редирект должен вести на публичный",
+          "at": 1796069337,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+        }
       },
       "owner": "Peter",
       "risk": "medium",
@@ -4106,6 +4112,47 @@
       "falsifier": "вход выпускает токен не тому, кто вошёл, или принимает код по чужой ссылке",
       "register": "fact",
       "control": "sh test/break/login_state_ignored.sh",
+      "waiver": null
+    },
+    {
+      "id": "projects-tree-view",
+      "text": "Проекты видны в вебе деревом: проект → цели → работы, фильтры по исполнителю, статусу, виду и тексту (указание владельца 01.12.2026)",
+      "scope": [
+        "frontend/apps/web/app.js",
+        "frontend/apps/web/index.html",
+        "frontend/apps/web/projects-view.js",
+        "frontend/packages/core/src/index.ts",
+        "frontend/packages/core/src/logic/tree.ts",
+        "frontend/packages/core/test/tree.test.ts",
+        "test/break/projects_tree_broken.sh",
+        "test/check_projects_tree.mjs",
+        "test/check_projects_tree.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
+        "review": {
+          "by": "Peter",
+          "reason": "указание владельца 01.12.2026: экран «Проекты» добавлен в §6.4 — дерево «проект → цели → работы» с фильтрами",
+          "at": 1796106752,
+          "previous_digest": "4352563c0389bcd8b7d7ea074381c7878e5b78f3702d50139e3aa57bea29ed40"
+        }
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_projects_tree.sh"
+        }
+      ],
+      "falsifier": "дерево не собирает проекты, цели и работы или фильтры не отбирают — экран показывает плоский список задач вместо структуры",
+      "register": "fact",
+      "control": "sh test/break/projects_tree_broken.sh",
       "waiver": null
     }
   ],
