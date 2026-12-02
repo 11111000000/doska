@@ -73,7 +73,6 @@ let ensure_database () =
       connect target
 
 let conn = ensure_database ()
-let () = Db.Conn.set_current conn
 let () = ignore (Support.migrate conn)
 
 (* Фикстуры этого теста общие с другим его прогоном: блокируемся, чтобы

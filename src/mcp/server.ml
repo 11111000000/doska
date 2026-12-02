@@ -152,25 +152,31 @@ let process_line conn actor scopes line =
 let handler : Dream.handler =
  fun req ->
   let* body = Dream.body req in
-  match Db.Conn.get_current () with
+  match Db.Pool.get_current () with
   | None ->
       json_response (`Assoc [ ("error", `String "нет соединения с базой данных") ])
-  | Some conn -> (
+  | Some pool -> (
       match bearer_token req with
       | None ->
           Dream.json ~status:`Unauthorized
             (Yojson.Safe.to_string
                (`Assoc [ ("error", `String "нужен Authorization: Bearer dsk_…") ]))
       | Some token -> (
-          let* verified = Service.Credential.verify conn token in
-          match verified with
-          | Service.Credential.Invalid failure ->
-              Dream.json ~status:`Unauthorized
-                (Yojson.Safe.to_string
-                   (`Assoc [ ("error", `String (Service.Failure.to_string failure)) ]))
-          | Service.Credential.Verified (cred, actor) ->
-              let* response = process_line conn actor cred.scopes body in
-              json_response response))
+          let* outcome =
+            Db.Pool.with_conn pool (fun conn ->
+                let* verified = Service.Credential.verify conn token in
+                match verified with
+                | Service.Credential.Invalid failure ->
+                    Dream.json ~status:`Unauthorized
+                      (Yojson.Safe.to_string
+                         (`Assoc [ ("error", `String (Service.Failure.to_string failure)) ]))
+                | Service.Credential.Verified (cred, actor) ->
+                    let* response = process_line conn actor cred.scopes body in
+                    json_response response)
+          in
+          match outcome with
+          | Ok response -> Lwt.return response
+          | Error e -> json_response (`Assoc [ ("error", `String e) ])))
 
 (** stdio-мост: строки JSON-RPC на stdin, ответы на stdout (§6.2). *)
 let run_stdio () =

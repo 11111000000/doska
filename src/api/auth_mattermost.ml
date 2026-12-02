@@ -67,13 +67,19 @@ let callback req =
       else if state = "" || expected = "" || not (String.equal state expected) then
         error Errors.Bad_request "состояние входа не совпало: попробуйте войти заново"
       else (
-        match Db.Conn.get_current () with
+        match Db.Pool.get_current () with
         | None -> error Errors.Internal "нет соединения с базой данных"
-        | Some conn -> (
-            let* outcome = Service.Login.login conn ~config ~code in
+        | Some pool -> (
+            let* outcome =
+              Db.Pool.with_conn pool (fun conn ->
+                  let* login = Service.Login.login conn ~config ~code in
+                  match login with
+                  | Error failure -> Errors.respond (Errors.of_failure failure)
+                  | Ok token ->
+                      Dream.redirect ~status:`Found req
+                        (Service.Login.app_url_with_token
+                           ~public_url:(Service.Login.doska_public_url ()) ~token))
+            in
             match outcome with
-            | Error failure -> Errors.respond (Errors.of_failure failure)
-            | Ok token ->
-                Dream.redirect ~status:`Found req
-                  (Service.Login.app_url_with_token
-                     ~public_url:(Service.Login.doska_public_url ()) ~token)))
+            | Ok response -> Lwt.return response
+            | Error e -> error Errors.Internal e))

@@ -23,13 +23,6 @@ let connect ?uri () : (t, string) result Lwt.t =
   let uri = match uri with Some u -> u | None -> default_uri () in
   Caqti_lwt_unix.connect (Uri.of_string uri) |> Lwt_result.map_error error_to_string
 
-(** Текущее соединение процесса: сервер и CLI работают с одним. *)
-let current : t option ref = ref None
-
-let set_current conn = current := Some conn
-
-let get_current () = !current
-
 let exec_sql conn sql : (unit, string) result Lwt.t =
   let (module C : Caqti_lwt.CONNECTION) = conn in
   let req : (unit, unit, [`Zero]) Caqti_request.t =
@@ -158,4 +151,3 @@ let query_json_rows conn sql : (Yojson.Safe.t list, string) result Lwt.t =
           match parsed with
           | Error e -> Lwt_result.lift (Error e)
           | Ok reversed -> Lwt_result.lift (Ok (List.rev reversed)))
-

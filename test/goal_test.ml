@@ -12,9 +12,9 @@
 
 open Domain
 
-let () = Support.lock (Support.connect ()) 4717
+let conn = Support.connect ()
 
-let conn = Db.Conn.get_current () |> Option.get
+let () = Support.lock conn 4717
 
 let () =
   Support.cleanup conn ~source:"test-goal" ~actor_prefix:"gl-"

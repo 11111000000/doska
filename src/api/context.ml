@@ -8,16 +8,26 @@
 
 let ( let* ) t f = Lwt.bind t f
 
-(** Актор запроса и соединение с базой. *)
+(** Актор запроса и соединение с базой.
+
+    Соединение берётся из пула на время запроса: сервер обслуживает
+    несколько запросов одновременно, а одно соединение нельзя держать в
+    двух потоках — драйвер отвергает такое параллельное использование. *)
 let with_actor req f =
-  match Db.Conn.get_current () with
+  match Db.Pool.get_current () with
   | None ->
       Errors.respond (Errors.make Errors.Internal "нет соединения с базой данных")
-  | Some conn ->
-      let* outcome = Auth.actor_of conn req in
-      match outcome with
-      | Error e -> Errors.respond e
-      | Ok actor -> f conn actor
+  | Some pool ->
+      let* outcome =
+        Db.Pool.with_conn pool (fun conn ->
+            let* actor_outcome = Auth.actor_of conn req in
+            match actor_outcome with
+            | Error e -> Errors.respond e
+            | Ok actor -> f conn actor)
+      in
+      (match outcome with
+      | Error e -> Errors.respond (Errors.make Errors.Internal e)
+      | Ok response -> Lwt.return response)
 
 (** То же, но с разбором тела запроса. *)
 let with_body req f =

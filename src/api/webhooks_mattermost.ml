@@ -193,74 +193,84 @@ let handle req =
           Dream.json ~status:`Unauthorized
             (Yojson.Safe.to_string (`Assoc [ ("text", `String "токен не признан") ]))
       | _ -> (
-          let conn =
-            match Db.Conn.get_current () with Some conn -> conn | None -> invalid_arg "нет базы"
+          let pool =
+            match Db.Pool.get_current () with
+            | Some pool -> pool
+            | None -> invalid_arg "нет базы"
           in
           let user_id = field fields "user_id" in
           let user_name = field fields "user_name" in
           let* outcome =
-            let* actor = actor_of_chat conn ~user_id ~user_name in
-            match actor with
-            | Error e -> Lwt_result.lift (Error (Service.Failure.Unauthorized { message = e }))
-            | Ok actor -> (
-                match field fields "payload" with
-                | "" -> (
-                    (* Slash-команда приходит двумя формами: у интеграции
-                       Mattermost поле [command] ("/task …"), у команды —
-                       [trigger_word] ("task") и [text] с аргументами. *)
-                    let command =
-                      let explicit = field fields "command" in
-                      if explicit <> "" then explicit
-                      else
-                        let trigger = field fields "trigger_word" in
-                        if trigger = "" then "" else "/" ^ trigger
-                    in
-                    let arguments =
-                      let text = field fields "text" in
-                      match field fields "command" with
-                      | "" -> text
-                      | explicit ->
-                          let prefix = explicit ^ " " in
-                          if String.starts_with ~prefix text then
-                            String.trim (String.sub text (String.length prefix) (String.length text - String.length prefix))
-                          else text
-                    in
-                    (* Ключ идемпотентности: у интеграции это trigger_id, у
-                       slash-команды — post_id, а если нет и его, то метка
-                       времени: две разные команды не должны сойтись на одну
-                       задачу. *)
-                    let trigger_id =
-                      let first field_name =
-                        let value = field fields field_name in
-                        if value = "" then None else Some value
-                      in
-                      match first "trigger_id" with
-                      | Some value -> value
-                      | None -> (
-                          match first "post_id" with
-                          | Some value -> value
-                          | None ->
-                              Printf.sprintf "%s-%.0f" actor.Actor.id
-                                (Unix.gettimeofday () *. 1000.))
-                    in
-                    match command with
-                    | "/task" ->
-                        task_from_chat conn ~actor ~text:arguments ~trigger_id
-                    | "/tasks" -> list_my conn ~actor
-                    | other ->
-                        Lwt_result.lift
-                          (Error (Service.Failure.Bad_request { message = "неизвестная команда: " ^ other })))
-                | payload_encoded -> (
-                    match Yojson.Safe.from_string payload_encoded with
-                    | payload_json -> button conn ~actor ~payload_json
-                    | exception _ ->
-                        Lwt_result.lift
-                          (Error (Service.Failure.Bad_request { message = "payload не разобран" }))))
+            Db.Pool.with_conn pool (fun conn ->
+                let* reply =
+                  let* actor = actor_of_chat conn ~user_id ~user_name in
+                  match actor with
+                  | Error e -> Lwt_result.lift (Error (Service.Failure.Unauthorized { message = e }))
+                  | Ok actor -> (
+                      match field fields "payload" with
+                      | "" -> (
+                          (* Slash-команда приходит двумя формами: у интеграции
+                             Mattermost поле [command] ("/task …"), у команды —
+                             [trigger_word] ("task") и [text] с аргументами. *)
+                          let command =
+                            let explicit = field fields "command" in
+                            if explicit <> "" then explicit
+                            else
+                              let trigger = field fields "trigger_word" in
+                              if trigger = "" then "" else "/" ^ trigger
+                          in
+                          let arguments =
+                            let text = field fields "text" in
+                            match field fields "command" with
+                            | "" -> text
+                            | explicit ->
+                                let prefix = explicit ^ " " in
+                                if String.starts_with ~prefix text then
+                                  String.trim (String.sub text (String.length prefix) (String.length text - String.length prefix))
+                                else text
+                          in
+                          (* Ключ идемпотентности: у интеграции это trigger_id, у
+                             slash-команды — post_id, а если нет и его, то метка
+                             времени: две разные команды не должны сойтись на одну
+                             задачу. *)
+                          let trigger_id =
+                            let first field_name =
+                              let value = field fields field_name in
+                              if value = "" then None else Some value
+                            in
+                            match first "trigger_id" with
+                            | Some value -> value
+                            | None -> (
+                                match first "post_id" with
+                                | Some value -> value
+                                | None ->
+                                    Printf.sprintf "%s-%.0f" actor.Actor.id
+                                      (Unix.gettimeofday () *. 1000.))
+                          in
+                          match command with
+                          | "/task" ->
+                              task_from_chat conn ~actor ~text:arguments ~trigger_id
+                          | "/tasks" -> list_my conn ~actor
+                          | other ->
+                              Lwt_result.lift
+                                (Error (Service.Failure.Bad_request { message = "неизвестная команда: " ^ other })))
+                      | payload_encoded -> (
+                          match Yojson.Safe.from_string payload_encoded with
+                          | payload_json -> button conn ~actor ~payload_json
+                          | exception _ ->
+                              Lwt_result.lift
+                                (Error (Service.Failure.Bad_request { message = "payload не разобран" }))))
+                in
+                (* После изменения задачи — доставка накопленных DM: сбой доставки
+                   не ломает ответ чату. *)
+                let* _deliver = deliver conn in
+                match reply with
+                | Ok text -> respond_mm text
+                | Error failure ->
+                    respond_mm ~status:`OK (Service.Failure.to_string failure))
           in
-          (* После изменения задачи — доставка накопленных DM: сбой доставки
-             не ломает ответ чату. *)
-          let* _deliver = deliver conn in
           match outcome with
-          | Ok text -> respond_mm text
-          | Error failure ->
-              respond_mm ~status:`OK (Service.Failure.to_string failure)))
+          | Ok response -> Lwt.return response
+          | Error e ->
+              Dream.json ~status:`Internal_Server_Error
+                (Yojson.Safe.to_string (`Assoc [ ("text", `String e) ]))))

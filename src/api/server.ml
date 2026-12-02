@@ -3,6 +3,9 @@
     Служебные маршруты ([/], [/version], [/healthz]) и REST API задач
     ([/api/v1], §6.1 архитектуры). *)
 
+(** Связка промиссов: явный [Lwt.bind], как во всём проекте. *)
+let ( let* ) t f = Lwt.bind t f
+
 (** Тело ответа — JSON-строка: Dream принимает тело строкой, сериализацию
     делаем сами через Yojson. *)
 let respond ?(status = `OK) (json : Yojson.Safe.t) =
@@ -12,19 +15,19 @@ let error_json message =
   `Assoc [ ("status", `String "error"); ("error", `String message) ]
 
 let healthz _req =
-  match Db.Conn.get_current () with
+  match Db.Pool.get_current () with
   | None ->
       respond ~status:`Internal_Server_Error
         (error_json "нет соединения с базой данных")
-  | Some conn ->
+  | Some pool ->
       (* [ping] — промисс, который разрешается в [result]: сначала ждём базу,
          потом отвечаем. *)
-      Lwt.bind (Db.Conn.ping conn) (fun outcome ->
-          match outcome with
-          | Ok true -> respond (`Assoc [ ("status", `String "ok") ])
-          | Ok false ->
-              respond ~status:`Internal_Server_Error (error_json "база не отвечает")
-          | Error e -> respond ~status:`Internal_Server_Error (error_json e))
+      let* outcome = Db.Pool.with_result pool Db.Conn.ping in
+      (match outcome with
+      | Ok true -> respond (`Assoc [ ("status", `String "ok") ])
+      | Ok false ->
+          respond ~status:`Internal_Server_Error (error_json "база не отвечает")
+      | Error e -> respond ~status:`Internal_Server_Error (error_json e))
 
 let version _req =
   respond

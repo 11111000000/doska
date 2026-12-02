@@ -6,6 +6,7 @@
  (modules
   conn
   migrate
+  pool
   row
   repo_actor
   repo_actor_alias
