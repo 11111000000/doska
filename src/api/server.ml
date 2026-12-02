@@ -78,6 +78,9 @@ let api_routes =
     Dream.get "/overview" Overview.overview;
     (* Цели: прогресс к цели — доля закрытых работ (связи implements). *)
     Dream.get "/goals" Goals.list;
+    (* Граф работ: узлы и рёбра одним ответом — веб не собирает граф
+       по задачам запрос за запросом. *)
+    Dream.get "/graph" Graph.list;
     Dream.get "/tasks" Tasks.list;
     Dream.post "/tasks" Tasks.create;
     (* Статический сегмент раньше параметризованного: [Dream] проверяет
