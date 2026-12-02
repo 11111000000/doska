@@ -4193,6 +4193,78 @@
       "register": "fact",
       "control": "sh test/break/api_parallel_single_connection.sh",
       "waiver": null
+    },
+    {
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "register": "fact",
+      "waiver": null,
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
+        "review": null
+      },
+      "id": "task-graph-endpoint",
+      "text": "Граф работ приходит одним ответом: открытые задачи и связи между ними; закрытые не участвуют ни узлами, ни концами рёбер; фильтр проекта и limit объявлены и эхом возвращаются",
+      "scope": [
+        "src/db/repo_graph.ml",
+        "src/service/graph.ml",
+        "src/api/graph.ml",
+        "src/api/server.ml",
+        "test/graph_test.ml",
+        "test/break/graph_open_only_broken.sh"
+      ],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/graph_test.exe"
+        }
+      ],
+      "falsifier": "граф показывает закрытые задачи или рёбра без узлов: экран рисует историю вместо картины работ",
+      "control": "sh test/break/graph_open_only_broken.sh"
+    },
+    {
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "register": "fact",
+      "waiver": null,
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
+        "review": null
+      },
+      "id": "web-graph-view",
+      "text": "Веб рисует граф работ: экран «Граф» отдаёт D3 холст, узлы и рёбра одним набором; ребро без узла не рисуется; усечение набора объявлено на экране",
+      "scope": [
+        "frontend/packages/core/src/logic/graph.ts",
+        "frontend/packages/core/src/client.ts",
+        "frontend/packages/core/src/schemas.ts",
+        "frontend/packages/core/src/types.ts",
+        "frontend/packages/core/test/graph.test.ts",
+        "frontend/apps/web/graph-view.js",
+        "frontend/apps/web/app.js",
+        "frontend/apps/web/index.html",
+        "frontend/apps/web/build.sh",
+        "test/check_web_graph_view.sh",
+        "test/check_web_graph_view.mjs",
+        "test/break/web_graph_view_dropped.sh"
+      ],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_web_graph_view.sh"
+        }
+      ],
+      "falsifier": "экран не отдаёт D3 холст или узлы, рёбра с чужими концами рисуются, усечение не объявлено",
+      "control": "sh test/break/web_graph_view_dropped.sh"
     }
   ],
   "environment": "nix develop -c"
