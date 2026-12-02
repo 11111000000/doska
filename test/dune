@@ -29,7 +29,8 @@
   assignment_notification_test
   webhook_command_test
   login_test
-  api_parallel_test)
+  api_parallel_test
+  graph_test)
  (modules
   domain_test
   domain_types_test
@@ -48,7 +49,8 @@
   assignment_notification_test
   webhook_command_test
   login_test
-  api_parallel_test)
+  api_parallel_test
+  graph_test)
  (libraries
   support
   db

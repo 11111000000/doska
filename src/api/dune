@@ -16,6 +16,7 @@
   projects
   overview
   goals
+  graph
   server)
  (libraries
   db

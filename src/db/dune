@@ -18,7 +18,8 @@
   repo_activity
   repo_notification
   repo_overview
-  repo_goal)
+  repo_goal
+  repo_graph)
  (libraries
   lwt
   yojson

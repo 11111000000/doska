@@ -17,7 +17,8 @@
   notify
   task
   overview
-  goal)
+  goal
+  graph)
  (libraries
   db
   domain
