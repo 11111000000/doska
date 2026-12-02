@@ -4154,6 +4154,45 @@
       "register": "fact",
       "control": "sh test/break/projects_tree_broken.sh",
       "waiver": null
+    },
+    {
+      "id": "api-parallel-requests",
+      "text": "Сервер обслуживает параллельные запросы: пул выдаёт каждому соединение с PostgreSQL, и одновременные вызовы REST и MCP не падают с 500 (§6.1–§6.2, риск нагрузки агентов §10)",
+      "scope": [
+        "src/db/pool.ml",
+        "src/db/conn.ml",
+        "src/api/context.ml",
+        "src/api/server.ml",
+        "src/api/auth_mattermost.ml",
+        "src/api/webhooks_mattermost.ml",
+        "src/mcp/server.ml",
+        "src/bin/doska.ml",
+        "test/support.ml",
+        "test/api_parallel_test.ml",
+        "test/check_api_parallel.sh",
+        "test/break/api_parallel_single_connection.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "98654d5cf5a8b0aaa66111122385ca03fa2cb2d90f2cc724138d17116c082c8f",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "sh test/check_api_parallel.sh"
+        }
+      ],
+      "falsifier": "два одновременных запроса используют одно соединение с PostgreSQL — драйвер отвергает его, и один из запросов отвечает 500",
+      "register": "fact",
+      "control": "sh test/break/api_parallel_single_connection.sh",
+      "waiver": null
     }
   ],
   "environment": "nix develop -c"

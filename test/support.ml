@@ -103,6 +103,15 @@ let migrate conn : Db.Conn.t =
   | Ok _ -> conn
   | Error e -> failwith ("миграции не применились: " ^ e)
 
+(** Пул для тестовых запросов к API: обработчики берут соединение из пула,
+    как в настоящем сервере, а не из глобальной переменной теста. *)
+let set_pool url =
+  match Db.Pool.create ~uri:url () with
+  | Ok pool -> Db.Pool.set_current pool
+  | Error e ->
+      failwith
+        (Printf.sprintf "не удалось создать пул соединений (%s): %s" url e)
+
 let connect () : Db.Conn.t =
   let url = database_url () in
   match run (Db.Conn.connect ~uri:url ()) with
@@ -113,7 +122,7 @@ let connect () : Db.Conn.t =
             PostgreSQL"
            url e)
   | Ok conn ->
-      Db.Conn.set_current conn;
+      set_pool url;
       migrate conn
 
 (** Актёр с заданным логином: если он уже есть — берём существующего.

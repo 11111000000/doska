@@ -85,9 +85,7 @@ let with_db uri f =
     (Lwt.bind (Db.Conn.connect ~uri ()) (fun outcome ->
          match outcome with
          | Error e -> Lwt.return (Error e)
-         | Ok conn ->
-             Db.Conn.set_current conn;
-             f conn))
+         | Ok conn -> f conn))
 
 let run_migrate uri dir : (unit, string) result =
   match with_db uri (fun conn -> Db.Migrate.run conn ~dir) with
@@ -105,12 +103,25 @@ let run_health uri : (unit, string) result =
   | Ok false -> Error "база не отвечает"
   | Error e -> Error (Printf.sprintf "ошибка: %s" e)
 
+(** Запуск сервера: пул соединений и HTTP-сервер.
+
+    Пул создаётся до старта и проверяется запросом: сервер без базы
+    подниматься не должен — иначе юнит считался бы живым и не поднялся
+    заново после падения базы. *)
 let run_serve uri port : (unit, string) result =
-  match with_db uri (fun _ -> Lwt.return (Ok ())) with
-  | Ok () ->
-      Api.Server.serve ~port;
-      Ok ()
+  match Db.Pool.create ~uri:uri () with
   | Error e -> Error (Printf.sprintf "ошибка подключения: %s" e)
+  | Ok pool -> (
+      let ping =
+        Lwt_main.run (Db.Pool.with_result pool Db.Conn.ping)
+      in
+      match ping with
+      | Error e -> Error (Printf.sprintf "ошибка подключения: %s" e)
+      | Ok false -> Error "ошибка подключения: база не отвечает"
+      | Ok true ->
+          Db.Pool.set_current pool;
+          Api.Server.serve ~port;
+          Ok ())
 
 let run_version () : (unit, string) result =
   Printf.printf "%s %s\n" Version.name Version.version;

@@ -28,7 +28,8 @@
   goal_test
   assignment_notification_test
   webhook_command_test
-  login_test)
+  login_test
+  api_parallel_test)
  (modules
   domain_test
   domain_types_test
@@ -46,7 +47,8 @@
   goal_test
   assignment_notification_test
   webhook_command_test
-  login_test)
+  login_test
+  api_parallel_test)
  (libraries
   support
   db
