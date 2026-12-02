@@ -108,6 +108,22 @@ export interface GoalItem {
   blockers: Task[];
 }
 
+/** Ребро графа: концы — ссылки на задачи из того же ответа. */
+export interface GraphLink {
+  from: string;
+  to: string;
+  kind: LinkKind;
+}
+
+/** Рабочий набор одним ответом: узлы, рёбра и границы выборки. */
+export interface GraphData {
+  tasks: Task[];
+  links: GraphLink[];
+  limit: number;
+  project: string | null;
+  truncated: boolean;
+}
+
 export interface Project {
   id: string;
   key: string;

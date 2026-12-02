@@ -11,6 +11,7 @@ import {
   actorPageSchema,
   actorSchema,
   goalsSchema,
+  graphSchema,
   issuedCredentialSchema,
   overviewSchema,
   pageSchema,
@@ -22,6 +23,7 @@ import type {
   ApiErrorBody,
   Credential,
   GoalItem,
+  GraphData,
   IssuedCredential,
   Overview,
   Page,
@@ -256,5 +258,11 @@ export class DoskaClient {
 
   projects(): Promise<Result<Project[]>> {
     return this.request("GET", "/api/v1/projects", undefined, z.array(projectSchema));
+  }
+
+  /** Рабочий набор графа: узлы и рёбра одним ответом. */
+  graph(filters?: { project?: string; limit?: number }): Promise<Result<GraphData>> {
+    const { project, limit } = filters ?? {};
+    return this.request("GET", `/api/v1/graph${query({ project, limit })}`, undefined, graphSchema);
   }
 }

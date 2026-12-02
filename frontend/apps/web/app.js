@@ -8,6 +8,7 @@ import { renderBoard } from "./board-view.js";
 import { renderOverview } from "./overview-view.js";
 import { renderGoals } from "./goals-view.js";
 import { renderProjects } from "./projects-view.js";
+import { renderGraph } from "./graph-view.js";
 
 const TOKEN_KEY = "doska_token";
 const view = document.getElementById("view");
@@ -32,6 +33,8 @@ export const state = {
     collapsed: null,
     data: null,
   },
+  // Граф работ: проект фильтра — состояние экрана, данные каждый раз с сервера.
+  graph: { project: "" },
 };
 
 export function client() {
@@ -114,6 +117,7 @@ async function cardScreen(ref) {
     onBack: () => {
       if (state.screen === "board") return boardScreen();
       if (state.screen === "projects") return projectsScreen();
+      if (state.screen === "graph") return graphScreen();
       return myTasksScreen();
     },
     onChanged: () => cardScreen(ref),
@@ -172,6 +176,26 @@ async function goalsScreen() {
   renderGoals(view, {
     goals: result.value.items,
     onOpenTask: (ref) => cardScreen(ref),
+  });
+}
+
+/** Граф работ: узлы и рёбра одним запросом; D3 раскладывает, сервер считает. */
+async function graphScreen() {
+  await loadProjects();
+  const result = await client().graph(
+    state.graph.project === "" ? {} : { project: state.graph.project },
+  );
+  if (!result.ok) return showError(result.error);
+  renderGraph(view, {
+    data: result.value,
+    projects: state.projects,
+    project: state.graph.project,
+    onOpenTask: (ref) => cardScreen(ref),
+    onProject: (key) => {
+      state.graph.project = key;
+      graphScreen();
+    },
+    onRefresh: graphScreen,
   });
 }
 
@@ -255,6 +279,7 @@ export const screens = {
   overview: overviewScreen,
   goals: goalsScreen,
   projects: projectsScreen,
+  graph: graphScreen,
 };
 
 function show(screen) {

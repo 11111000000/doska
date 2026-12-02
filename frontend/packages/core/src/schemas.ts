@@ -73,6 +73,21 @@ export const goalsSchema = z.object({
   items: z.array(goalItemSchema),
 });
 
+/** Рабочий набор графа: [GET /api/v1/graph]. */
+export const graphSchema = z.object({
+  limit: z.number().int(),
+  project: nullableString,
+  truncated: z.boolean(),
+  tasks: z.array(taskSchema),
+  links: z.array(
+    z.object({
+      from: z.string(),
+      to: z.string(),
+      kind: enumSchema(LINK_KINDS),
+    }),
+  ),
+});
+
 export const projectSchema = z.object({
   id: z.string(),
   key: z.string(),
