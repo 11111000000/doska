@@ -241,3 +241,20 @@ let config_of_env () : (config option, string) result =
     фрагменте. Фрагмент не уходит на сервер и не попадает в журналы. *)
 let app_url_with_token ~public_url ~token =
   public_url ^ "/app/index.html#token=" ^ percent_encode token
+
+(** Разрешённые внешние приложения, которым вход может вернуть токен.
+
+    Значение — происхождение целиком, без пути и query. Это закрытый
+    список: подставить произвольный адрес и получить чужой токен нельзя. *)
+let allowed_return_origins () =
+  env "DOSKA_AUTH_RETURN_ORIGINS"
+  |> String.split_on_char ','
+  |> List.map String.trim
+  |> List.filter (fun origin -> origin <> "")
+
+let allowed_return_origin value =
+  let origin = String.trim value in
+  origin <> "" && List.mem origin (allowed_return_origins ())
+
+let return_url_with_token ~origin ~token =
+  origin ^ "/#token=" ^ percent_encode token

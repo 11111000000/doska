@@ -76,7 +76,8 @@ let () =
   Unix.putenv "DOSKA_MATTERMOST_URL" ("http://127.0.0.1:" ^ port);
   Unix.putenv "DOSKA_MATTERMOST_OAUTH_CLIENT_ID" "doska-test";
   Unix.putenv "DOSKA_MATTERMOST_OAUTH_SECRET" "secret-test";
-  Unix.putenv "DOSKA_PUBLIC_URL" "https://doska.test"
+  Unix.putenv "DOSKA_PUBLIC_URL" "https://doska.test";
+  Unix.putenv "DOSKA_AUTH_RETURN_ORIGINS" "https://sova.test"
 
 (* --------------------------------------------------------- запросы --- *)
 
@@ -171,6 +172,34 @@ let test_callback_issues_token () =
   | Ok None -> Alcotest.(check bool) "актёр заведён" true false
   | Error e -> Alcotest.failf "актёр: %s" e
 
+let test_start_rejects_foreign_return () =
+  let status, text, _header =
+    call "/auth/mattermost?return_to=https%3A%2F%2Fevil.example.org"
+  in
+  Alcotest.(check int) "чужой возврат отвергнут" 403 status;
+  Alcotest.(check bool) "причина видна человеку"
+    (Support.has_sub text "не разрешён") true
+
+let test_callback_returns_token_to_allowed_origin () =
+  let _status, _text, header =
+    call "/auth/mattermost?return_to=https%3A%2F%2Fsova.test"
+  in
+  let state = state_of (header "location") in
+  let cookie =
+    "doska_login_state=" ^ cookie_of (header "set-cookie") "doska_login_state"
+    ^ "; doska_login_return=https://sova.test"
+  in
+  let status, _text, target_header =
+    call ~headers:[ ("cookie", cookie) ]
+      ("/auth/mattermost/callback?code=stub-code&state=" ^ state)
+  in
+  Alcotest.(check int) "вход завершён" 302 status;
+  let target = target_header "location" in
+  Alcotest.(check bool) "токен возвращён в Sova"
+    (String.starts_with ~prefix:"https://sova.test/#token=dsk_" target) true;
+  Alcotest.(check bool) "токен не попал в Doska URL"
+    (not (Support.has_sub target "doska.test/#token=")) true
+
 let test_callback_rejects_foreign_state () =
   let _status, _text, header = call "/auth/mattermost" in
   let cookie = cookie_of (header "set-cookie") "doska_login_state" in
@@ -205,6 +234,10 @@ let () =
             test_start_redirects_to_consent;
           Alcotest.test_case "код возвращает токен" `Quick
             test_callback_issues_token;
+          Alcotest.test_case "чужой возврат не проходит" `Quick
+            test_start_rejects_foreign_return;
+          Alcotest.test_case "токен возвращается в Sova" `Quick
+            test_callback_returns_token_to_allowed_origin;
           Alcotest.test_case "чужое состояние не проходит" `Quick
             test_callback_rejects_foreign_state;
           Alcotest.test_case "отвергнутый код — не поломка" `Quick
