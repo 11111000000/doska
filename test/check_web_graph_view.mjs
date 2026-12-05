@@ -3,7 +3,9 @@
 // Настоящий D3 в node не рисует — нужен документ. Библиотека подменена
 // цепочкой: проверяется не красота раскладки, а то, что экран отдал D3
 // узел холста, узлы и рёбра, и нарисовал легенду и предупреждение об
-// усечении. Рёбра без узлов ловит ядро (core/test/graph.test.ts).
+// усечении. Рёбра без узлов ловит ядро (core/test/graph.test.ts), а
+// форму рёбер — этот тест: d3.forceLink разрешает связи по source/target,
+// и ребро с from/to вместо них роняет симуляцию с «node not found».
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,6 +30,7 @@ for (const file of walk(root)) {
 }
 
 const calls = [];
+let linkEdges = null;
 
 /** Бесконечная цепочка: любой метод зовётся и возвращает себя же.
     Силовые настройки D3 вызываются по разу в произвольном порядке —
@@ -97,6 +100,7 @@ const fakeD3 = {
   },
   forceLink(edges) {
     calls.push({ method: "forceLink", edges: edges.length });
+    linkEdges = edges;
     return endless;
   },
   forceManyBody: () => endless,
@@ -187,6 +191,15 @@ assert.ok(
 assert.ok(
   calls.some((call) => call.method === "forceLink" && call.edges === 2),
   "силовая связка получила не все рёбра",
+);
+assert.ok(
+  linkEdges !== null && linkEdges.every((edge) =>
+    typeof edge.source === "string" &&
+    typeof edge.target === "string" &&
+    (edge.source === "DSK-2" || edge.source === "DSK-3") &&
+    (edge.target === "DSK-1" || edge.target === "DSK-2"),
+  ),
+  "рёбра пришли в d3.forceLink без полей source/target — симуляция упадёт",
 );
 assert.ok(
   calls.some((call) => call.method === "append" && call.tag === "g"),
