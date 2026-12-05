@@ -13,6 +13,7 @@
 let ( let* ) t f = Lwt.bind t f
 
 let cookie_name = "doska_login_state"
+let return_cookie_name = "doska_login_return"
 
 (** Значение cookie из заголовка [Cookie]. *)
 let cookie_value req name =
@@ -44,14 +45,35 @@ let start req =
       (match site_url with
       | Error e -> error Errors.Internal ("Mattermost не назвал публичный адрес: " ^ e)
       | Ok site_url ->
-          let state = Service.Secret.random_hex 16 in
-          let cookie =
-            Printf.sprintf
-              "%s=%s; Path=/auth/mattermost; Max-Age=600; HttpOnly; SameSite=Lax; Secure"
-              cookie_name state
-          in
-          Dream.redirect ~status:`Found ~headers:[ ("set-cookie", cookie) ] req
-            (Service.Login.authorize_url ~config ~site_url ~state))
+          match Dream.query req "return_to" with
+          | Some requested when requested <> "" ->
+              if not (Service.Login.allowed_return_origin requested) then
+                error Errors.Forbidden "возврат в это приложение не разрешён"
+              else
+                let state = Service.Secret.random_hex 16 in
+                let cookie name value =
+                  Printf.sprintf
+                    "%s=%s; Path=/auth/mattermost; Max-Age=600; HttpOnly; SameSite=Lax; Secure"
+                    name value
+                in
+                Dream.redirect
+                  ~status:`Found
+                  ~headers:
+                    [
+                      ("set-cookie", cookie cookie_name state);
+                      ("set-cookie", cookie return_cookie_name requested);
+                    ]
+                  req
+                  (Service.Login.authorize_url ~config ~site_url ~state)
+          | _ ->
+              let state = Service.Secret.random_hex 16 in
+              let cookie =
+                Printf.sprintf
+                  "%s=%s; Path=/auth/mattermost; Max-Age=600; HttpOnly; SameSite=Lax; Secure"
+                  cookie_name state
+              in
+              Dream.redirect ~status:`Found ~headers:[ ("set-cookie", cookie) ] req
+                (Service.Login.authorize_url ~config ~site_url ~state))
 
 (** Конец входа: код меняется на токен, токен уходит в браузер. *)
 let callback req =
@@ -76,9 +98,26 @@ let callback req =
                   match login with
                   | Error failure -> Errors.respond (Errors.of_failure failure)
                   | Ok token ->
-                      Dream.redirect ~status:`Found req
-                        (Service.Login.app_url_with_token
-                           ~public_url:(Service.Login.doska_public_url ()) ~token))
+                      let return_origin = cookie_value req return_cookie_name in
+                      let target =
+                        if Service.Login.allowed_return_origin return_origin then
+                          Service.Login.return_url_with_token ~origin:return_origin ~token
+                        else
+                          Service.Login.app_url_with_token
+                            ~public_url:(Service.Login.doska_public_url ()) ~token
+                      in
+                      let clear name =
+                        Printf.sprintf
+                          "%s=; Path=/auth/mattermost; Max-Age=0; HttpOnly; SameSite=Lax; Secure"
+                          name
+                      in
+                      Dream.redirect ~status:`Found
+                        ~headers:
+                          [
+                            ("set-cookie", clear cookie_name);
+                            ("set-cookie", clear return_cookie_name);
+                          ]
+                        req target)
             in
             match outcome with
             | Ok response -> Lwt.return response
