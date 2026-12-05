@@ -82,9 +82,17 @@ export function renderGraph(root, { data, projects, project, onOpenTask, onProje
   const height = 560;
   svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%").attr("height", height);
 
+  // d3.forceLink разрешает рёбра по полям source/target: ядро отдаёт
+  // from/to, поэтому форма переводится здесь, на границе с D3.
+  const d3Edges = edges.map((edge) => ({
+    source: edge.from,
+    target: edge.to,
+    kind: edge.kind,
+  }));
+
   const simulation = d3
     .forceSimulation(nodes)
-    .force("link", d3.forceLink(edges).id((d) => d.task.ref).distance(90).strength(0.4))
+    .force("link", d3.forceLink(d3Edges).id((d) => d.task.ref).distance(90).strength(0.4))
     .force("charge", d3.forceManyBody().strength(-240))
     .force("center", d3.forceCenter(width / 2, height / 2))
     .force("collide", d3.forceCollide(24));
@@ -92,7 +100,7 @@ export function renderGraph(root, { data, projects, project, onOpenTask, onProje
   const link = svg
     .append("g")
     .selectAll("line")
-    .data(edges)
+    .data(d3Edges)
     .join("line")
     .attr("stroke", (d) => KIND_COLORS[d.kind] ?? "#566b8a")
     .attr("stroke-width", 1.5)
