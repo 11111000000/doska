@@ -18,6 +18,12 @@ const COLORS = {
   text: "#8a93a6",
 };
 
+const truncate = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
+/** Фактическая ширина контейнера: viewBox совпадает с пикселями,
+    поэтому текст не сжимается вместе с диаграммой на телефоне. */
+const chartWidth = (svgNode) => Math.max(300, Math.round(svgNode.parentElement?.clientWidth || 620));
+
 export function renderOverview(root, { overview, onOpenTask }) {
   const d3 = window.d3;
   if (!d3) {
@@ -70,7 +76,7 @@ function drawWip(d3, svgNode, actors) {
   // Рисуем через d3-выделение: DOM-узел сам не умеет ни selectAll, ни attr.
   const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
-  const width = 620;
+  const width = chartWidth(svgNode);
   const rowHeight = 30;
   const height = Math.max(120, actors.length * rowHeight + 36);
   svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%");
@@ -133,14 +139,16 @@ function drawWip(d3, svgNode, actors) {
 function drawProjects(d3, svgNode, projects) {
   const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
-  const width = 620;
-  const height = 240;
-  svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%");
-
   // Показываем верхушку: проектов больше сотни, и подписи каждого не
   // помещаются — длинный хвост нечего разглядывать, а полосы уезжают в
   // пиксельную ширину. Сортировка по нагрузке приходит с сервера.
   const shown = projects.slice(0, 12);
+  const width = chartWidth(svgNode);
+  if (width < 520) return drawProjectsNarrow(d3, svg, shown, width);
+
+  const height = 240;
+  svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%");
+
   const x = d3.scaleBand().domain(shown.map((p) => p.key)).range([10, width - 10]).padding(0.25);
   const y = d3.scaleLinear().domain([0, d3.max(shown, (p) => p.open_tasks) ?? 1]).nice().range([height - 40, 10]);
 
@@ -195,4 +203,61 @@ function drawProjects(d3, svgNode, projects) {
     .call(d3.axisLeft(y).ticks(4))
     .call((g) => g.selectAll("text").attr("fill", COLORS.text))
     .call((g) => g.selectAll("line,path").attr("stroke", "#263041"));
+}
+
+/** Узкий экран: горизонтальные полосы, подпись слева в пиксельном масштабе —
+    повёрнутые подписи на телефоне нечитаемы. */
+function drawProjectsNarrow(d3, svg, shown, width) {
+  const labelW = 110;
+  const rowH = 26;
+  const height = shown.length * rowH + 16;
+  svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%").attr("height", height);
+
+  const max = d3.max(shown, (p) => p.open_tasks) ?? 1;
+  const x = d3.scaleLinear().domain([0, Math.max(1, max)]).range([labelW, width - 34]);
+  const y = d3.scaleBand().domain(shown.map((p) => p.key)).range([6, height - 10]).padding(0.18);
+
+  svg
+    .selectAll("g.row")
+    .data(shown)
+    .join("g")
+    .attr("class", "row")
+    .attr("transform", (p) => `translate(0, ${y(p.key)})`)
+    .each(function (p) {
+      const row = d3.select(this);
+      row
+        .append("rect")
+        .attr("x", x(0))
+        .attr("y", 0)
+        .attr("height", y.bandwidth())
+        .attr("width", Math.max(0, x(p.open_tasks) - x(0)))
+        .attr("fill", COLORS.open)
+        .append("title")
+        .text(`${p.name}: открытых ${p.open_tasks}`);
+      if (p.stuck > 0) {
+        row
+          .append("rect")
+          .attr("x", x(p.open_tasks - p.stuck))
+          .attr("y", 0)
+          .attr("height", y.bandwidth())
+          .attr("width", Math.max(0, x(p.stuck) - x(0)))
+          .attr("fill", COLORS.stuck)
+          .append("title")
+          .text(`${p.name}: застряло ${p.stuck}`);
+      }
+      row
+        .append("text")
+        .attr("x", 6)
+        .attr("y", y.bandwidth() / 2 + 4)
+        .attr("fill", COLORS.text)
+        .attr("font-size", 11)
+        .text(truncate(p.key, 13));
+      row
+        .append("text")
+        .attr("x", x(p.open_tasks) + 4)
+        .attr("y", y.bandwidth() / 2 + 4)
+        .attr("fill", COLORS.text)
+        .attr("font-size", 10)
+        .text(p.open_tasks);
+    });
 }

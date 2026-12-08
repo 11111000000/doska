@@ -21,7 +21,7 @@ export function renderCard(root, { details, client, onBack, onChanged, onError }
     <a id="back">← мои задачи</a>
     <h2>${esc(task.ref)} — ${esc(task.title)}</h2>
     <p>${esc(task.description)}</p>
-    <dl>
+    <dl class="card-facts">
       <dt>Статус</dt><dd>${STATUS_LABELS[task.status]}</dd>
       <dt>Вид</dt><dd>${KIND_LABELS[task.kind]}</dd>
       <dt>Приоритет</dt><dd>${PRIORITY_LABELS[task.priority]}</dd>
@@ -34,7 +34,7 @@ export function renderCard(root, { details, client, onBack, onChanged, onError }
     <ul>${details.evidence.map((e) => `<li>${esc(e.kind)}: ${esc(e.ref_value)}</li>`).join("")}</ul>
     <h3>Комментарии</h3>
     <ul>${details.comments.map((c) => `<li>${esc(c.body)}</li>`).join("")}</ul>
-    <textarea id="comment" placeholder="комментарий" rows="2" style="width:32rem"></textarea>
+    <textarea id="comment" placeholder="комментарий" rows="2"></textarea>
     <button class="primary" id="send-comment">Комментировать</button>
     <h3>Действия</h3>
     <div id="actions"></div>
