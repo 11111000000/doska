@@ -243,3 +243,19 @@ footer.site a { color: var(--ink-2); }
   .hero-grid { grid-template-columns: 1fr; }
   .hero { padding: 44px 0 26px; }
 }
+
+/* галерея интерфейса: живые скриншоты телефона в рамках сайта */
+.screens {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 26px; margin-top: 26px;
+}
+.shot {
+  margin: 0; background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 14px;
+}
+.shot img {
+  display: block; width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--line-2);
+}
+.shot figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+.shot figcaption b { color: var(--ink); }
