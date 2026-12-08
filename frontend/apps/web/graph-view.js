@@ -63,7 +63,5 @@ export function renderGraph(root, { data, projects, project, onOpenTask, onProje
     nodes,
     edges,
     onOpenTask,
-    width: Math.max(640, root.clientWidth || 960),
-    height: 560,
   });
 }

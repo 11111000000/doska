@@ -205,8 +205,6 @@ export function renderProject(
     nodes,
     edges,
     onOpenTask,
-    width: 360,
-    height: 420,
     compact: true,
   });
 }
