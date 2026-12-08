@@ -3675,7 +3675,8 @@
       "falsifier": "команда разбирается неверно или бандл не собирается",
       "register": "fact",
       "control": "sh test/break/mattermost_plugin_payload_broken.sh",
-      "waiver": null
+      "waiver": null,
+      "environment": "env GO_BIN=/home/az/.local/toolchains/go1.26.4/bin/go nix develop -c"
     },
     {
       "id": "mcp-update-status",
@@ -4020,6 +4021,36 @@
       "falsifier": "борт не собирается: метрики пусты, фокус не показан или мини-граф не отдаёт D3 узлы и рёбра",
       "register": "fact",
       "control": "sh test/break/web_project_view_dropped.sh",
+      "waiver": null
+    },
+    {
+      "id": "identity-merge-source-alias",
+      "text": "Ключ источника слитой личности живёт в алиасе: импорт и вход по (source, source_ref) находят того же актора и не заводят дубль (§5.2, §5.3)",
+      "scope": [
+        "src/service/import_actors.ml", "src/service/login.ml",
+        "src/db/repo_actor_alias.ml", "test/identity_db_test.ml",
+        "test/break/identity_merge_alias_dropped.sh"
+      ],
+      "source": {
+        "kind": "madr",
+        "path": "docs/design/doska-architecture-2026-11-16.md",
+        "section": null,
+        "digest": "df8231cfc15ca966187430e64768dbf9817df5d1c1ae0649f0a11e40acd06f6f",
+        "review": null
+      },
+      "owner": "Peter",
+      "risk": "medium",
+      "archived": false,
+      "risks": [],
+      "requirements": [
+        {
+          "kind": "verifier",
+          "spec": "dune exec --root . test/identity_db_test.exe"
+        }
+      ],
+      "falsifier": "импорт или вход второй учёткой слитой личности создаёт нового актора",
+      "register": "fact",
+      "control": "sh test/break/identity_merge_alias_dropped.sh",
       "waiver": null
     }
   ],

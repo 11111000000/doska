@@ -47,6 +47,7 @@ let ns_alias_import = "idn-alias-import"
 let ns_resolve = "idn-resolve"
 let ns_placeholder = "idn-placeholder"
 let ns_adopt = "idn-adopt"
+let ns_merge = "idn-merge"
 
 (** Сколько строк вернул счётчик. *)
 let count_of sql =
@@ -88,6 +89,34 @@ let mm_user ~id ~username ~first ~last ~position ~email : Service.Mattermost.use
     email;
     deleted = false;
   }
+
+(** Слитая личность: канонический актор и вторая учётка источника,
+    чей ключ живёт в алиасе, а не в самом акторе. *)
+let merged_canonical =
+  Support.ensure_actor conn ~prefix:"idn-" ~kind:Actor.Human ~handle:"merge-petr"
+    ~display_name:"Пётр Косов"
+
+let merged_admin_user =
+  mm_user ~id:(ns_merge ^ "-u-admin") ~username:(ns_merge ^ "-admin") ~first:"Пётр"
+    ~last:"Косов" ~position:"" ~email:(ns_merge ^ "-admin@example.org")
+
+let () =
+  ignore
+    (get
+       (Db.Repo_actor_alias.add conn ~actor_id:merged_canonical.Actor.id
+          ~namespace:ns_merge ~value:(ns_merge ^ "-admin")
+          ~source_ref:(ns_merge ^ "-u-admin")
+          ()))
+
+(* Вход всегда идёт через пространство Mattermost: алиас слитой личности
+   для входа лежит там же, где лежали бы алиасы самой учётки. *)
+let () =
+  ignore
+    (get
+       (Db.Repo_actor_alias.add conn ~actor_id:merged_canonical.Actor.id
+          ~namespace:Service.Import_actors.namespace ~value:(ns_merge ^ "-admin")
+          ~source_ref:(ns_merge ^ "-u-admin")
+          ()))
 
 (** Трое пользователей для импорта: человек, агент по должности и агент по
     служебному адресу. Префикс разный у каждого набора — логин уникален в
@@ -252,6 +281,57 @@ let test_import_writes_aliases () =
         (Option.map (fun a -> a.Db.Repo_actor_alias.actor_id) found))
     [ ns_alias_import ^ "-petrik"; "Пётр Косов"; "Пётр" ]
 
+let test_import_merged_identity () =
+  (* Импорт второй учётки того же человека: дубля быть не должно, профиль
+     канонического актора данные второй учётки не перетирают. *)
+  let report =
+    get
+      (Service.Import_actors.import_users conn ~namespace:ns_merge
+         [ merged_admin_user ])
+  in
+  Alcotest.(check int) "новых акторов нет" 0 report.Service.Import_actors.created;
+  Alcotest.(check (option string)) "актора с ключом второй учётки нет" None
+    (Option.map
+       (fun a -> a.Actor.id)
+       (get
+          (Db.Repo_actor.by_source conn ~source:ns_merge
+             ~source_ref:(ns_merge ^ "-u-admin"))));
+  Alcotest.(check (option string)) "актора с логином второй учётки нет" None
+    (Option.map
+       (fun a -> a.Actor.handle)
+       (get (Db.Repo_actor.by_handle conn (ns_merge ^ "-admin"))));
+  let canonical =
+    match get (Db.Repo_actor.by_id conn merged_canonical.Actor.id) with
+    | Some actor -> actor
+    | None -> fail "канонический актор пропал"
+  in
+  Alcotest.(check string) "профиль канона не перезаписан" "Пётр Косов"
+    canonical.Actor.display_name;
+  (* Повторный импорт — тот же результат: слияние идемпотентно. *)
+  let again =
+    get
+      (Service.Import_actors.import_users conn ~namespace:ns_merge
+         [ merged_admin_user ])
+  in
+  Alcotest.(check int) "повторный импорт без дублей" 0
+    again.Service.Import_actors.created
+
+let test_login_finds_merged_identity () =
+  (* Вход второй учёткой Mattermost ведёт к тому же человеку. *)
+  let actor =
+    match Support.run (Service.Login.actor_of_user conn merged_admin_user) with
+    | Ok actor -> actor
+    | Error failure ->
+        fail "вход не нашёл слитую личность: %s"
+          (Service.Failure.to_string failure)
+  in
+  Alcotest.(check string) "вход — тот же актор" merged_canonical.Actor.id
+    actor.Actor.id;
+  Alcotest.(check (option string)) "дубля с логином второй учётки нет" None
+    (Option.map
+       (fun a -> a.Actor.handle)
+       (get (Db.Repo_actor.by_handle conn (ns_merge ^ "-admin"))))
+
 (* ------------------------------------------- резолвер против базы (§5.2) --- *)
 
 let test_resolve_finds_alias_in_own_namespace () =
@@ -408,6 +488,12 @@ let () =
           Alcotest.test_case "человек или агент" `Quick
             test_import_distinguishes_human_and_agent;
           Alcotest.test_case "алиасы при импорте" `Quick test_import_writes_aliases;
+          Alcotest.test_case "слитая личность" `Quick test_import_merged_identity;
+        ] );
+      ( "слияние и вход",
+        [
+          Alcotest.test_case "вход второй учёткой" `Quick
+            test_login_finds_merged_identity;
         ] );
       ( "резолвер",
         [

@@ -95,3 +95,18 @@ let add conn ~actor_id ~namespace ~value ?source_ref () : (t, string) result Lwt
           | Error e -> Lwt_result.lift (Error e)
           | Ok (Some alias) -> Lwt_result.lift (Ok alias)
           | Ok None -> Lwt_result.lift (Error "алиас занят, но не найден")))
+
+(** Актор по ключу источника в алиасе: слитая личность.
+
+    У одного человека бывает две учётки в источнике. После объединения
+    второй учётки в одного актора её ключ живёт в [source_ref] алиаса —
+    и вход с этим ключом обязан найти актора, а не завести дубль.
+    [namespace] здесь — пространство источника, как у самого актора. *)
+let actor_id_by_source_ref conn ~namespace ~source_ref :
+    (string option, string) result Lwt.t =
+  Conn.query_strings conn
+    (Printf.sprintf
+       "SELECT actor_id::text FROM actor_alias \
+        WHERE namespace = %s AND source_ref = %s LIMIT 1"
+       (Conn.quote namespace) (Conn.quote source_ref))
+  |> Lwt_result.map (function [] -> None | id :: _ -> Some id)

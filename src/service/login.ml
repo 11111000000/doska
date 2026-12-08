@@ -143,11 +143,13 @@ let exchange_code ~config ~code : (Mattermost.user, exchange_error) result Lwt.t
 
     Есть — берём его. Нет — заводим по данным Mattermost: теми же
     правилами, что и при импорте (логин, полное имя, имя без фамилии,
-    человек или агент — по должности и служебному адресу). *)
+    человек или агент — по должности и служебному адресу). Слитая
+    личность ищется по алиасу с ключом источника: вторая учётка того же
+    человека не должна заводить дубль. *)
 let actor_of_user conn (user : Mattermost.user) : (Actor.t, Failure.t) result Lwt.t =
   let namespace = Import_actors.namespace in
   let* found =
-    Db.Repo_actor.by_source conn ~source:namespace ~source_ref:user.Mattermost.id
+    Import_actors.actor_of_source conn ~namespace ~source_ref:user.Mattermost.id
   in
   match found with
   | Error e -> Lwt_result.lift (Error (Failure.Storage { message = e }))
@@ -158,7 +160,8 @@ let actor_of_user conn (user : Mattermost.user) : (Actor.t, Failure.t) result Lw
       | Error e -> Lwt_result.lift (Error (Failure.Storage { message = e }))
       | Ok _ ->
           let* again =
-            Db.Repo_actor.by_source conn ~source:namespace ~source_ref:user.Mattermost.id
+            Import_actors.actor_of_source conn ~namespace
+              ~source_ref:user.Mattermost.id
           in
           (match again with
           | Error e -> Lwt_result.lift (Error (Failure.Storage { message = e }))
