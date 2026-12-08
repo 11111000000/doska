@@ -9,6 +9,7 @@ import { renderOverview } from "./overview-view.js";
 import { renderGoals } from "./goals-view.js";
 import { renderProjects } from "./projects-view.js";
 import { renderGraph } from "./graph-view.js";
+import { renderProject } from "./project-view.js";
 
 const TOKEN_KEY = "doska_token";
 const view = document.getElementById("view");
@@ -35,6 +36,8 @@ export const state = {
   },
   // Граф работ: проект фильтра — состояние экрана, данные каждый раз с сервера.
   graph: { project: "" },
+  // Борт проекта: ключ выбранного проекта, данные каждый раз с сервера.
+  projectView: { key: "" },
 };
 
 export function client() {
@@ -118,10 +121,66 @@ async function cardScreen(ref) {
       if (state.screen === "board") return boardScreen();
       if (state.screen === "projects") return projectsScreen();
       if (state.screen === "graph") return graphScreen();
+      if (state.screen === "project") return projectScreen(state.projectView.key);
       return myTasksScreen();
     },
     onChanged: () => cardScreen(ref),
     onError: showError,
+  });
+}
+
+/** Задачи одного проекта: курсорная пагинация, как у дерева проектов. */
+async function loadProjectTasks(key) {
+  const items = [];
+  let cursor = undefined;
+  let truncated = false;
+  for (let page = 0; page < 5; page += 1) {
+    const result = await client().listTasks({
+      limit: 200,
+      project: key,
+      ...(cursor === undefined ? {} : { cursor }),
+    });
+    if (!result.ok) return { items, truncated, error: result.error };
+    items.push(...result.value.items);
+    cursor = result.value.next_cursor ?? undefined;
+    if (cursor === undefined) break;
+    if (page === 4) truncated = true;
+  }
+  return { items, truncated };
+}
+
+/** Борт проекта: задачи, цели и граф одним входом — три запроса параллельно. */
+async function projectScreen(key) {
+  await loadProjects();
+  if (key === "" || key === undefined) {
+    const first = state.projects[0];
+    if (first === undefined) return showError({ message: "проектов нет" });
+    key = first.key;
+  }
+  state.projectView.key = key;
+  const project = state.projects.find((p) => p.key === key);
+  if (project === undefined) {
+    return showError({ message: `проект ${key} не найден` });
+  }
+  const [tasks, goals, graph] = await Promise.all([
+    loadProjectTasks(key),
+    client().goals(key),
+    client().graph({ project: key }),
+  ]);
+  if (tasks.error !== undefined) return showError(tasks.error);
+  if (!goals.ok) return showError(goals.error);
+  if (!graph.ok) return showError(graph.error);
+  renderProject(view, {
+    project,
+    projects: state.projects,
+    tasks: tasks.items,
+    goals: goals.value.items,
+    graph: graph.value,
+    truncated: tasks.truncated,
+    onOpenTask: (ref) => cardScreen(ref),
+    onProject: (nextKey) => projectScreen(nextKey),
+    onBack: () => show("projects"),
+    onRefresh: () => projectScreen(key),
   });
 }
 
@@ -252,6 +311,10 @@ async function projectsScreen(options = {}) {
     collapsed: state.tree.collapsed,
     note: data.truncated ? `показаны первые ${data.tasks.length} задач` : "",
     onOpenTask: (ref) => cardScreen(ref),
+    onOpenProject: (key) => {
+      state.projectView.key = key;
+      show("project");
+    },
     onFilters: (filters) => {
       state.tree.filters = filters;
       projectsScreen();
@@ -280,6 +343,7 @@ export const screens = {
   goals: goalsScreen,
   projects: projectsScreen,
   graph: graphScreen,
+  project: () => projectScreen(state.projectView.key),
 };
 
 function show(screen) {

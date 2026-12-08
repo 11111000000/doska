@@ -97,7 +97,11 @@ function branchHtml(branch, collapsed) {
   return `<section class="tree-project">
     <div class="tree-project-head">
       <button class="tree-toggle" data-id="${esc(id)}" title="свернуть">${isCollapsed ? "▸" : "▾"}</button>
-      <strong>${esc(name)}</strong>
+      ${
+        branch.project === null
+          ? `<strong>${esc(name)}</strong>`
+          : `<a class="tree-project-name" data-project="${esc(branch.key)}" title="борт проекта">${esc(name)}</a>`
+      }
       <span class="tree-key">${esc(key)}</span>
       <span class="tree-meta">${esc(counts)}</span>
     </div>
@@ -128,7 +132,7 @@ function plural(count, one, few, many) {
 
 export function renderProjects(
   root,
-  { projects, goals, tasks, filters, collapsed, note, onOpenTask, onFilters, onToggle, onRefresh },
+  { projects, goals, tasks, filters, collapsed, note, onOpenTask, onOpenProject, onFilters, onToggle, onRefresh },
 ) {
   const branches = buildProjectTree(projects, goals, tasks, filters);
   const withContent = branches.filter((b) => b.counts.goals > 0 || b.counts.works > 0);
@@ -198,6 +202,11 @@ export function renderProjects(
   root.querySelectorAll("a[data-ref]").forEach((link) => {
     link.onclick = () => onOpenTask(link.dataset.ref);
   });
+  if (onOpenProject !== undefined) {
+    root.querySelectorAll(".tree-project-name").forEach((link) => {
+      link.onclick = () => onOpenProject(link.dataset.project);
+    });
+  }
 
   const read = () => ({
     project: root.querySelector("#tree-project").value || undefined,
