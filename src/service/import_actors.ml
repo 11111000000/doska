@@ -80,27 +80,75 @@ let write_aliases conn ~namespace actor (user : Mattermost.user) :
   in
   loop 0 (names_of user)
 
+(** Актор по ключу источника: собственный или слитой личности.
+
+    Сначала — сам актор (обычный путь импорта). Потом — алиас с тем же
+    ключом: личности уже объединили, и вторая учётка источника должна
+    вести к тому же человеку, а не к новому актору. *)
+let actor_of_source conn ~namespace ~source_ref :
+    (Actor.t option, string) result Lwt.t =
+  let* by_source = Db.Repo_actor.by_source conn ~source:namespace ~source_ref in
+  match by_source with
+  | Error e -> Lwt_result.lift (Error e)
+  | Ok (Some actor) -> Lwt_result.lift (Ok (Some actor))
+  | Ok None -> (
+      let* merged =
+        Db.Repo_actor_alias.actor_id_by_source_ref conn ~namespace ~source_ref
+      in
+      match merged with
+      | Error e -> Lwt_result.lift (Error e)
+      | Ok (Some actor_id) -> Db.Repo_actor.by_id conn actor_id
+      | Ok None -> Lwt_result.lift (Ok None))
+
 (** Тело импорта одного пользователя: вызывается внутри транзакции. *)
 let import_one conn ~namespace user ~handle ~kind ~display_name ~email :
     (bool * int, string) result Lwt.t =
+  let upsert_and_aliases () : (int, string) result Lwt.t =
+    let* actor =
+      Db.Repo_actor.upsert_from_source conn ~source:namespace
+        ~source_ref:user.Mattermost.id ~kind ~handle ~display_name ?email ()
+    in
+    match actor with
+    | Error e -> Lwt_result.lift (Error e)
+    | Ok actor -> write_aliases conn ~namespace actor user
+  in
   let* existing =
     Db.Repo_actor.by_source conn ~source:namespace ~source_ref:user.Mattermost.id
   in
   match existing with
   | Error e -> Lwt_result.lift (Error e)
-  | Ok found ->
-      let created = found = None in
-      let* actor =
-        Db.Repo_actor.upsert_from_source conn ~source:namespace
-          ~source_ref:user.Mattermost.id ~kind ~handle ~display_name ?email ()
-      in
-      (match actor with
+  | Ok (Some _) ->
+      (* Свой ключ источника: импорт обновляет профиль актора. *)
+      let* written = upsert_and_aliases () in
+      (match written with
       | Error e -> Lwt_result.lift (Error e)
-      | Ok actor ->
-          let* written = write_aliases conn ~namespace actor user in
+      | Ok count -> Lwt_result.lift (Ok (false, count)))
+  | Ok None -> (
+      let* merged =
+        Db.Repo_actor_alias.actor_id_by_source_ref conn ~namespace
+          ~source_ref:user.Mattermost.id
+      in
+      match merged with
+      | Error e -> Lwt_result.lift (Error e)
+      | Ok (Some actor_id) -> (
+          (* Слитая личность: ключ второй учётки живёт в алиасе. Профиль
+             канонического актора данными этой учётки не перетираем —
+             иначе импорт переименовал бы человека в его второй логин. *)
+          let* actor = Db.Repo_actor.by_id conn actor_id in
+          match actor with
+          | Error e -> Lwt_result.lift (Error e)
+          | Ok (Some actor) ->
+              let* written = write_aliases conn ~namespace actor user in
+              (match written with
+              | Error e -> Lwt_result.lift (Error e)
+              | Ok count -> Lwt_result.lift (Ok (false, count)))
+          | Ok None ->
+              Lwt_result.lift (Error "актор слитой личности не найден"))
+      | Ok None ->
+          let* written = upsert_and_aliases () in
           (match written with
           | Error e -> Lwt_result.lift (Error e)
-          | Ok count -> Lwt_result.lift (Ok (created, count))))
+          | Ok count -> Lwt_result.lift (Ok (true, count))))
 
 (** Импортировать одного пользователя.
 
