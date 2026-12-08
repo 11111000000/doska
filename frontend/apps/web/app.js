@@ -10,6 +10,7 @@ import { renderGoals } from "./goals-view.js";
 import { renderProjects } from "./projects-view.js";
 import { renderGraph } from "./graph-view.js";
 import { renderProject } from "./project-view.js";
+import { destroyActiveGraph } from "./graph-render.js";
 
 const TOKEN_KEY = "doska_token";
 const view = document.getElementById("view");
@@ -47,7 +48,12 @@ export function client() {
   return state.client;
 }
 
-export function render(html) { view.innerHTML = html; }
+export function render(html) {
+  // Уход с экрана останавливает симуляцию графа: иначе тики продолжаются
+  // на узлах, оторванных от DOM, и тратят заряд телефона.
+  destroyActiveGraph();
+  view.innerHTML = html;
+}
 export function showError(error) {
   const box = document.createElement("div");
   box.className = "error";
@@ -60,7 +66,7 @@ function tokenScreen(message = "") {
   render(`
     <h2>Токен доступа</h2>
     <p>Токен выдаёт администратор: POST /api/v1/credentials. Вставьте его сюда.</p>
-    <input id="token" placeholder="dsk_…" style="width:32rem" />
+    <input id="token" placeholder="dsk_…" />
     <button class="primary" id="save">Сохранить</button>
     <button id="mattermost-login" hidden>Войти через Mattermost</button>
     <div class="error">${message}</div>
@@ -210,6 +216,7 @@ async function boardScreen() {
     client: client(),
     state,
     onRefresh: boardScreen,
+    onOpenTask: (ref) => cardScreen(ref),
   });
 }
 
